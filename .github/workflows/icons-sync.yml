@@ -70,16 +70,41 @@ jobs:
             echo 'Review the icons in the Storybook preview or the SVG diff, then merge. The changeset releases `@ckwag/elements-icons`.'
           } > "$RUNNER_TEMP/pr-body.md"
 
-      - name: Open or update the pull request
+      - name: Push icons branch and open or update the pull request
         if: ${{ !inputs.dry-run }}
-        uses: peter-evans/create-pull-request@v7
-        with:
-          branch: chore/icons-sync
-          base: main
-          commit-message: 'chore(icons): sync icons from Figma'
-          title: 'chore(icons): sync icons from Figma'
-          body-path: ${{ runner.temp }}/pr-body.md
-          delete-branch: true
-          add-paths: |
-            packages/icons/**
-            .changeset/icons-sync.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
+          git switch -C chore/icons-sync
+          git add -A -- packages/icons .changeset/icons-sync.md
+
+          if git diff --cached --quiet; then
+            echo 'No icon changes to commit.'
+            exit 0
+          fi
+
+          git commit -m 'chore(icons): sync icons from Figma'
+          git push --force origin chore/icons-sync
+
+          if gh pr view --repo '${{ github.repository }}' --head chore/icons-sync >/dev/null 2>&1; then
+            if gh pr edit --repo '${{ github.repository }}' --head chore/icons-sync \
+              --title 'chore(icons): sync icons from Figma' \
+              --body-file "$RUNNER_TEMP/pr-body.md"; then
+              echo 'Updated icons sync pull request.'
+            else
+              echo '::warning::The organization policy prevents GitHub Actions from updating pull requests. Icon changes were pushed to chore/icons-sync.'
+            fi
+          elif gh pr create --repo '${{ github.repository }}' \
+            --base main \
+            --head chore/icons-sync \
+            --title 'chore(icons): sync icons from Figma' \
+            --body-file "$RUNNER_TEMP/pr-body.md"; then
+            echo 'Opened icons sync pull request.'
+          else
+            echo '::warning::The organization policy prevents GitHub Actions from creating or approving pull requests. Icon changes were pushed to chore/icons-sync.'
+          fi
