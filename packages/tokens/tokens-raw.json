@@ -1478,6 +1478,36 @@
         },
         "$value": "{Blue.300}",
         "$type": "color"
+      },
+      "status-promo": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "FRAME_FILL"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$value": "{Violet.50}",
+        "$type": "color"
+      },
+      "status-promo-text": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "TEXT_FILL"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$value": "{Violet.800}",
+        "$type": "color"
+      },
+      "status-promo-border": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "STROKE_COLOR"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$value": "{Violet.400}",
+        "$type": "color"
       }
     },
     "Chart": {

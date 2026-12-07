@@ -26,6 +26,7 @@ colors:
   status-success: '#21420b'
   status-warning: '#785c01'
   status-info: '#014f70'
+  status-promo: '#440c3b'
 typography:
   display-l:
     fontFamily: Gotham
@@ -174,6 +175,7 @@ for data visualization and status indicators.
 - **Status Success (#21420b):** Dark green for confirmations.
 - **Status Warning (#785c01):** Dark amber for caution.
 - **Status Info (#014f70):** Dark blue for informational messages.
+- **Status Promo (#440c3b):** Dark violet for offers and news.
 
 ### Primitive Color Scales
 
