@@ -55,7 +55,7 @@ import * as InlineMessagePlayground from './InlineMessage.playground.stories';
     <div className="docs-section-title">Status</div>
     <div className="docs-subsection-description">
       Status variants use semantic status tokens for the left rail and icon color: Info, Success,
-      and Error.
+      Warning, Error and Promo. Promo (violet) highlights offers and news.
     </div>
   </div>
 </div>
@@ -107,6 +107,39 @@ import * as InlineMessagePlayground from './InlineMessage.playground.stories';
 
 <div style={{ marginTop: '24px' }}>
   <Story of={InlineMessageStories.Actions} />
+</div>
+
+<div className="sb-unstyled">
+  <div className="docs-section">
+    <div className="docs-subsection-description">
+      With <code>actionsPosition=&quot;end&quot;</code> the actions sit to the right of the text,
+      vertically centered, for example a single Button. On mobile widths (below 768px, or{' '}
+      <code>breakpoint=&quot;mobile&quot;</code>) they fall back below the text;{' '}
+      <code>breakpoint=&quot;desktop&quot;</code> keeps them at the end. In Figma this is the{' '}
+      <code>Actions Position</code> property (Desktop only).
+    </div>
+  </div>
+</div>
+
+<div style={{ marginTop: '24px' }}>
+  <Story of={InlineMessageStories.ActionsEnd} />
+</div>
+
+<div className="sb-unstyled">
+  <div className="docs-section">
+    <div className="docs-section-title">Dismissible</div>
+    <div className="docs-subsection-description">
+      Set <code>dismissible</code> to show a close button at the top right. Clicking it hides the
+      message and calls <code>onDismiss</code>. The button is named by <code>dismissLabel</code>{' '}
+      (default &quot;Schliessen&quot;). Use it for hints the user can safely ignore, not for errors
+      that block a task. If you need to keep the message mounted, render it from your own state
+      instead. In Figma this is the <code>Dismissible</code> property.
+    </div>
+  </div>
+</div>
+
+<div style={{ marginTop: '24px' }}>
+  <Story of={InlineMessageStories.Dismissible} />
 </div>
 
 <div className="sb-unstyled">

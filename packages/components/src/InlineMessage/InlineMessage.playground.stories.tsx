@@ -86,9 +86,22 @@ const meta = {
         'Optional content below the body, in the text column (e.g. a Text Link or small Buttons).',
       table: { defaultValue: { summary: 'none' } },
     },
+    actionsPosition: {
+      control: { type: 'inline-radio' },
+      options: ['bottom', 'end'],
+      description:
+        'Where the actions sit: below the body (bottom) or right of the text, vertically centered (end). On mobile widths end falls back to bottom.',
+      table: { defaultValue: { summary: 'bottom' } },
+    },
+    dismissible: {
+      control: 'boolean',
+      description:
+        'Show a close button at the top right. Clicking it hides the message and calls onDismiss.',
+      table: { defaultValue: { summary: 'false' } },
+    },
     status: {
       control: { type: 'inline-radio' },
-      options: ['info', 'success', 'warning', 'error'],
+      options: ['info', 'success', 'warning', 'error', 'promo'],
       description: 'Semantic status variant.',
       table: { defaultValue: { summary: 'info' } },
     },
