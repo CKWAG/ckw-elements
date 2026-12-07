@@ -200,6 +200,11 @@
   font-weight: var(--body-s-emphasized-weight);
 }
 
+.ckw-inline-message--breakpoint-mobile .ckw-inline-message__close > svg {
+  width: calc(100% - 3 * var(--border-weight-m));
+  height: calc(100% - 3 * var(--border-weight-m));
+}
+
 .ckw-inline-message--breakpoint-mobile .ckw-inline-message__body {
   font-size: var(--body-s-size);
   line-height: var(--body-s-height);
@@ -216,6 +221,13 @@
     font-size: var(--body-s-emphasized-size);
     line-height: var(--body-s-emphasized-height);
     font-weight: var(--body-s-emphasized-weight);
+  }
+
+  .ckw-inline-message:not(.ckw-inline-message--breakpoint-desktop)
+    .ckw-inline-message__close
+    > svg {
+    width: calc(100% - 3 * var(--border-weight-m));
+    height: calc(100% - 3 * var(--border-weight-m));
   }
 
   .ckw-inline-message:not(.ckw-inline-message--breakpoint-desktop) .ckw-inline-message__body {
