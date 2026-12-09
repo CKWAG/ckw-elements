@@ -173,11 +173,16 @@ All prop values are lowercase in code. Figma shows the same values in Title Case
 </InlineMessage>
 ```
 
-- `status`: `info` (default), `success`, `warning`, `error`
+- `status`: `info` (default), `success`, `warning`, `error`, `promo` (violet, for offers and news)
 - `title`: React node
 - `children`: React node
 - `icon`: React node; defaults to the status icon
 - `showIcon`: boolean, defaults to true
+- `actions`: React node below the body (e.g. Text Link or small Button)
+- `actionsPosition`: `bottom` (default), `end` (right of the text, vertically centered; falls back to `bottom` on mobile widths)
+- `dismissible`: boolean, shows a close button at the top right; hides the message and calls `onDismiss`
+- `onDismiss`: callback after the close button was clicked
+- `dismissLabel`: accessible name of the close button, defaults to `Schliessen`
 - `breakpoint`: `auto` (default), `desktop`, `mobile`
 - `role`: defaults to `note`
 

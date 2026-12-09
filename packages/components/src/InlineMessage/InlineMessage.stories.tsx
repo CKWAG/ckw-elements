@@ -31,9 +31,22 @@ const meta = {
         'Optional content below the body, in the text column (e.g. a Text Link or small Buttons).',
       table: { category: 'Content' },
     },
+    actionsPosition: {
+      control: { type: 'inline-radio' },
+      options: ['bottom', 'end'],
+      description:
+        'Where the actions sit: below the body (bottom) or right of the text, vertically centered (end).',
+      table: { category: 'Content', defaultValue: { summary: 'bottom' } },
+    },
+    dismissible: {
+      control: 'boolean',
+      description:
+        'Show a close button at the top right. Clicking it hides the message and calls onDismiss.',
+      table: { category: 'General', defaultValue: { summary: 'false' } },
+    },
     status: {
       control: { type: 'inline-radio' },
-      options: ['info', 'success', 'warning', 'error'],
+      options: ['info', 'success', 'warning', 'error', 'promo'],
       description: 'Semantic status variant.',
       table: { category: 'General', defaultValue: { summary: 'info' } },
     },
@@ -146,7 +159,7 @@ const mobileFrameStyle: React.CSSProperties = {
 export const Statuses: Story = {
   render: () => (
     <div style={sectionStyle}>
-      {(['info', 'success', 'warning', 'error'] as const).map((status) => (
+      {(['info', 'success', 'warning', 'error', 'promo'] as const).map((status) => (
         <div key={status} style={rowStyle}>
           <span style={labelStyle}>{status}</span>
           <div style={desktopFrameStyle}>
@@ -282,6 +295,89 @@ export const Actions: Story = {
   ),
 };
 
+/** With `actionsPosition="end"` the actions sit to the right of the text, vertically centered. On mobile widths they fall back below the text. */
+export const ActionsEnd: Story = {
+  render: () => (
+    <div style={sectionStyle}>
+      <div style={rowStyle}>
+        <span style={labelStyle}>Button</span>
+        <div style={desktopFrameStyle}>
+          <InlineMessage
+            title="Statusmeldung"
+            actionsPosition="end"
+            actions={<Button size="small">Jetzt erfassen</Button>}
+          >
+            Hier steht eine kurze Erklärung zum aktuellen Status oder zur nächsten Aktion.
+          </InlineMessage>
+        </div>
+      </div>
+      <div style={rowStyle}>
+        <span style={labelStyle}>Text Link</span>
+        <div style={desktopFrameStyle}>
+          <InlineMessage
+            status="success"
+            actionsPosition="end"
+            actions={<DemoLink>Mehr erfahren</DemoLink>}
+          >
+            Hier steht eine kurze Erklärung zum aktuellen Status oder zur nächsten Aktion.
+          </InlineMessage>
+        </div>
+      </div>
+      <div style={rowStyle}>
+        <span style={labelStyle}>Mobile</span>
+        <div style={mobileFrameStyle}>
+          <InlineMessage
+            breakpoint="mobile"
+            title="Statusmeldung"
+            actionsPosition="end"
+            actions={<Button size="small">Jetzt erfassen</Button>}
+          >
+            Hier steht eine kurze Erklärung zum aktuellen Status oder zur nächsten Aktion.
+          </InlineMessage>
+        </div>
+      </div>
+    </div>
+  ),
+};
+
+/** With `dismissible` a close button sits at the top right. It hides the message and calls `onDismiss`. */
+export const Dismissible: Story = {
+  render: () => (
+    <div style={sectionStyle}>
+      <div style={rowStyle}>
+        <span style={labelStyle}>Default</span>
+        <div style={desktopFrameStyle}>
+          <InlineMessage title="Statusmeldung" dismissible>
+            Hier steht eine kurze Erklärung zum aktuellen Status oder zur nächsten Aktion.
+          </InlineMessage>
+        </div>
+      </div>
+      <div style={rowStyle}>
+        <span style={labelStyle}>With actions</span>
+        <div style={desktopFrameStyle}>
+          <InlineMessage
+            status="promo"
+            title="Standorte kombinieren und profitieren"
+            dismissible
+            actionsPosition="end"
+            actions={<Button size="small">Kombi-Angebot berechnen</Button>}
+          >
+            Weniger Verträge. Weniger Rechnungen. Weniger Aufwand.
+          </InlineMessage>
+        </div>
+      </div>
+      <div style={rowStyle}>
+        <span style={labelStyle}>Mobile</span>
+        <div style={mobileFrameStyle}>
+          <InlineMessage breakpoint="mobile" title="Statusmeldung" dismissible>
+            Hier steht eine kurze Erklärung zum aktuellen Status oder zur nächsten Aktion.
+          </InlineMessage>
+        </div>
+      </div>
+    </div>
+  ),
+};
+
 /** Breakpoint variants match the Figma Desktop and Mobile component variants. */
 export const Breakpoints: Story = {
   render: () => (
@@ -311,7 +407,7 @@ export const AllVariants: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
       <div style={sectionStyle}>
-        {(['info', 'success', 'warning', 'error'] as const).map((status) => (
+        {(['info', 'success', 'warning', 'error', 'promo'] as const).map((status) => (
           <InlineMessage key={status} status={status} title="Statusmeldung">
             Hier steht eine kurze Erklärung zum aktuellen Status oder zur nächsten Aktion.
           </InlineMessage>

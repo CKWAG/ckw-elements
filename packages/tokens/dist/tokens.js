@@ -170,6 +170,9 @@ export const statusWarningBorder = "var(--color-yellow-600)";
 export const statusInfo = "var(--color-blue-50)";
 export const statusInfoText = "var(--color-blue-800)";
 export const statusInfoBorder = "var(--color-blue-300)";
+export const statusPromo = "var(--color-violet-50)";
+export const statusPromoText = "var(--color-violet-800)";
+export const statusPromoBorder = "var(--color-violet-400)";
 export const chartGreyVeryDark = "var(--color-grey-800)";
 export const chartGreyDark = "var(--color-grey-600)";
 export const chartGreyLight = "var(--color-grey-200)";
@@ -545,6 +548,9 @@ export default {
   "status-info": "var(--color-blue-50)",
   "status-info-text": "var(--color-blue-800)",
   "status-info-border": "var(--color-blue-300)",
+  "status-promo": "var(--color-violet-50)",
+  "status-promo-text": "var(--color-violet-800)",
+  "status-promo-border": "var(--color-violet-400)",
   "chart-grey-very-dark": "var(--color-grey-800)",
   "chart-grey-dark": "var(--color-grey-600)",
   "chart-grey-light": "var(--color-grey-200)",
