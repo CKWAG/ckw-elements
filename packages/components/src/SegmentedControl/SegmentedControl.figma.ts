@@ -6,22 +6,28 @@ import figma from 'figma';
 
 const instance = figma.selectedInstance;
 
-const variant = instance.getEnum('Variant', { Default: 'default', Fill: 'fill' });
+// Platform=iOS holds the native Apple control (nested instance "Segmented Control" with
+// "Option" instances); Web and Android hold CKW "Segment" instances. Match exact names so
+// the nested Apple control is never mistaken for a segment.
+const isApple = instance.getEnum('Platform', { iOS: true });
 
 const segments = instance
-  .findLayers((node) => node.type === 'INSTANCE' && node.name.startsWith('Segment'))
+  .findLayers((node) => node.type === 'INSTANCE' && node.name === (isApple ? 'Option' : 'Segment'))
   .filter((node) => node.type === 'INSTANCE');
 
 let activeValue = '';
 const items = segments.map((segment, index) => {
-  const label = segment.getString('Label');
+  const label = isApple ? segment.getString('Title') : segment.getString('Label');
   const value = label ? label.toLowerCase().replace(/\s+/g, '-') : `segment-${index + 1}`;
-  if (segment.getEnum('State', { Active: true })) activeValue = value;
+  const active = isApple
+    ? segment.getEnum('Is Selected', { True: true })
+    : segment.getEnum('State', { Active: true });
+  if (active) activeValue = value;
   return `{ value: '${value}', label: '${label}' }`;
 });
 
 export default {
-  example: figma.code`<SegmentedControl${variant === 'fill' ? ' variant="fill"' : ''}
+  example: figma.code`<SegmentedControl
   segments={[${items.join(', ')}]}
   activeValue="${activeValue}"
   onChange={setActiveValue}

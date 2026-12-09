@@ -51,9 +51,9 @@ global pnpm versions switch to it automatically.
 
 The CI workflow runs Chromatic after its checks pass on pull requests, pushes to `main`, merge
 queues and manual dispatch. It requires the `CHROMATIC_PROJECT_TOKEN` repository secret and human
-approval of visual changes; see [Visual regression review](README.md#visual-regression-review) for
-setup, required checks and fork limitations. Storybook deployment waits for the full CI workflow,
-including Chromatic.
+approval of visual changes via the required `UI Tests` status; visual changes alone do not fail the
+job. See [Visual regression review](README.md#visual-regression-review) for setup, required checks
+and fork limitations. Storybook deployment waits for the full CI workflow, including Chromatic.
 
 No ESLint or test runner is configured. The `lint` scripts are placeholders. Do not add either
 unless explicitly asked.
