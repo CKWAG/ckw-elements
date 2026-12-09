@@ -4,6 +4,8 @@
 
 **Breaking:** `SegmentedControl` no longer has a `variant` prop, and the `SegmentedControlVariant` type is removed. The control now always fills the width of its container with equal-width segments (the former `fill` behaviour).
 
+The active indicator now tracks segment size and position when the control resizes.
+
 Migration:
 
 - `variant="fill"`: remove the prop, the behaviour is now the default.
