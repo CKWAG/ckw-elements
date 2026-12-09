@@ -48,7 +48,6 @@ export type {
   Segment,
   SegmentedControlContentMode,
   SegmentedControlProps,
-  SegmentedControlVariant,
 } from '../SegmentedControl/index.js';
 export { TextLink } from '../TextLink/index.js';
 export type { TextLinkProps, TextLinkSize, TextLinkVariant } from '../TextLink/index.js';

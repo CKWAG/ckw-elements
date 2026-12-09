@@ -24,12 +24,6 @@ const meta = {
     },
   },
   argTypes: {
-    variant: {
-      control: 'radio',
-      options: ['default', 'fill'],
-      description: 'Layout variant. default = auto-width; fill = equal-width stretch.',
-      table: { defaultValue: { summary: 'default' } },
-    },
     contentMode: {
       control: 'radio',
       options: ['label', 'icon-label', 'icon-compact'],
@@ -47,7 +41,6 @@ const meta = {
   },
   args: {
     segments: defaultSegments,
-    variant: 'default',
     contentMode: 'label',
     activeValue: 'a',
   },
@@ -87,7 +80,8 @@ const labelStyle: React.CSSProperties = {
   minWidth: '100px',
 };
 
-export const Variants: Story = {
+/** The control fills the width of its container; constrain the container to make it narrower. */
+export const Width: Story = {
   render: () => {
     const segments3 = [
       { value: 'a', label: 'Label' },
@@ -97,13 +91,15 @@ export const Variants: Story = {
     return (
       <div style={sectionStyle}>
         <div style={rowStyle}>
-          <span style={labelStyle}>Default</span>
-          <SegmentedControl segments={segments3} activeValue="a" />
+          <span style={labelStyle}>Full width</span>
+          <div style={{ flex: 1 }}>
+            <SegmentedControl segments={segments3} activeValue="a" />
+          </div>
         </div>
         <div style={rowStyle}>
-          <span style={labelStyle}>Fill</span>
-          <div style={{ width: '396px' }}>
-            <SegmentedControl segments={segments3} activeValue="a" variant="fill" />
+          <span style={labelStyle}>Fixed width</span>
+          <div style={{ width: '243px' }}>
+            <SegmentedControl segments={segments3} activeValue="a" />
           </div>
         </div>
       </div>
@@ -148,12 +144,7 @@ export const Controlled: Story = {
     ];
 
     return (
-      <SegmentedControl
-        segments={segments}
-        activeValue={activeValue}
-        onChange={setActiveValue}
-        variant="default"
-      />
+      <SegmentedControl segments={segments} activeValue={activeValue} onChange={setActiveValue} />
     );
   },
 };
@@ -238,76 +229,24 @@ export const AllVariants: Story = {
       { value: 'c', label: 'Label', icon: <IconPlaceholder /> },
     ];
 
-    const headerStyle: React.CSSProperties = {
-      fontFamily: 'var(--font-family-brand), sans-serif',
-      fontSize: '13px',
-      fontWeight: 500,
-      color: 'var(--text-secondary)',
-      padding: '0 0 4px 0',
-    };
-
-    const groupStyle: React.CSSProperties = {
-      display: 'flex',
-      flexDirection: 'column',
-      gap: '16px',
-    };
-
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-        <div>
-          <div style={headerStyle}>Default</div>
-          <div style={groupStyle}>
-            <div style={rowStyle}>
-              <span style={labelStyle}>Label only</span>
-              <SegmentedControl segments={segments3} activeValue="a" contentMode="label" />
-            </div>
-            <div style={rowStyle}>
-              <span style={labelStyle}>Icon + Label</span>
-              <SegmentedControl segments={segments3} activeValue="a" contentMode="icon-label" />
-            </div>
-            <div style={rowStyle}>
-              <span style={labelStyle}>Icon compact</span>
-              <SegmentedControl segments={segments3} activeValue="a" contentMode="icon-compact" />
-            </div>
+      <div style={sectionStyle}>
+        <div style={rowStyle}>
+          <span style={labelStyle}>Label only</span>
+          <div style={{ flex: 1 }}>
+            <SegmentedControl segments={segments3} activeValue="a" contentMode="label" />
           </div>
         </div>
-
-        <div>
-          <div style={headerStyle}>Fill</div>
-          <div style={groupStyle}>
-            <div style={rowStyle}>
-              <span style={labelStyle}>Label only</span>
-              <div style={{ flex: 1 }}>
-                <SegmentedControl
-                  segments={segments3}
-                  activeValue="a"
-                  variant="fill"
-                  contentMode="label"
-                />
-              </div>
-            </div>
-            <div style={rowStyle}>
-              <span style={labelStyle}>Icon + Label</span>
-              <div style={{ flex: 1 }}>
-                <SegmentedControl
-                  segments={segments3}
-                  activeValue="a"
-                  variant="fill"
-                  contentMode="icon-label"
-                />
-              </div>
-            </div>
-            <div style={rowStyle}>
-              <span style={labelStyle}>Icon compact</span>
-              <div style={{ flex: 1 }}>
-                <SegmentedControl
-                  segments={segments3}
-                  activeValue="a"
-                  variant="fill"
-                  contentMode="icon-compact"
-                />
-              </div>
-            </div>
+        <div style={rowStyle}>
+          <span style={labelStyle}>Icon + Label</span>
+          <div style={{ flex: 1 }}>
+            <SegmentedControl segments={segments3} activeValue="a" contentMode="icon-label" />
+          </div>
+        </div>
+        <div style={rowStyle}>
+          <span style={labelStyle}>Icon compact</span>
+          <div style={{ flex: 1 }}>
+            <SegmentedControl segments={segments3} activeValue="a" contentMode="icon-compact" />
           </div>
         </div>
       </div>

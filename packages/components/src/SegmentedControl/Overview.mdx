@@ -12,7 +12,7 @@ import * as SegmentedControlPlayground from './SegmentedControl.playground.stori
     Segmented controls allow users to switch between related options, views, or states within the
     same context. They are used to toggle between a small set of mutually exclusive choices while
     keeping the interface clear, lightweight, and easy to scan. The component supports label-only,
-    icon + label, and icon-compact modes, as well as the default and fill layout variants.
+    icon + label, and icon-compact modes and fills the width of its container.
   </div>
 </div>
 
@@ -53,16 +53,16 @@ import * as SegmentedControlPlayground from './SegmentedControl.playground.stori
 
 <div className="sb-unstyled">
   <div className="docs-section">
-    <div className="docs-section-title">Variants</div>
+    <div className="docs-section-title">Width</div>
     <div className="docs-subsection-description">
-      **Default** renders segments at their intrinsic width. **Fill** stretches all segments equally
-      to fill the container width.
+      The control fills the width of its container and gives all segments equal width. To make it
+      narrower, constrain the container or set a width through `className`.
     </div>
   </div>
 </div>
 
 <div style={{ marginTop: '24px' }}>
-  <Story of={SegmentedControlStories.Variants} />
+  <Story of={SegmentedControlStories.Width} />
 </div>
 
 <div className="sb-unstyled">
@@ -124,9 +124,7 @@ import * as SegmentedControlPlayground from './SegmentedControl.playground.stori
 <div className="sb-unstyled">
   <div className="docs-section">
     <div className="docs-section-title">All Variants</div>
-    <div className="docs-subsection-description">
-      Complete matrix showing all icon modes across the default and fill layout variants.
-    </div>
+    <div className="docs-subsection-description">Complete matrix showing all icon modes.</div>
   </div>
 </div>
 

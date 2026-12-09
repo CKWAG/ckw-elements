@@ -198,7 +198,7 @@ All prop values are lowercase in code. Figma shows the same values in Title Case
 - `segments`: array of `{ value, label, icon }`, minimum 2
 - `activeValue`: string
 - `onChange`: `(value: string) => void`
-- `variant`: `default` (auto width), `fill` (equal width)
+- width: the control fills its container with equal-width segments; constrain the container or pass `className` to make it narrower
 - `contentMode`: `label` (default), `icon-label`, `icon-compact`
 - `aria-label` or `aria-labelledby`: accessible name for the radio group
 

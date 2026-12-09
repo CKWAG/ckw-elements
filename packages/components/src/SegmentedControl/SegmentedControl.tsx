@@ -3,7 +3,6 @@
 import React from 'react';
 import './SegmentedControl.css';
 
-export type SegmentedControlVariant = 'default' | 'fill';
 export type SegmentedControlContentMode = 'label' | 'icon-label' | 'icon-compact';
 
 const useIsomorphicLayoutEffect =
@@ -25,8 +24,6 @@ export interface SegmentedControlProps {
   activeValue: string;
   /** Called when the user selects a different segment. */
   onChange?: (value: string) => void;
-  /** Layout variant. default = auto-width segments; fill = equal-width stretch. */
-  variant?: SegmentedControlVariant;
   /**
    * Content display mode:
    * - `label` — label only (default)
@@ -54,14 +51,14 @@ export interface SegmentedControlProps {
  * In icon-compact mode, each segment uses CSS grid with `0fr → 1fr` column
  * transitions to animate the label width — no hidden measurer needed.
  * The indicator is positioned via offsetLeft/offsetWidth in a useLayoutEffect.
- * Two layout types: Default (auto-width) and Fill (equal-width stretch).
+ * Fills the width of its container with equal-width segments; constrain the
+ * width on the container or via `className`.
  * All styling uses semantic design tokens.
  */
 export function SegmentedControl({
   segments,
   activeValue,
   onChange,
-  variant = 'default',
   contentMode = 'label',
   'aria-label': ariaLabel,
   'aria-labelledby': ariaLabelledby,
@@ -104,7 +101,7 @@ export function SegmentedControl({
       requestAnimationFrame(() => setHasAnimated(true));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeValue, segmentsKey, variant, contentMode, hasAnimated]);
+  }, [activeValue, segmentsKey, contentMode, hasAnimated]);
 
   // For compact mode: the grid transition changes segment widths over 250ms.
   // We need to keep re-measuring the indicator during the transition so it
@@ -154,7 +151,6 @@ export function SegmentedControl({
   const classes = [
     'ckw-segmented-control',
     isCompact ? 'ckw-segmented-control--compact' : '',
-    variant === 'fill' ? 'ckw-segmented-control--fill' : '',
     className ?? '',
   ]
     .filter(Boolean)
@@ -184,7 +180,7 @@ export function SegmentedControl({
         />
       )}
 
-      {segments.map((segment) => {
+      {segments.map((segment, index) => {
         const isActive = segment.value === activeValue;
         const showIcon = contentMode === 'icon-label' || isCompact;
         const showLabel = contentMode === 'label' || contentMode === 'icon-label' || isCompact;
@@ -221,6 +217,7 @@ export function SegmentedControl({
             aria-label={segment.label}
             tabIndex={isActive ? 0 : -1}
             onClick={() => onChange?.(segment.value)}
+            onKeyDown={(event) => handleKeyDown(event, index)}
           >
             {isCompact ? (
               /* Compact: inner wrapper so icon+label stay grouped for centering */

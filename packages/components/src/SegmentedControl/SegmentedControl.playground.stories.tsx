@@ -25,12 +25,6 @@ const meta = {
     },
   },
   argTypes: {
-    variant: {
-      control: 'radio',
-      options: ['default', 'fill'],
-      description: 'Layout variant. default = auto-width; fill = equal-width stretch.',
-      table: { defaultValue: { summary: 'default' } },
-    },
     contentMode: {
       control: 'radio',
       options: ['label', 'icon-label', 'icon-compact'],
@@ -48,7 +42,6 @@ const meta = {
   },
   args: {
     segments: defaultSegments,
-    variant: 'default',
     contentMode: 'label',
     activeValue: 'a',
   },
@@ -60,7 +53,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {
   name: 'Playground',
-  render: ({ variant, contentMode, activeValue }) => {
+  render: ({ contentMode, activeValue }) => {
     const [currentValue, setCurrentValue] = React.useState(activeValue);
     const showIcons = contentMode !== 'label';
     const segments = [
@@ -76,7 +69,6 @@ export const Playground: Story = {
     return (
       <div style={{ maxWidth: '600px' }}>
         <SegmentedControl
-          variant={variant}
           contentMode={contentMode}
           segments={segments}
           activeValue={currentValue}
