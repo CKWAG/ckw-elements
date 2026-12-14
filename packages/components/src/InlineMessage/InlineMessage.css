@@ -301,27 +301,11 @@
 
 /* ============================================
    Windows High Contrast (forced colors)
-   Backgrounds are replaced there: the border keeps the shape and the
-   status bar keeps its colour as a system colour.
+   The status bar is a background, which forced colors removes: draw it in a
+   system colour. Border, text and close button are mapped by the browser.
    ============================================ */
 
 @media (forced-colors: active) {
-  .ckw-inline-message {
-    border-color: CanvasText;
-  }
-
-  .ckw-inline-message__close {
-    color: ButtonText;
-  }
-
-  .ckw-inline-message__close:hover {
-    outline: var(--border-weight-s) solid ButtonText;
-  }
-
-  .ckw-inline-message__close:focus-visible {
-    outline: var(--border-weight-m) solid Highlight;
-  }
-
   .ckw-inline-message__status {
     forced-color-adjust: none;
     background-color: CanvasText;
