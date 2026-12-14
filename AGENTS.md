@@ -227,7 +227,8 @@ When adding a component, also:
 - Controlled and uncontrolled usage for stateful components.
 - `type="button"` on every `<button>` that is not meant to submit.
 - Accessible name, `aria-invalid`/`aria-describedby` for error and help text, decorative icons `aria-hidden`.
-- `:focus-visible`, `@media (forced-colors: active)` and `@media (prefers-reduced-motion: reduce)` in the CSS.
+- `:focus-visible` and `@media (prefers-reduced-motion: reduce)` in the CSS; `@media (forced-colors: active)` only
+  where the browser cannot map the look itself (see CSS below).
 - A `<Component>.test.tsx` covering roles, keyboard, controlled/uncontrolled, disabled, ref/prop forwarding and axe.
 - Props referenced by `<Component>.figma.ts` keep their names and values; run `pnpm figma:parse` after any API change.
 
@@ -235,8 +236,11 @@ When adding a component, also:
 
 - Class names use the `ckw-<component>` prefix with BEM-style elements/modifiers.
 - Component-level custom properties use `--ckw-<component>-*` and are set from semantic tokens.
-- Provide visible focus styles (`:focus-visible`) and check `@media (forced-colors: active)` and
-  `prefers-reduced-motion` for anything that relies on color, borders or animation.
+- Provide visible focus styles (`:focus-visible`) and respect `prefers-reduced-motion` for animation.
+- Keep `@media (forced-colors: active)` minimal. The browser already maps text, borders, links, native
+  disabled controls and gradients to system colours. Add a rule only where something would vanish or appear
+  wrongly: a shape or state shown only by `box-shadow` or `background-color`, or a `transparent` border or
+  outline (it turns visible). Never design a new look for it (no extra borders, dashes or hover styles).
 - Never hardcode hex colors, spacing, radii or shadows — always `var(--token-name)`.
 
 ### Accessibility

@@ -58,7 +58,7 @@ convention, say so and ask.
 - Tests: add `<Name>.test.tsx` (Vitest + Testing Library + `axe` from `src/test/axe.ts`); copy the pattern of
   `SegmentedControl.test.tsx`. Cover roles, keyboard, controlled/uncontrolled, disabled, ref and prop forwarding, axe.
 - Meet the "Quality checklist (every component)" in `AGENTS.md`: `forwardRef`, native props, `type="button"`,
-  `:focus-visible`, `forced-colors`, `prefers-reduced-motion`. Prefer native elements, else a Radix primitive.
+  `:focus-visible`, `prefers-reduced-motion`, and `forced-colors` rules only where the browser cannot map the look. Prefer native elements, else a Radix primitive.
 
 ## 4. Check
 
