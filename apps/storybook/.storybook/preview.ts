@@ -12,13 +12,16 @@ const preview: Preview = {
     a11y: {
       // Every story is an axe test in `pnpm test` (addon-vitest); violations fail CI.
       test: 'error',
-      context: {
-        include: ['body'],
-        // Token contrast below WCAG AA, see KNOWN_ISSUES.md "Token colour contrast".
-        // Remove these once the tokens are fixed in Figma.
-        exclude: [
-          '.ckw-badge--error .ckw-badge__label',
-          '[data-placeholder] > .ckw-select__value > span',
+      context: { include: ['body'] },
+      config: {
+        rules: [
+          {
+            // Token contrast below WCAG AA, see KNOWN_ISSUES.md "Token colour contrast".
+            // Only the contrast rule skips these nodes. Remove once the tokens are fixed in Figma.
+            id: 'color-contrast',
+            selector:
+              '*:not(.ckw-badge--error .ckw-badge__label):not([data-placeholder] > .ckw-select__value > span)',
+          },
         ],
       },
     },
