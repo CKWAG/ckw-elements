@@ -81,6 +81,8 @@ requires for normal text:
 | Placeholder in `Select` and `InputField` | `--text-tertiary` on `--background-input` | 3.05:1 |
 
 Both are design decisions in the CKW Elements Figma file; the fix belongs in the tokens (Tokens Studio), not in
-component CSS. Until then the two tests exclude exactly these selectors and point here. axe cannot check the
-native `::placeholder` of `InputField`, so only `Select` is excluded in tests, but the same token applies.
-Remove the exclusions once the tokens are changed.
+component CSS. Until then, tests and Storybook a11y checks exclude exactly these selectors for the
+`color-contrast` rule only; every other axe rule still checks them. In component tests this is the
+`contrastExclude` option of `axe()` (`packages/components/src/test/axe.ts`), with a comment pointing here.
+axe cannot check the native `::placeholder` of `InputField`, so only the `Select` placeholder needs an
+exclusion, but the same token applies. Remove the exclusions once the tokens are changed.

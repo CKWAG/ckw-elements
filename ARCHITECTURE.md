@@ -117,6 +117,7 @@ ckw-elements/
 | TypeScript       | 7.x      | Type safety (strict mode)                |
 | Storybook        | 10.x     | Documentation site + component explorer  |
 | Vite             | 8.x      | Build tool (via @storybook/react-vite)   |
+| Vitest           | 5.x      | Browser-mode tests (Playwright Chromium) |
 
 ### Package Status
 

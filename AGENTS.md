@@ -62,8 +62,11 @@ Tests run in a real Chromium (Vitest browser mode with Playwright), never in jsd
   queries and `userEvent` from `vitest/browser` (real browser events). `axe` from `src/test/axe.ts` checks
   accessibility with tokens and component CSS loaded, colour contrast included.
 - **Story tests** — `apps/storybook` runs every story through `@storybook/addon-vitest`; `@storybook/addon-a11y`
-  checks every story with axe (`a11y.test` in `.storybook/preview.ts`; `'error'` fails the story).
-- Exclusions are allowed only for issues documented in `KNOWN_ISSUES.md`, with a comment pointing there.
+  checks every story with axe (`a11y.test` in `.storybook/preview.ts`: `'todo'` reports, `'error'` fails the story).
+- Exclusions are allowed only for issues documented in `KNOWN_ISSUES.md`, with a comment pointing there, and only
+  for the affected rule (`axe(container, { contrastExclude: [...] })` for token contrast).
+- Both test scripts build `@ckwag/elements-icons` first (`pretest`). CI and the release workflow run `pnpm test`
+  after the token build, with the cached Playwright Chromium headless shell.
 
 No ESLint is configured; the `lint` scripts are placeholders. Do not add ESLint unless explicitly asked.
 
@@ -75,9 +78,9 @@ Run what CI runs before you open a pull request. The full set, in CI order:
 pnpm install --frozen-lockfile
 pnpm format:check
 pnpm typecheck
-pnpm test
 pnpm --filter @ckwag/elements-tokens run build
 pnpm tokens:check
+pnpm test
 pnpm --filter @ckwag/elements run build
 pnpm --filter @ckwag/elements-storybook run build
 pnpm release:check
@@ -417,6 +420,7 @@ string value).
 | --- | ---------------------------------------------------------------------------------- |
 | M1  | Gradient `$type` is `"color"` but value is `linear-gradient()` — works in practice |
 | M3  | `theme.ts` brand colors are hardcoded hex (Storybook `create()` needs raw strings) |
+| M4  | Two token pairs below WCAG AA contrast; excluded from colour contrast checks only  |
 | L3  | No root `tsconfig.json` — package configs extend `tsconfig.base.json`              |
 | L9  | React import required in all TSX until the JSX runtime is changed                  |
 | L10 | SSR unsupported; Next.js must render components client-side only                   |
