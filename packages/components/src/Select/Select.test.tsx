@@ -248,7 +248,7 @@ describe('Select', () => {
     );
     // KNOWN_ISSUES.md "Token colour contrast": placeholder text (text-tertiary) is 3.05:1.
     const placeholder = ['[data-placeholder] > .ckw-select__value > span'];
-    expect(await axe(container, {}, placeholder)).toHaveNoViolations();
+    expect(await axe(container, { contrastExclude: placeholder })).toHaveNoViolations();
 
     await userEvent.click(screen.getByRole('combobox'));
     const listbox = await screen.findByRole('listbox');
