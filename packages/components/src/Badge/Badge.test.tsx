@@ -103,7 +103,7 @@ describe('Badge', () => {
       );
       // KNOWN_ISSUES.md "Token colour contrast": error text on error background is 4.28:1.
       const exclude = status === 'error' ? ['.ckw-badge--error .ckw-badge__label'] : [];
-      expect(await axe(container, {}, exclude)).toHaveNoViolations();
+      expect(await axe(container, { contrastExclude: exclude })).toHaveNoViolations();
     },
   );
 });
