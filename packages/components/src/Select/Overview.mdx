@@ -43,7 +43,7 @@ import * as SelectPlayground from './Select.playground.stories';
     <div className="docs-subsection-description">
       Empty shows the placeholder ("Bitte wählen"). Hover turns the border green; focus and the open
       list keep the field white and add the green border plus a soft ring. Error and Disabled match
-      Input Field.
+      Input Field, including the focus ring in the error state.
     </div>
   </div>
 </div>
@@ -87,7 +87,10 @@ import * as SelectPlayground from './Select.playground.stories';
       Space or the arrow keys; arrow keys move through the options, typing jumps to matching
       options, Enter selects and Escape closes. The label is linked to the field, help and error
       text via <code>aria-describedby</code>. With <code>name</code>, a hidden native select submits
-      the value with the form.
+      the value with the form. When a required Select is empty, an invalid submit focuses the field
+      itself, not the hidden select. Native and ARIA props such as <code>onBlur</code> or{' '}
+      <code>aria-label</code> go to the field. The info button is named "Weitere Informationen"
+      unless you pass <code>infoLabel</code>.
     </div>
   </div>
 </div>

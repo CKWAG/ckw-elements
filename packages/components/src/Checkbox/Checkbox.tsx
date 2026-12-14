@@ -20,7 +20,11 @@ export interface CheckboxProps extends Omit<
   errorText?: string;
   /** Checked state (controlled). `'indeterminate'` shows a dash, e.g. for a "select all" parent. */
   checked?: CheckboxChecked;
-  /** Initial checked state (uncontrolled). */
+  /**
+   * Initial checked state (uncontrolled). `form.reset()` restores the checked state but not
+   * `'indeterminate'` (a DOM-only property): after a reset the box shows unchecked. Use a
+   * controlled `checked` if the indeterminate state must survive a reset.
+   */
   defaultChecked?: CheckboxChecked;
   /** Called with the new checked state when the user toggles the checkbox. */
   onCheckedChange?: (checked: boolean) => void;

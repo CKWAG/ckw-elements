@@ -112,8 +112,10 @@ import * as CheckboxPlayground from './Checkbox.playground.stories';
       A native <code>&lt;input type="checkbox"&gt;</code> (WAI-ARIA checkbox pattern): Space toggles
       it, the label is clickable, indeterminate is announced as "mixed" and the value submits with
       the form. Help and error text are linked with <code>aria-describedby</code>, errors set{' '}
-      <code>aria-invalid</code>. A Checkbox Group is a <code>role="group"</code> labelled by its
-      question. In Windows High Contrast the checked box keeps a system-colour border and mark.
+      <code>aria-invalid</code>. A form reset does not restore an uncontrolled indeterminate state.
+      A Checkbox Group is a <code>role="group"</code> labelled by its question; its info button is
+      named "Weitere Informationen" unless you pass <code>infoLabel</code>. In Windows High Contrast
+      the check mark follows the system text colour.
     </div>
   </div>
 </div>

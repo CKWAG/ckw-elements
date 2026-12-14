@@ -87,8 +87,10 @@ import * as RadioGroupPlayground from './RadioGroup.playground.stories';
       inside <code>role="radiogroup"</code>, labelled by the question (WAI-ARIA radio group
       pattern): Tab moves into the group to the selected option, the arrow keys move and select,
       Space selects the focused option. Help and error text are linked with{' '}
-      <code>aria-describedby</code>; errors set <code>aria-invalid</code> on the options. In Windows
-      High Contrast the dot is drawn in a system colour.
+      <code>aria-describedby</code>; errors set <code>aria-invalid</code> on the options. Without{' '}
+      <code>value</code> the native radios keep the selection, so a form reset returns to{' '}
+      <code>defaultValue</code>. The info button is named "Weitere Informationen" unless you pass{' '}
+      <code>infoLabel</code>. In Windows High Contrast the dot is drawn in a system colour.
     </div>
   </div>
 </div>

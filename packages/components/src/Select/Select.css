@@ -26,6 +26,12 @@
   box-shadow: inset 0 0 0 1px var(--border-active);
 }
 
+/* Error + focus (keyboard) or open: error border plus the default focus ring (WCAG 2.4.7) */
+.ckw-select.ckw-input-field--error:not(.ckw-input-field--disabled)
+  .ckw-select__trigger:is(:focus-visible, [data-state='open']) {
+  outline-color: var(--border-hover);
+}
+
 .ckw-input-field--disabled .ckw-select__trigger {
   cursor: not-allowed;
 }
@@ -140,4 +146,32 @@
 .ckw-select__check > svg {
   width: 100%;
   height: 100%;
+}
+
+/* ============================================
+   Reduced motion
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .ckw-select__chevron {
+    transition: none;
+  }
+}
+
+/* Windows High Contrast (forced colors): the list's shadow and the highlighted
+   option's background disappear, so draw them with system colours. */
+@media (forced-colors: active) {
+  .ckw-select__content {
+    border: var(--border-weight-s) solid CanvasText;
+  }
+
+  .ckw-select__item[data-highlighted] {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+
+  .ckw-select__item[data-disabled] {
+    color: GrayText;
+  }
 }

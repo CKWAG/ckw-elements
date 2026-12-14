@@ -94,3 +94,17 @@ selects the focused radio only if an arrow key is still pressed at that moment. 
 constraint: test helpers that send `keydown` and `keyup` at once (for example Playwright `press` or
 `userEvent.keyboard('{ArrowRight}')`) move focus without selecting. The keyboard tests therefore hold the key
 (`{ArrowRight>}`), wait until focus has moved, and only then release it (`{/ArrowRight}`).
+
+## Required Select focuses the hidden native select
+
+`Select` is built on `@radix-ui/react-select`, which takes part in form validation through a hidden native
+`<select>` (`aria-hidden="true"`, `tabindex="-1"`, visually hidden). With `required` and no value, an invalid
+submit makes the browser focus that hidden element and anchor its validation bubble to it: keyboard and screen
+reader users end up on an element they cannot see or use, and the visible trigger gets no focus.
+
+Workaround in `Select.tsx`: the root listens for the `invalid` event in the capture phase (it does not bubble).
+For the hidden select it calls `preventDefault()`, which stops the browser from focusing it and from showing the
+native bubble, and focuses the trigger instead. Because the native bubble is suppressed, show the reason with
+`errorText`. Limitation: the browser still focuses the first invalid control it handles itself, so when another
+field of the form is invalid too, that field ends up focused, even if it comes after the Select. Remove the
+workaround if Radix moves focus to the trigger itself.

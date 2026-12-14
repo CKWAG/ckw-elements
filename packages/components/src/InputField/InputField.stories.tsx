@@ -17,7 +17,7 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** Basic input field with default label and placeholder. */
+/** Basic input field with a label and a placeholder. */
 export const Basic: Story = {
   args: {
     label: 'Label',
@@ -68,7 +68,7 @@ export const Empty: Story = {
         <div key={stateLabel} style={rowStyle}>
           <span style={labelStyle}>{stateLabel}</span>
           <div style={fieldWidth}>
-            <InputField {...props} />
+            <InputField label="Label" placeholder="Placeholder" {...props} />
           </div>
         </div>
       ))}
@@ -95,7 +95,7 @@ export const Filled: Story = {
         <div key={stateLabel} style={rowStyle}>
           <span style={labelStyle}>{stateLabel}</span>
           <div style={fieldWidth}>
-            <InputField {...props} />
+            <InputField label="Label" placeholder="Placeholder" {...props} />
           </div>
         </div>
       ))}
@@ -109,7 +109,7 @@ export const Specials: Story = {
       <div style={rowStyle}>
         <span style={labelStyle}>Icon</span>
         <div style={fieldWidth}>
-          <InputField defaultValue="Input" icon={<IconPlaceholder size={20} />} />
+          <InputField label="Label" defaultValue="Input" icon={<IconPlaceholder size={20} />} />
         </div>
       </div>
       <div style={rowStyle}>
@@ -137,13 +137,13 @@ export const Specials: Story = {
       <div style={rowStyle}>
         <span style={labelStyle}>Optional</span>
         <div style={fieldWidth}>
-          <InputField defaultValue="Input" optional />
+          <InputField label="Label" defaultValue="Input" optional />
         </div>
       </div>
       <div style={rowStyle}>
         <span style={labelStyle}>Info</span>
         <div style={fieldWidth}>
-          <InputField defaultValue="Input" showInfo />
+          <InputField label="Label" defaultValue="Input" showInfo />
         </div>
       </div>
     </div>
@@ -214,12 +214,17 @@ export const AllVariants: Story = {
               <span style={labelStyle}>{stateLabel}</span>
               <div style={cellStyle}>
                 <div style={fieldWidth}>
-                  <InputField {...props} />
+                  <InputField label="Label" placeholder="Placeholder" {...props} />
                 </div>
               </div>
               <div style={cellStyle}>
                 <div style={fieldWidth}>
-                  <InputField defaultValue="Input" {...props} />
+                  <InputField
+                    label="Label"
+                    placeholder="Placeholder"
+                    defaultValue="Input"
+                    {...props}
+                  />
                 </div>
               </div>
             </React.Fragment>

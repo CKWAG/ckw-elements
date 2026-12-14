@@ -166,25 +166,24 @@
 
 /* ============================================
    Forced colors (Windows High Contrast)
-   The checked fill is a background, which forced colors removes:
-   keep the mark and a system-colour border visible.
+   The checked fill disappears; the mark follows the system text colour.
+   Disabled boxes use colours instead of opacity, so set GrayText.
    ============================================ */
 
 @media (forced-colors: active) {
-  .ckw-checkbox__box:is(:checked, :indeterminate) {
-    border-color: Highlight;
-  }
-
-  .ckw-checkbox__mark {
-    forced-color-adjust: none;
-    color: Highlight;
-  }
-
-  .ckw-checkbox__box:disabled {
-    border-color: GrayText;
-  }
-
+  .ckw-checkbox__box:disabled,
   .ckw-checkbox__box:disabled ~ .ckw-checkbox__mark {
+    border-color: GrayText;
     color: GrayText;
+  }
+}
+
+/* ============================================
+   Reduced motion
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .ckw-checkbox__box {
+    transition: none;
   }
 }

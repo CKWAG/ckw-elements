@@ -222,6 +222,13 @@
   background-color: var(--background-input);
 }
 
+/* Error + focus — keeps the error border and adds the same outline ring as the default focus,
+   so focus is visible in the error state too (WCAG 2.4.7). */
+.ckw-input-field--error:not(.ckw-input-field--disabled)
+  .ckw-input-field__inner:has(.ckw-input-field__input:focus) {
+  outline-color: var(--border-hover);
+}
+
 .ckw-input-field__error {
   display: flex;
   gap: var(--spacing-2xs);
@@ -302,4 +309,31 @@
   outline-color: var(--border-hover);
   border-color: var(--border-active);
   box-shadow: inset 0 0 0 1px var(--border-active);
+}
+
+/* ============================================
+   Reduced motion
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .ckw-input-field__inner {
+    transition: none;
+  }
+}
+
+/* ============================================
+   Windows High Contrast (forced colors)
+   The browser maps text and borders to system colours itself. Only the idle
+   outline needs help: transparent would turn visible, so it uses Canvas.
+   ============================================ */
+
+@media (forced-colors: active) {
+  .ckw-input-field__inner {
+    outline-color: Canvas;
+  }
+
+  .ckw-input-field--disabled :is(.ckw-input-field__inner, .ckw-input-field__input) {
+    border-color: GrayText;
+    color: GrayText;
+  }
 }
