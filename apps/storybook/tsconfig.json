@@ -1,4 +1,4 @@
 {
   "extends": "../../tsconfig.base.json",
-  "include": [".storybook", "src"]
+  "include": [".storybook", "src", "vitest.config.ts"]
 }

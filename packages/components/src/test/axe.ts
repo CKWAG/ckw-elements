@@ -1,5 +1,14 @@
 import axeCore from 'axe-core';
-import type { AxeResults, RunOptions } from 'axe-core';
+import type { AxeResults } from 'axe-core';
+
+/** Options for {@link axe}. */
+export interface AxeOptions {
+  /**
+   * Selectors left out of the `color-contrast` rule only; every other rule still
+   * checks them. Only for token contrast issues documented in KNOWN_ISSUES.md.
+   */
+  contrastExclude?: string[];
+}
 
 /**
  * Runs axe-core against a rendered element in the real browser.
@@ -8,12 +17,26 @@ import type { AxeResults, RunOptions } from 'axe-core';
  */
 export async function axe(
   element: Element,
-  options: RunOptions = {},
-  /** Selectors to leave out, only for documented issues in KNOWN_ISSUES.md. */
-  exclude: string[] = [],
+  { contrastExclude = [] }: AxeOptions = {},
 ): Promise<AxeResults> {
-  const context = exclude.length ? { include: [element], exclude } : element;
-  return axeCore.run(context, { resultTypes: ['violations'], ...options });
+  if (contrastExclude.length === 0) {
+    return axeCore.run(element, { resultTypes: ['violations'] });
+  }
+
+  // axe-core cannot exclude nodes from a single rule, so colour contrast runs
+  // separately with the exclusions and all other rules run on the full element.
+  const allButContrast = await axeCore.run(element, {
+    resultTypes: ['violations'],
+    rules: { 'color-contrast': { enabled: false } },
+  });
+  const contrast = await axeCore.run(
+    { include: [element], exclude: contrastExclude },
+    { resultTypes: ['violations'], runOnly: { type: 'rule', values: ['color-contrast'] } },
+  );
+  return {
+    ...allButContrast,
+    violations: [...allButContrast.violations, ...contrast.violations],
+  };
 }
 
 /**
