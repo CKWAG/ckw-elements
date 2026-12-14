@@ -281,14 +281,6 @@
     .ckw-segmented-control__segment[data-state='checked'] {
     border: var(--border-weight-m) solid Highlight;
   }
-
-  /* opacity alone is not a reliable disabled cue in forced colors */
-  .ckw-segmented-control[data-disabled] .ckw-segmented-control__label,
-  .ckw-segmented-control[data-disabled] .ckw-segmented-control__icon,
-  .ckw-segmented-control__segment:disabled .ckw-segmented-control__label,
-  .ckw-segmented-control__segment:disabled .ckw-segmented-control__icon {
-    color: GrayText;
-  }
 }
 
 /* ============================================

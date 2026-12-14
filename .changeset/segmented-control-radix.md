@@ -18,5 +18,4 @@
 - The indicator follows the active segment with a `ResizeObserver` (no polling loop), is positioned with layout
   values (correct inside transformed or scaling dialogs), slides only on a value change and respects
   `prefers-reduced-motion`. Server-rendered HTML shows the selected segment before hydration.
-- A disabled control is faded once (no extra fade on its segments); in forced-colors mode disabled text uses
-  `GrayText`.
+- A disabled control is faded once (no extra fade on its segments).
