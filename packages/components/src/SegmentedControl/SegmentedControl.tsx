@@ -6,14 +6,23 @@ import './SegmentedControl.css';
 
 export type SegmentedControlContentMode = 'label' | 'icon-label' | 'icon-compact';
 
+/** Duration of the indicator slide on a value change, in ms (matches the CSS). */
+const SLIDE_MS = 250;
+
 const useIsomorphicLayoutEffect =
   typeof window === 'undefined' ? React.useEffect : React.useLayoutEffect;
 
 export interface Segment {
   /** Unique value identifying this segment. */
   value: string;
-  /** Visible label text. */
+  /** Visible label text. Also the accessible name unless `aria-label` is set. */
   label?: string;
+  /**
+   * Accessible name of the segment. Required when the segment has no `label`
+   * (icon only); without a label or an `aria-label` the radio has no name.
+   * Overrides `label` as the accessible name when both are set.
+   */
+  'aria-label'?: string;
   /** Optional icon (24×24 SVG recommended). */
   icon?: React.ReactNode;
   /** Disables this segment only. */
@@ -22,11 +31,14 @@ export interface Segment {
 
 export interface SegmentedControlProps extends Omit<
   React.ComponentPropsWithoutRef<'div'>,
-  'onChange' | 'defaultValue' | 'dir' | 'children'
+  'onChange' | 'defaultValue' | 'children'
 > {
   /** Array of segments to render. Minimum 2. */
   segments: Segment[];
-  /** The `value` of the active segment (controlled). Omit it to let the component manage its own state. */
+  /**
+   * The `value` of the active segment (controlled). Omit it to let the component manage its own state.
+   * Takes precedence over the deprecated `activeValue` when both are set.
+   */
   value?: string;
   /** The `value` of the initially active segment when uncontrolled. Defaults to the first segment. */
   defaultValue?: string;
@@ -48,6 +60,11 @@ export interface SegmentedControlProps extends Omit<
    *   uses CSS grid `0fr → 1fr` for smooth label animation.
    */
   contentMode?: SegmentedControlContentMode;
+  /**
+   * Reading direction. Set `rtl` in right-to-left layouts so the arrow keys
+   * follow the visual order. Defaults to `ltr`.
+   */
+  dir?: 'ltr' | 'rtl';
   /** Disables the whole control. */
   disabled?: boolean;
   /** Marks the control as required inside a form. */
@@ -92,6 +109,7 @@ export const SegmentedControl = React.forwardRef<HTMLDivElement, SegmentedContro
       disabled,
       required,
       name,
+      dir,
       className,
       ...rest
     },
@@ -114,8 +132,14 @@ export const SegmentedControl = React.forwardRef<HTMLDivElement, SegmentedContro
     const [indicator, setIndicator] = React.useState<{
       left: number;
       width: number;
+      /** Remaining slide time in ms; 0 moves the indicator without a transition. */
+      duration: number;
     } | null>(null);
-    const [hasAnimated, setHasAnimated] = React.useState(false);
+    // The indicator slides only for a value change. Resize-driven updates inside
+    // that slide reuse the remaining time, so it still ends with the layout
+    // (compact mode) instead of restarting a full transition on every frame.
+    const slideUntilRef = React.useRef(0);
+    const prevValueRef = React.useRef(currentValue);
 
     const isCompact = contentMode === 'icon-compact';
 
@@ -135,27 +159,26 @@ export const SegmentedControl = React.forwardRef<HTMLDivElement, SegmentedContro
         setIndicator(null);
         return;
       }
-      const cRect = container.getBoundingClientRect();
-      const aRect = activeEl.getBoundingClientRect();
-      const borderLeft = parseFloat(getComputedStyle(container).borderLeftWidth) || 0;
-      const next = { left: aRect.left - cRect.left - borderLeft, width: aRect.width };
+      // Layout values (not getBoundingClientRect) so a transformed ancestor,
+      // e.g. a dialog scaling in, does not distort the position. The segments'
+      // offsetParent is the position: relative root.
+      const remaining = Math.max(0, Math.round(slideUntilRef.current - performance.now()));
+      const next = { left: activeEl.offsetLeft, width: activeEl.offsetWidth };
       setIndicator((prev) =>
-        prev && prev.left === next.left && prev.width === next.width ? prev : next,
+        prev && prev.left === next.left && prev.width === next.width
+          ? prev
+          : { ...next, duration: prev ? remaining : 0 },
       );
     }, [currentValue]);
 
     // Measure before paint when the selection, the segments or the mode change.
     useIsomorphicLayoutEffect(() => {
+      if (prevValueRef.current !== currentValue) {
+        prevValueRef.current = currentValue;
+        slideUntilRef.current = performance.now() + SLIDE_MS;
+      }
       updateIndicator();
     }, [updateIndicator, segmentsKey, contentMode]);
-
-    // Enable the slide transition only after the first measurement, so the
-    // indicator does not animate in from the left on mount.
-    React.useEffect(() => {
-      if (!indicator || hasAnimated) return;
-      const frame = requestAnimationFrame(() => setHasAnimated(true));
-      return () => cancelAnimationFrame(frame);
-    }, [indicator, hasAnimated]);
 
     // Keep the indicator in sync when the container or any segment resizes
     // (compact label animation, container width, font loading, zoom).
@@ -187,6 +210,7 @@ export const SegmentedControl = React.forwardRef<HTMLDivElement, SegmentedContro
         {...rest}
         ref={setRefs}
         className={classes}
+        dir={dir}
         value={currentValue}
         onValueChange={handleValueChange}
         disabled={disabled}
@@ -200,13 +224,14 @@ export const SegmentedControl = React.forwardRef<HTMLDivElement, SegmentedContro
             aria-hidden="true"
             className={[
               'ckw-segmented-control__indicator',
-              hasAnimated ? 'ckw-segmented-control__indicator--animated' : '',
+              indicator.duration > 0 ? 'ckw-segmented-control__indicator--animated' : '',
             ]
               .filter(Boolean)
               .join(' ')}
             style={{
               transform: `translateX(${indicator.left}px)`,
               width: `${indicator.width}px`,
+              transitionDuration: indicator.duration > 0 ? `${indicator.duration}ms` : undefined,
             }}
           />
         )}
@@ -253,8 +278,9 @@ export const SegmentedControl = React.forwardRef<HTMLDivElement, SegmentedContro
               className={segmentClasses}
               value={segment.value}
               disabled={segment.disabled}
-              // An icon-only segment has no text, so the label is the accessible name.
-              aria-label={segment.label}
+              // The label text is always in the DOM (also when faded in compact
+              // mode) and names the radio; icon-only segments need aria-label.
+              aria-label={segment['aria-label']}
             >
               {isCompact ? (
                 /* Compact: inner wrapper so icon + label stay grouped for centering */

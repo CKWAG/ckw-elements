@@ -45,13 +45,22 @@
   box-shadow: var(--shadow-xs);
   border-radius: var(--border-radius-full);
   pointer-events: none;
-  will-change: transform, width;
 }
 
 .ckw-segmented-control__indicator--animated {
   transition:
     transform 250ms cubic-bezier(0.4, 0, 0.2, 1),
     width 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/*
+ * Fallback before the indicator is measured (server-rendered HTML, before
+ * hydration): the checked segment itself shows the indicator look.
+ */
+.ckw-segmented-control:not(:has(> .ckw-segmented-control__indicator))
+  .ckw-segmented-control__segment[data-state='checked'] {
+  background-color: var(--background-input);
+  box-shadow: var(--shadow-xs);
 }
 
 /* ============================================
@@ -219,7 +228,9 @@
   cursor: not-allowed;
 }
 
-.ckw-segmented-control__segment:disabled:not([data-state='checked']) {
+/* A single disabled segment; a disabled group is already faded on the root */
+.ckw-segmented-control:not([data-disabled])
+  .ckw-segmented-control__segment:disabled:not([data-state='checked']) {
   opacity: 0.4;
 }
 
@@ -241,6 +252,7 @@
   outline-offset: 2px;
 }
 
+/* @deprecated Docs-only; prefer the `disabled` prop. Kept as public CSS API. */
 .ckw-segmented-control--state-disabled {
   opacity: 0.4;
   pointer-events: none;
@@ -264,8 +276,18 @@
     border-color: Canvas;
   }
 
-  .ckw-segmented-control__indicator {
+  .ckw-segmented-control__indicator,
+  .ckw-segmented-control:not(:has(> .ckw-segmented-control__indicator))
+    .ckw-segmented-control__segment[data-state='checked'] {
     border: var(--border-weight-m) solid Highlight;
+  }
+
+  /* opacity alone is not a reliable disabled cue in forced colors */
+  .ckw-segmented-control[data-disabled] .ckw-segmented-control__label,
+  .ckw-segmented-control[data-disabled] .ckw-segmented-control__icon,
+  .ckw-segmented-control__segment:disabled .ckw-segmented-control__label,
+  .ckw-segmented-control__segment:disabled .ckw-segmented-control__icon {
+    color: GrayText;
   }
 }
 

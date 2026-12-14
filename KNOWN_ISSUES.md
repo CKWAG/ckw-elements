@@ -90,7 +90,7 @@ exclusion, but the same token applies. Remove the exclusions once the tokens are
 ## SegmentedControl selects on arrow keys only while the key is held
 
 `SegmentedControl` uses `@radix-ui/react-radio-group`. Radix moves focus on the next tick after `keydown` and
-selects the focused radio only if an arrow key is still pressed at that moment. People and screen readers hold
-keys long enough; tools that send `keydown` and `keyup` at once (Playwright `press`, some switch-access
-software) move focus without selecting. Space still selects the focused segment. The keyboard test therefore
-holds each key for 50 ms.
+selects the focused radio only if an arrow key is still pressed at that moment. This is a test-tooling
+constraint: test helpers that send `keydown` and `keyup` at once (for example Playwright `press` or
+`userEvent.keyboard('{ArrowRight}')`) move focus without selecting. The keyboard tests therefore hold the key
+(`{ArrowRight>}`), wait until focus has moved, and only then release it (`{/ArrowRight}`).

@@ -87,7 +87,8 @@ import * as SegmentedControlPlayground from './SegmentedControl.playground.stori
       selection (filters, user-selected modes). Without them the control manages its own state; set
       the starting segment with <code>defaultValue</code>. With <code>name</code> the active value
       is submitted with a surrounding form. <code>activeValue</code> and <code>onChange</code> still
-      work but are deprecated.
+      work but are deprecated; when both <code>value</code> and <code>activeValue</code> are set,{' '}
+      <code>value</code> wins.
     </div>
   </div>
 </div>
@@ -117,9 +118,11 @@ import * as SegmentedControlPlayground from './SegmentedControl.playground.stori
     <div className="docs-subsection-description">
       The control is a radio group (WAI-ARIA): the container has <code>role="radiogroup"</code>,
       each segment <code>role="radio"</code> with <code>aria-checked</code>. Arrow keys move the
-      selection, Tab moves into and out of the group. Give the group an <code>aria-label</code>,
-      keep labels short and unique, and provide accessible labels for icon-only states. If the
-      segments switch content panels, use tabs instead.
+      selection, Tab moves into and out of the group. Give the group an <code>aria-label</code> and
+      keep labels short and unique. A segment without <code>label</code> (icon only) needs an{' '}
+      <code>aria-label</code> on the segment, otherwise it has no accessible name. In right-to-left
+      layouts set <code>dir="rtl"</code> so the arrow keys follow the visual order. If the segments
+      switch content panels, use tabs instead.
     </div>
   </div>
 </div>
