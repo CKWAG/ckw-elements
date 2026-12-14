@@ -43,6 +43,12 @@ export interface SelectProps {
   showInfo?: boolean;
   /** Info button click handler. */
   onInfoClick?: React.MouseEventHandler<HTMLButtonElement>;
+  /** Accessible name of the info button. */
+  infoLabel?: string;
+  /** Id of the `<form>` the hidden native select belongs to, when not nested in it. */
+  form?: string;
+  /** Additional ids of elements that describe the field, merged with description and error. */
+  'aria-describedby'?: string;
   /** Disables the whole field. */
   disabled?: boolean;
   /** Marks the field as required for form validation. */
@@ -81,6 +87,9 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(function 
     optional = false,
     showInfo = false,
     onInfoClick,
+    infoLabel = 'More information',
+    form,
+    'aria-describedby': ariaDescribedBy,
     disabled = false,
     required,
     name,
@@ -97,7 +106,8 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(function 
   const hasError = Boolean(errorText);
   const descriptionId = description ? `ckw-select-description-${reactId}` : undefined;
   const errorId = hasError ? `ckw-select-error-${reactId}` : undefined;
-  const describedBy = [descriptionId, errorId].filter(Boolean).join(' ') || undefined;
+  const describedBy =
+    [ariaDescribedBy, descriptionId, errorId].filter(Boolean).join(' ') || undefined;
   const rootClasses = [
     'ckw-input-field',
     'ckw-select',
@@ -120,7 +130,7 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(function 
             type="button"
             className="ckw-input-field__info-icon"
             onClick={onInfoClick}
-            aria-label="More information"
+            aria-label={infoLabel}
           >
             <IconInformation size={18} />
           </button>
@@ -137,6 +147,7 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(function 
         disabled={disabled}
         required={required}
         name={name}
+        form={form}
       >
         <div className="ckw-input-field__outer">
           <SelectPrimitive.Trigger
@@ -144,6 +155,7 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(function 
             id={triggerId}
             className="ckw-input-field__inner ckw-select__trigger"
             aria-invalid={hasError || undefined}
+            aria-required={required || undefined}
             aria-describedby={describedBy}
           >
             <span className="ckw-select__value">
@@ -190,7 +202,7 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(function 
 
       {hasError && (
         <div className="ckw-input-field__error" id={errorId}>
-          <span className="ckw-input-field__error-icon">
+          <span className="ckw-input-field__error-icon" aria-hidden="true">
             <IconWarningCircle size={16} />
           </span>
           <span className="ckw-input-field__error-text">{errorText}</span>

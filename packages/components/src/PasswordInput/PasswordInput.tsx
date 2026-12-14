@@ -32,10 +32,13 @@ export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputPro
       visibilityToggleButtonProps,
       disabled = false,
       className,
+      id,
       ...inputFieldProps
     },
     ref,
   ) {
+    const reactId = React.useId();
+    const inputId = id ?? `ckw-password-${reactId}`;
     const [uncontrolledVisible, setUncontrolledVisible] = React.useState(defaultVisible);
     const isControlled = visible !== undefined;
     const isVisible = visible ?? uncontrolledVisible;
@@ -83,6 +86,7 @@ export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputPro
       <InputField
         {...inputFieldProps}
         ref={ref}
+        id={inputId}
         className={rootClasses}
         disabled={disabled}
         type={isVisible ? 'text' : 'password'}
@@ -94,6 +98,7 @@ export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputPro
             disabled={disabled}
             aria-label={toggleAriaLabel}
             aria-pressed={isVisible}
+            aria-controls={inputId}
             onClick={handleVisibilityToggle}
             onPointerDown={handleTogglePointerDown}
             onMouseDown={handleToggleMouseDown}

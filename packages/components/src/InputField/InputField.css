@@ -303,3 +303,68 @@
   border-color: var(--border-active);
   box-shadow: inset 0 0 0 1px var(--border-active);
 }
+
+/* ============================================
+   Reduced motion
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .ckw-input-field__inner {
+    transition: none;
+  }
+}
+
+/* ============================================
+   Windows High Contrast (forced colors)
+   System colours keep borders and focus rings visible; the transparent
+   outline of the default state is replaced by Canvas so it stays invisible.
+   ============================================ */
+
+@media (forced-colors: active) {
+  .ckw-input-field__inner {
+    border-color: ButtonText;
+    outline-color: Canvas;
+    background-color: Field;
+  }
+
+  .ckw-input-field:not(.ckw-input-field--disabled) .ckw-input-field__inner:hover {
+    border-color: Highlight;
+  }
+
+  .ckw-input-field:not(.ckw-input-field--disabled)
+    .ckw-input-field__inner:has(.ckw-input-field__input:focus),
+  .ckw-input-field:not(.ckw-input-field--disabled) .ckw-select__trigger:focus-visible,
+  .ckw-input-field--state-active .ckw-input-field__inner,
+  .ckw-input-field--state-focus-visible .ckw-input-field__inner {
+    outline-color: Highlight;
+    border-color: Highlight;
+  }
+
+  .ckw-input-field--error .ckw-input-field__inner {
+    border-width: var(--border-weight-m);
+    border-style: dashed;
+  }
+
+  .ckw-input-field--disabled .ckw-input-field__inner {
+    border-color: GrayText;
+  }
+
+  .ckw-input-field--disabled .ckw-input-field__input,
+  .ckw-input-field--disabled .ckw-input-field__label,
+  .ckw-input-field--disabled .ckw-input-field__affix {
+    color: GrayText;
+  }
+
+  .ckw-input-field__input::placeholder {
+    color: GrayText;
+  }
+
+  .ckw-input-field__info-icon:focus-visible {
+    outline-color: Highlight;
+  }
+
+  .ckw-input-field__error-icon,
+  .ckw-input-field__error-text {
+    color: CanvasText;
+  }
+}

@@ -125,6 +125,7 @@ All prop values are lowercase in code. Figma shows the same values in Title Case
 - `prefix`, `suffix`: short text inside the field, e.g. currency or unit
 - `icon`: trailing React node
 - `showInfo`, `onInfoClick`: info button next to the label
+- `infoLabel`: accessible name of the info button, defaults to "More information"
 - `type`: native input type, defaults to `text`
 - `id`: auto-generated when omitted and wired to the label
 - Accepts native `<input>` props (`value`, `onChange`, `disabled`, `name`, `required`, ...) and forwards its ref
@@ -161,6 +162,7 @@ All prop values are lowercase in code. Figma shows the same values in Title Case
 - `value` / `defaultValue`: controlled or uncontrolled selection
 - `onValueChange`: `(value: string) => void`
 - `placeholder`, `description`, `errorText`, `optional`, `showInfo`, `onInfoClick`
+- `infoLabel`: accessible name of the info button; `form` and `aria-describedby` are forwarded
 - `disabled`, `required`, `name` (renders a hidden native select for form submission), `id`
 - `open`, `defaultOpen`, `onOpenChange`: list open state
 - Built on `@radix-ui/react-select`; forwards its ref to the trigger button

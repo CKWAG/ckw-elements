@@ -188,3 +188,13 @@
     color: GrayText;
   }
 }
+
+/* ============================================
+   Reduced motion
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .ckw-checkbox__box {
+    transition: none;
+  }
+}

@@ -37,16 +37,12 @@ export interface RadioGroupProps extends ChoiceGroupBaseProps {
  * Native `<input type="radio">` elements with one shared name inside `role="radiogroup"`,
  * labelled by the group label: Tab moves into the group, the arrow keys move and select,
  * like the WAI-ARIA radio group pattern. Label, help and error text match Input Field.
+ * The ref points to the group element; native div props are passed through.
  */
-export function RadioGroup({
-  options,
-  value,
-  defaultValue,
-  onValueChange,
-  name,
-  required,
-  ...groupProps
-}: RadioGroupProps) {
+export const RadioGroup = React.forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGroup(
+  { options, value, defaultValue, onValueChange, name, required, ...groupProps },
+  ref,
+) {
   const reactId = React.useId();
   const groupName = name ?? `ckw-radio-group-${reactId}`;
   const [innerValue, setInnerValue] = React.useState(defaultValue);
@@ -58,7 +54,7 @@ export function RadioGroup({
   };
 
   return (
-    <ChoiceGroup role="radiogroup" required={required} {...groupProps}>
+    <ChoiceGroup ref={ref} role="radiogroup" required={required} {...groupProps}>
       {options.map((option) => (
         <Radio
           key={option.value}
@@ -74,4 +70,4 @@ export function RadioGroup({
       ))}
     </ChoiceGroup>
   );
-}
+});

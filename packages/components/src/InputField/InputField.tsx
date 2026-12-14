@@ -30,6 +30,8 @@ export interface InputFieldProps extends Omit<
   showInfo?: boolean;
   /** Info icon click handler. */
   onInfoClick?: React.MouseEventHandler<HTMLButtonElement>;
+  /** Accessible name of the info button. */
+  infoLabel?: string;
   /** HTML input type attribute. */
   type?: React.HTMLInputTypeAttribute;
   /**
@@ -62,6 +64,7 @@ export const InputField = React.forwardRef<HTMLInputElement, InputFieldProps>(fu
     icon,
     showInfo = false,
     onInfoClick,
+    infoLabel = 'More information',
     type = 'text',
     id,
     className,
@@ -103,7 +106,7 @@ export const InputField = React.forwardRef<HTMLInputElement, InputFieldProps>(fu
             type="button"
             className="ckw-input-field__info-icon"
             onClick={onInfoClick}
-            aria-label="More information"
+            aria-label={infoLabel}
           >
             <IconInformation size={18} />
           </button>
@@ -148,7 +151,7 @@ export const InputField = React.forwardRef<HTMLInputElement, InputFieldProps>(fu
       {/* Error row */}
       {hasError && (
         <div className="ckw-input-field__error" id={errorId}>
-          <span className="ckw-input-field__error-icon">
+          <span className="ckw-input-field__error-icon" aria-hidden="true">
             <IconWarningCircle size={16} />
           </span>
           <span className="ckw-input-field__error-text">{errorText}</span>

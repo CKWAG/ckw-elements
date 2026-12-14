@@ -182,3 +182,13 @@
     background-color: GrayText;
   }
 }
+
+/* ============================================
+   Reduced motion
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .ckw-radio__circle {
+    transition: none;
+  }
+}
