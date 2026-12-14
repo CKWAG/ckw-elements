@@ -1,5 +1,6 @@
 import React from 'react';
 import { IconExternalLink } from '@ckwag/elements-icons';
+import { Slot } from '@radix-ui/react-slot';
 import './TextLink.css';
 
 export type TextLinkVariant = 'standalone' | 'inline';
@@ -39,24 +40,6 @@ interface ChildProps {
   children?: React.ReactNode;
   target?: string;
   rel?: string;
-  ref?: React.Ref<HTMLAnchorElement>;
-}
-
-/** Calls or sets every given ref, so TextLink's ref and the child's own ref both receive the node. */
-function composeRefs<T>(...refs: Array<React.Ref<T> | undefined>): React.RefCallback<T> {
-  return (node) => {
-    refs.forEach((ref) => {
-      if (typeof ref === 'function') ref(node);
-      else if (ref) (ref as React.RefObject<T | null>).current = node;
-    });
-  };
-}
-
-/** The ref of a React element: a prop in React 19, a field on the element in React 18. */
-function getElementRef(element: React.ReactElement): React.Ref<HTMLAnchorElement> | undefined {
-  const props = element.props as ChildProps;
-  if ('ref' in props) return props.ref;
-  return (element as unknown as { ref?: React.Ref<HTMLAnchorElement> }).ref ?? undefined;
 }
 
 /**
@@ -91,21 +74,14 @@ export const TextLink = React.forwardRef<HTMLAnchorElement, TextLinkProps>(funct
   const linkRel = linkTarget === '_blank' ? (ownRel ?? 'noopener noreferrer') : ownRel;
   // The new-tab icon and hint only appear when the link really opens in a new tab.
   const opensNewTab = external && linkTarget === '_blank';
-  const childRef = React.isValidElement(child) ? getElementRef(child) : undefined;
-  const composedRef = React.useMemo(
-    () => (childRef ? composeRefs(ref, childRef) : ref),
-    [ref, childRef],
-  );
-  const classes = (extra?: string) =>
-    [
-      'ckw-text-link',
-      `ckw-text-link--${variant}`,
-      variant === 'standalone' ? `ckw-text-link--${size}` : '',
-      className ?? '',
-      extra ?? '',
-    ]
-      .filter(Boolean)
-      .join(' ');
+  const classes = [
+    'ckw-text-link',
+    `ckw-text-link--${variant}`,
+    variant === 'standalone' ? `ckw-text-link--${size}` : '',
+    className ?? '',
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   const content = (label: React.ReactNode) => (
     <>
@@ -131,25 +107,20 @@ export const TextLink = React.forwardRef<HTMLAnchorElement, TextLinkProps>(funct
     </>
   );
 
+  const linkProps = { ...props, className: classes, target: linkTarget, rel: linkRel };
+
   if (asChild) {
     if (!React.isValidElement<ChildProps>(child)) return null;
-    // Only pass what is defined, so undefined values do not wipe the child's own props.
-    const linkProps: Record<string, unknown> = {
-      ...props,
-      className: classes(child.props.className),
-    };
-    if (linkTarget !== undefined) linkProps.target = linkTarget;
-    if (linkRel !== undefined) linkProps.rel = linkRel;
-    if (composedRef) linkProps.ref = composedRef;
-    return React.cloneElement(
-      child as React.ReactElement<ChildProps & Record<string, unknown>>,
-      linkProps,
-      content(child.props.children),
+    // Slot (as in shadcn/ui) merges props, className and both refs onto the child element.
+    return (
+      <Slot {...linkProps} ref={ref}>
+        {React.cloneElement(child, undefined, content(child.props.children))}
+      </Slot>
     );
   }
 
   return (
-    <a {...props} ref={ref} className={classes()} target={linkTarget} rel={linkRel}>
+    <a {...linkProps} ref={ref}>
       {content(children)}
     </a>
   );
