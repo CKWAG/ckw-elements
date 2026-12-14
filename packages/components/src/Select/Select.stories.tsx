@@ -144,6 +144,9 @@ export const Controlled: Story = {
 export const Open: Story = {
   parameters: {
     docs: { story: { inline: false, height: '320px' } },
+    // An open Radix Select hides the rest of the page with aria-hidden and traps focus in
+    // the listbox, so the hidden trigger is not reachable. axe cannot see the focus trap.
+    a11y: { config: { rules: [{ id: 'aria-hidden-focus', enabled: false }] } },
   },
   render: () => (
     <div style={{ ...fieldWidth, height: '280px' }}>
