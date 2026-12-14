@@ -66,6 +66,17 @@ describe('Button', () => {
     expect(onClick).not.toHaveBeenCalled();
   });
 
+  it('loading keeps the Default look from Figma, only disabled fades', () => {
+    render(
+      <>
+        <Button loading>Laden</Button>
+        <Button disabled>Gesperrt</Button>
+      </>,
+    );
+    expect(getComputedStyle(screen.getByRole('button', { name: 'Laden' })).opacity).toBe('1');
+    expect(getComputedStyle(screen.getByRole('button', { name: 'Gesperrt' })).opacity).toBe('0.4');
+  });
+
   it('renders icons next to the label', () => {
     render(
       <Button leadingIcon={<svg data-testid="lead" />} trailingIcon={<svg data-testid="trail" />}>
