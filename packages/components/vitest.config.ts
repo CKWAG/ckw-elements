@@ -17,6 +17,7 @@ export default defineConfig({
       '@testing-library/react',
       '@testing-library/jest-dom/vitest',
       'axe-core',
+      '@radix-ui/react-radio-group',
       '@radix-ui/react-select',
     ],
   },

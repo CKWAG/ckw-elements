@@ -190,17 +190,24 @@ All prop values are lowercase in code. Figma shows the same values in Title Case
     { value: 'list', label: 'List' },
     { value: 'grid', label: 'Grid' },
   ]}
-  activeValue="list"
-  onChange={setView}
+  value={view}
+  onValueChange={setView}
 />
 ```
 
-- `segments`: array of `{ value, label, icon }`, minimum 2
-- `activeValue`: string
-- `onChange`: `(value: string) => void`
+- `segments`: array of `{ value, label, icon, disabled, 'aria-label' }`, minimum 2
+- segment `aria-label`: accessible name of the segment; required for a segment without `label` (icon only), which otherwise has no name
+- `value`: string (controlled); omit it and use `defaultValue` for uncontrolled usage; takes precedence over the deprecated `activeValue` when both are set
+- `defaultValue`: string, initially active segment when uncontrolled (defaults to the first segment)
+- `onValueChange`: `(value: string) => void`
+- `activeValue` and `onChange`: deprecated aliases of `value` and `onValueChange`, removed in the next major
+- `disabled`, `required`, `name`: form behaviour; with `name` the active value is submitted with the form
+- forwards `ref` and native `div` props to the root; built on the Radix Radio Group
 - width: the control fills its container with equal-width segments; constrain the container or pass `className` to make it narrower
 - `contentMode`: `label` (default), `icon-label`, `icon-compact`
-- `aria-label` or `aria-labelledby`: accessible name for the radio group
+- `dir`: `'ltr'` (default) or `'rtl'`; set `rtl` in right-to-left layouts so the arrow keys follow the visual order
+- `aria-label` or `aria-labelledby`: accessible name for the radio group (required)
+- picks a value or filter; to switch content panels use the tabs pattern instead
 
 ### LoadingSpinner
 
