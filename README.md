@@ -207,6 +207,7 @@ See [ARCHITECTURE.md](./ARCHITECTURE.md) for full pipeline details.
 | `pnpm install`                                      | Install dependencies                    |
 | `pnpm tokens:sync`                                  | Full token pipeline (transform + build) |
 | `pnpm --filter @ckwag/elements run build`           | Build React component package           |
+| `pnpm test`                                         | Component and story tests (Chromium)    |
 | `pnpm format`                                       | Format code (Prettier)                  |
 | `pnpm format:check`                                 | Check formatting (CI)                   |
 | `pnpm --filter @ckwag/elements-storybook run dev`   | Start Storybook                         |
@@ -224,6 +225,7 @@ See [ARCHITECTURE.md](./ARCHITECTURE.md) for full pipeline details.
 | [TypeScript 7](https://www.typescriptlang.org)    | Type safety              |
 | [Storybook 10](https://storybook.js.org)          | Documentation            |
 | [Vite 8](https://vite.dev)                        | Build tool               |
+| [Vitest 5](https://vitest.dev) (browser mode)     | Tests in real Chromium   |
 | [Prettier](https://prettier.io)                   | Code formatting          |
 
 ## Contributing

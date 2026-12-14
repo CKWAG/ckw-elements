@@ -46,3 +46,7 @@ token-drop/*.json
 
 # Personal Claude Code settings
 .claude/settings.local.json
+
+# Vitest / Storybook test output
+.vitest/
+__screenshots__/

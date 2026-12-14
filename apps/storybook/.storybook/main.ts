@@ -10,7 +10,7 @@ const config: StorybookConfig = {
     '../../../packages/components/src/**/*.mdx',
     '../../../packages/components/src/**/*.stories.tsx',
   ],
-  addons: ['@storybook/addon-docs'],
+  addons: ['@storybook/addon-docs', '@storybook/addon-a11y', '@storybook/addon-vitest'],
   framework: '@storybook/react-vite',
   staticDirs: [
     '../public',
