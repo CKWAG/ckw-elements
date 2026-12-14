@@ -223,13 +223,22 @@ All prop values are lowercase in code. Figma shows the same values in Title Case
 </InlineMessage>
 ```
 
-- `status`: `info` (default), `success`, `warning`, `error`
+- `status`: `info` (default), `success`, `warning`, `error`, `promo` (violet, for offers and news)
 - `title`: React node
 - `children`: React node
 - `icon`: React node; defaults to the status icon
 - `showIcon`: boolean, defaults to true
+- `actions`: React node below the body (e.g. Text Link or small Button)
+- `actionsPosition`: `bottom` (default), `end` (right of the text, vertically centered; falls back to `bottom` on mobile widths)
+- `dismissible`: boolean, shows a close button (`type="button"`) at the top right; calls `onDismiss` and hides the message when uncontrolled
+- `onDismiss`: callback when the close button is activated (click, Enter, Space). Move focus to a sensible element here: the close button unmounts with the message
+- `dismissLabel`: accessible name of the close button, defaults to `Schliessen`
+- `open`: boolean, controlled visibility; set it to `false` in `onDismiss`. Omit for uncontrolled usage
+- `defaultOpen`: boolean, initial visibility when uncontrolled, defaults to true
+- `statusLabel`: visually hidden status prefix read before the title or body (also with `showIcon={false}`); defaults to `Hinweis`, `Erfolg`, `Warnung`, `Fehler`, `Angebot` per status; `""` removes it when the visible text names the status
 - `breakpoint`: `auto` (default), `desktop`, `mobile`
-- `role`: defaults to `note`
+- `role`: defaults to `note` for messages present on page load; `status` for messages that appear after a user action (polite announcement); `alert` only for urgent, dynamically inserted errors
+- forwards `ref` and native `div` props (`id`, `aria-*`, `data-*`, event handlers) to the root; `className` is merged; icons are decorative (`aria-hidden`)
 
 ### SegmentedControl
 

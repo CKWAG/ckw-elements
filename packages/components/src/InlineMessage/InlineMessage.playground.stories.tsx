@@ -86,9 +86,22 @@ const meta = {
         'Optional content below the body, in the text column (e.g. a Text Link or small Buttons).',
       table: { defaultValue: { summary: 'none' } },
     },
+    actionsPosition: {
+      control: { type: 'inline-radio' },
+      options: ['bottom', 'end'],
+      description:
+        'Where the actions sit: below the body (bottom) or right of the text, vertically centered (end). On mobile widths end falls back to bottom.',
+      table: { defaultValue: { summary: 'bottom' } },
+    },
+    dismissible: {
+      control: 'boolean',
+      description:
+        'Show a close button at the top right. Clicking it hides the message and calls onDismiss.',
+      table: { defaultValue: { summary: 'false' } },
+    },
     status: {
       control: { type: 'inline-radio' },
-      options: ['info', 'success', 'warning', 'error'],
+      options: ['info', 'success', 'warning', 'error', 'promo'],
       description: 'Semantic status variant.',
       table: { defaultValue: { summary: 'info' } },
     },
@@ -103,7 +116,21 @@ const meta = {
       description: 'Auto follows viewport width; Desktop/Mobile force a documented variant.',
       table: { defaultValue: { summary: 'auto' } },
     },
+    statusLabel: {
+      control: 'text',
+      description:
+        'Visually hidden status prefix for screen readers. Defaults per status (Hinweis, Erfolg, Warnung, Fehler, Angebot); empty string removes it.',
+      table: { defaultValue: { summary: 'per status' } },
+    },
+    dismissLabel: {
+      control: 'text',
+      description: 'Accessible name of the close button.',
+      table: { defaultValue: { summary: 'Schliessen' } },
+    },
     icon: { control: false, table: { disable: true } },
+    open: { control: false, table: { disable: true } },
+    defaultOpen: { control: false, table: { disable: true } },
+    onDismiss: { control: false, table: { disable: true } },
     role: { control: false, table: { disable: true } },
     className: { control: false, table: { disable: true } },
   },

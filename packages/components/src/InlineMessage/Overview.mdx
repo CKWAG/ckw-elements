@@ -55,7 +55,7 @@ import * as InlineMessagePlayground from './InlineMessage.playground.stories';
     <div className="docs-section-title">Status</div>
     <div className="docs-subsection-description">
       Status variants use semantic status tokens for the left rail and icon color: Info, Success,
-      and Error.
+      Warning, Error and Promo. Promo (violet) highlights offers and news.
     </div>
   </div>
 </div>
@@ -111,6 +111,55 @@ import * as InlineMessagePlayground from './InlineMessage.playground.stories';
 
 <div className="sb-unstyled">
   <div className="docs-section">
+    <div className="docs-subsection-description">
+      With <code>actionsPosition=&quot;end&quot;</code> the actions sit to the right of the text,
+      vertically centered, for example a single Button. On mobile widths (below 768px, or{' '}
+      <code>breakpoint=&quot;mobile&quot;</code>) they fall back below the text;{' '}
+      <code>breakpoint=&quot;desktop&quot;</code> keeps them at the end. In Figma this is the{' '}
+      <code>Actions Position</code> property (Desktop only).
+    </div>
+  </div>
+</div>
+
+<div style={{ marginTop: '24px' }}>
+  <Story of={InlineMessageStories.ActionsEnd} />
+</div>
+
+<div className="sb-unstyled">
+  <div className="docs-section">
+    <div className="docs-section-title">Dismissible</div>
+    <div className="docs-subsection-description">
+      Set <code>dismissible</code> to show a close button at the top right. Clicking it (or Enter
+      and Space) calls <code>onDismiss</code> and hides the message. The button is named by{' '}
+      <code>dismissLabel</code> (default &quot;Schliessen&quot;). Use it for hints the user can
+      safely ignore, not for errors that block a task. In Figma this is the <code>Dismissible</code>{' '}
+      property.
+    </div>
+  </div>
+</div>
+
+<div style={{ marginTop: '24px' }}>
+  <Story of={InlineMessageStories.Dismissible} />
+</div>
+
+<div className="sb-unstyled">
+  <div className="docs-section">
+    <div className="docs-subsection-description">
+      For controlled dismissal pass <code>open</code> and set it to <code>false</code> in{' '}
+      <code>onDismiss</code>; <code>defaultOpen</code> sets the initial visibility when
+      uncontrolled. The close button disappears with the message, so focus would fall back to the
+      page: move it to a sensible element in <code>onDismiss</code>, for example the next heading or
+      the control that showed the message.
+    </div>
+  </div>
+</div>
+
+<div style={{ marginTop: '24px' }}>
+  <Story of={InlineMessageStories.DismissibleControlled} />
+</div>
+
+<div className="sb-unstyled">
+  <div className="docs-section">
     <div className="docs-section-title">Breakpoint</div>
     <div className="docs-subsection-description">
       Auto mode follows the viewport. Desktop and Mobile can be forced for documentation and visual
@@ -128,10 +177,26 @@ import * as InlineMessagePlayground from './InlineMessage.playground.stories';
     <div className="docs-section-title">Accessibility</div>
     <div className="docs-subsection-description">
       Inline Messages use <code>role=&quot;note&quot;</code> by default because they are persistent
-      contextual feedback, not temporary alerts. Use clear text that describes the condition and the
-      next action. Links and Buttons in <code>actions</code> are regular tab stops in reading order;
-      give each a label that makes sense on its own (&quot;Zählerstand erfassen&quot;, not
-      &quot;Hier&quot;).
+      contextual feedback, not temporary alerts. Use <code>role=&quot;status&quot;</code> for a
+      message that appears after a user action (for example &quot;Gespeichert&quot;); screen readers
+      announce it politely. Use <code>role=&quot;alert&quot;</code> only for urgent errors that
+      appear dynamically; they interrupt the user. Both are live regions and only announce changes:
+      insert the message after the page has loaded, or keep the container mounted and change its
+      content. Messages present on page load stay <code>note</code>.
+    </div>
+    <div className="docs-subsection-description">
+      The status never depends on colour or the icon alone: a visually hidden prefix
+      (&quot;Hinweis&quot;, &quot;Erfolg&quot;, &quot;Warnung&quot;, &quot;Fehler&quot;,
+      &quot;Angebot&quot;) is read before the title or body, also with{' '}
+      <code>showIcon=&#123;false&#125;</code>. Override it with <code>statusLabel</code>, or pass an
+      empty string when the visible text already names the status. Icons are decorative and hidden
+      from assistive technology. In Windows High Contrast the border, status bar and close button
+      use system colours.
+    </div>
+    <div className="docs-subsection-description">
+      Use clear text that describes the condition and the next action. Links and Buttons in{' '}
+      <code>actions</code> are regular tab stops in reading order; give each a label that makes
+      sense on its own (&quot;Zählerstand erfassen&quot;, not &quot;Hier&quot;).
     </div>
   </div>
 </div>
