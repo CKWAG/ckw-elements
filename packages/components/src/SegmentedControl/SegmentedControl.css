@@ -265,10 +265,11 @@
    ============================================ */
 
 @media (forced-colors: active) {
-  /* outline instead of border: keeps the track at 40px */
+  /* A real border (Radix sets an inline outline: none on the root); the padding shrinks by the
+     border width, so the track stays at 40px. */
   .ckw-segmented-control {
-    outline: var(--border-weight-s) solid CanvasText;
-    outline-offset: calc(-1 * var(--border-weight-s));
+    padding: calc(var(--spacing-2xs) - var(--border-weight-s));
+    border: var(--border-weight-s) solid CanvasText;
   }
 
   /* the transparent segment border would otherwise be forced to a visible colour */

@@ -1,7 +1,7 @@
 import React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import { userEvent } from 'vitest/browser';
+import { cdp, userEvent } from 'vitest/browser';
 import { axe } from '../test/axe.js';
 import { SegmentedControl } from './SegmentedControl.js';
 
@@ -330,6 +330,20 @@ describe('SegmentedControl', () => {
     const checked = getComputedStyle(screen.getByRole('radio', { name: 'Raster' }));
     const unchecked = getComputedStyle(screen.getByRole('radio', { name: 'Liste' }));
     expect(checked.backgroundColor).not.toBe(unchecked.backgroundColor);
+  });
+
+  it('keeps a visible 40px track in forced colors', async () => {
+    await cdp().send('Emulation.setEmulatedMedia', {
+      features: [{ name: 'forced-colors', value: 'active' }],
+    });
+    try {
+      render(<SegmentedControl aria-label="Ansicht" defaultValue="list" segments={segments} />);
+      const track = screen.getByRole('radiogroup');
+      expect(getComputedStyle(track).borderTopStyle).toBe('solid');
+      expect(track.getBoundingClientRect().height).toBe(40);
+    } finally {
+      await cdp().send('Emulation.setEmulatedMedia', { features: [] });
+    }
   });
 
   it.each(['label', 'icon-label', 'icon-compact'] as const)(
