@@ -208,6 +208,9 @@
   --status-info: var(--color-blue-50);
   --status-info-text: var(--color-blue-800);
   --status-info-border: var(--color-blue-300);
+  --status-promo: var(--color-violet-50);
+  --status-promo-text: var(--color-violet-800);
+  --status-promo-border: var(--color-violet-400);
   --chart-grey-very-dark: var(--color-grey-800);
   --chart-grey-dark: var(--color-grey-600);
   --chart-grey-light: var(--color-grey-200);
@@ -285,6 +288,9 @@
   --ckw-status-info: var(--color-blue-50);
   --ckw-status-info-text: var(--color-blue-800);
   --ckw-status-info-border: var(--color-blue-300);
+  --ckw-status-promo: var(--color-violet-50);
+  --ckw-status-promo-text: var(--color-violet-800);
+  --ckw-status-promo-border: var(--color-violet-400);
   --ckw-chart-grey-very-dark: var(--color-grey-800);
   --ckw-chart-grey-dark: var(--color-grey-600);
   --ckw-chart-grey-light: var(--color-grey-200);
