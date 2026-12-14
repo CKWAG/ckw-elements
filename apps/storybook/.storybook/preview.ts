@@ -10,9 +10,17 @@ import '../src/docs.css';
 const preview: Preview = {
   parameters: {
     a11y: {
-      // Every story runs through axe in `pnpm test` (addon-vitest). 'todo' reports
-      // violations without failing; switched to 'error' once all stories pass.
-      test: 'todo',
+      // Every story is an axe test in `pnpm test` (addon-vitest); violations fail CI.
+      test: 'error',
+      context: {
+        include: ['body'],
+        // Token contrast below WCAG AA, see KNOWN_ISSUES.md "Token colour contrast".
+        // Remove these once the tokens are fixed in Figma.
+        exclude: [
+          '.ckw-badge--error .ckw-badge__label',
+          '[data-placeholder] > .ckw-select__value > span',
+        ],
+      },
     },
     docs: {
       theme: ckwTheme,

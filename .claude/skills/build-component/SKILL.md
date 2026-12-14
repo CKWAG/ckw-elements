@@ -55,8 +55,14 @@ convention, say so and ask.
   For complex overlays (Select, Dialog, Popover, Tooltip) ask once whether to use a Radix primitive before writing
   focus management by hand.
 
+- Tests: add `<Name>.test.tsx` (Vitest + Testing Library + `axe` from `src/test/axe.ts`); copy the pattern of
+  `SegmentedControl.test.tsx`. Cover roles, keyboard, controlled/uncontrolled, disabled, ref and prop forwarding, axe.
+- Meet the "Quality checklist (every component)" in `AGENTS.md`: `forwardRef`, native props, `type="button"`,
+  `:focus-visible`, `forced-colors`, `prefers-reduced-motion`. Prefer native elements, else a Radix primitive.
+
 ## 4. Check
 
+- Run `pnpm test` and `pnpm figma:parse`.
 - Screenshot Storybook next to Figma, test keyboard and focus, run `pnpm format` and the package build.
 - Report briefly: what was built, where it deviates from MyCKW and why. Do not commit unless asked.
 - Record the decisions (chosen option, variants, deviations and why, any new shared convention) in the memory

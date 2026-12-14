@@ -62,7 +62,7 @@ Tests run in a real Chromium (Vitest browser mode with Playwright), never in jsd
   queries and `userEvent` from `vitest/browser` (real browser events). `axe` from `src/test/axe.ts` checks
   accessibility with tokens and component CSS loaded, colour contrast included.
 - **Story tests** — `apps/storybook` runs every story through `@storybook/addon-vitest`; `@storybook/addon-a11y`
-  checks every story with axe (`a11y.test` in `.storybook/preview.ts`: `'todo'` reports, `'error'` fails the story).
+  fails a story on any axe violation (`a11y.test: 'error'` in `.storybook/preview.ts`).
 - Exclusions are allowed only for issues documented in `KNOWN_ISSUES.md`, with a comment pointing there, and only
   for the affected rule (`axe(container, { contrastExclude: [...] })` for token contrast).
 - Both test scripts build `@ckwag/elements-icons` first (`pretest`). CI and the release workflow run `pnpm test`
@@ -211,6 +211,25 @@ When adding a component, also:
 - Accept `className` on the root element; never require consumers to override internals.
 - For complex interactive primitives (select, popover, dialog), build on Radix and follow the
   WAI-ARIA pattern. Document Radix constraints in `KNOWN_ISSUES.md`.
+
+### Native first, Radix where needed
+
+- Use the native element when it already gives the right semantics and form participation
+  (`input`, `button`, `a`, `dl`, ...).
+- For interaction patterns with no native equivalent (select, popover, dialog, tooltip, tabs, radio-style
+  toggle groups), build on the matching Radix primitive and style it with CKW tokens, as `Select` and
+  `SegmentedControl` do. Do not hand-write focus management or roving tabindex.
+- Add a new Radix package only for the component that needs it, and keep Radix constraints in `KNOWN_ISSUES.md`.
+
+### Quality checklist (every component)
+
+- `React.forwardRef` to the root or native element, native props spread, `className` merged.
+- Controlled and uncontrolled usage for stateful components.
+- `type="button"` on every `<button>` that is not meant to submit.
+- Accessible name, `aria-invalid`/`aria-describedby` for error and help text, decorative icons `aria-hidden`.
+- `:focus-visible`, `@media (forced-colors: active)` and `@media (prefers-reduced-motion: reduce)` in the CSS.
+- A `<Component>.test.tsx` covering roles, keyboard, controlled/uncontrolled, disabled, ref/prop forwarding and axe.
+- Props referenced by `<Component>.figma.ts` keep their names and values; run `pnpm figma:parse` after any API change.
 
 ### CSS
 
