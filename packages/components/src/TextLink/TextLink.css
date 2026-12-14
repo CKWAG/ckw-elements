@@ -178,3 +178,13 @@
     text-decoration-line: underline;
   }
 }
+
+/* ============================================
+   Reduced motion
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .ckw-text-link {
+    transition: none;
+  }
+}

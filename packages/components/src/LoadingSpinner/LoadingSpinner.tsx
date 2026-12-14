@@ -3,7 +3,10 @@ import './LoadingSpinner.css';
 
 export type LoadingSpinnerVariant = 'brand' | 'inline';
 
-export interface LoadingSpinnerProps {
+export interface LoadingSpinnerProps extends Omit<
+  React.ComponentPropsWithoutRef<'svg'>,
+  'children' | 'width' | 'height'
+> {
   /**
    * `brand` is the official CKW spinner (orbiting dots) for content and pages.
    * `inline` is a single rotating line in the current text colour for components such as Button.
@@ -11,11 +14,15 @@ export interface LoadingSpinnerProps {
   variant?: LoadingSpinnerVariant;
   /** Width and height of the spinner in pixels. Defaults to 20 (brand) or 24 (inline). */
   size?: number;
+  /**
+   * Accessible name, for example "Daten werden geladen". When set, the spinner is a
+   * `role="status"` element with this name, so assistive technology reports the loading state. Without it the spinner is decorative and hidden from assistive
+   * technology; then mark the busy region with `aria-busy` or announce progress elsewhere.
+   */
+  label?: string;
   /** Additional CSS class name. */
   className?: string;
 }
-
-let idCounter = 0;
 
 /**
  * Loading spinner in two variants.
@@ -23,34 +30,44 @@ let idCounter = 0;
  * `brand` (default) shows orbiting dots in CKW brand green shades and must not be recoloured.
  * `inline` is a 120° line (1.67px stroke, round caps) in `currentColor` that rotates 360° in
  * 800 ms, linear, endless (2400 ms with `prefers-reduced-motion`). It matches the Inline
- * Spinner component in Figma.
+ * Spinner component in Figma. With `prefers-reduced-motion` both variants run three times slower.
+ *
+ * Decorative by default (`aria-hidden`); pass `label` to expose it as a named `role="status"`.
+ * The ref and native SVG props are forwarded to the `svg` element.
  */
-export function LoadingSpinner({ variant = 'brand', size, className }: LoadingSpinnerProps) {
-  if (variant === 'inline') {
-    return <InlineSpinner size={size ?? 24} className={className} />;
-  }
-  return <BrandSpinner size={size ?? 20} className={className} />;
-}
+export const LoadingSpinner = React.forwardRef<SVGSVGElement, LoadingSpinnerProps>(
+  function LoadingSpinner({ variant = 'brand', size, label, ...props }, ref) {
+    const a11yProps = label
+      ? ({ role: 'status', 'aria-label': label } as const)
+      : ({ role: 'presentation', 'aria-hidden': true } as const);
+    if (variant === 'inline') {
+      return <InlineSpinner {...props} {...a11yProps} ref={ref} size={size ?? 24} />;
+    }
+    return <BrandSpinner {...props} {...a11yProps} ref={ref} size={size ?? 20} />;
+  },
+);
 
-interface SpinnerImplProps {
+type SpinnerImplProps = Omit<React.ComponentPropsWithoutRef<'svg'>, 'width' | 'height'> & {
   size: number;
-  className?: string;
-}
+};
 
 /** Single rotating line in the current text colour. Path exported from the Figma component. */
-function InlineSpinner({ size, className }: SpinnerImplProps) {
+const InlineSpinner = React.forwardRef<SVGSVGElement, SpinnerImplProps>(function InlineSpinner(
+  { size, className, style, ...props },
+  ref,
+) {
   const classes = ['ckw-loading-spinner--inline', className].filter(Boolean).join(' ');
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
+      {...props}
+      ref={ref}
       className={classes}
       width={size}
       height={size}
       viewBox="0 0 24 24"
       fill="none"
-      aria-hidden="true"
-      role="presentation"
-      style={{ display: 'block' }}
+      style={{ display: 'block', ...style }}
     >
       <path
         d="M12 2.00034C19.698 2.00034 24.5092 10.3337 20.6602 17.0003C20.43 17.3987 19.92 17.5351 19.5215 17.305C19.1231 17.0748 18.9867 16.5648 19.2168 16.1664C22.4241 10.6109 18.4149 3.66635 12 3.66635C11.5398 3.66635 11.167 3.29359 11.167 2.83334C11.167 2.3731 11.5398 2.00034 12 2.00034Z"
@@ -58,23 +75,34 @@ function InlineSpinner({ size, className }: SpinnerImplProps) {
       />
     </svg>
   );
-}
+});
 
-/** Official CKW spinner with orbiting dots. Each instance gets a unique filter ID. */
-function BrandSpinner({ size, className }: SpinnerImplProps) {
-  const [filterId] = React.useState(() => `ckw-spinner-filter-${++idCounter}`);
+/** Colours of the five brand dots; their orbit timing lives in LoadingSpinner.css. */
+const BRAND_DOT_FILLS = ['#f2f5cc', '#e4ec9a', '#d7e267', '#c9d935', '#bccf02'] as const;
+
+/**
+ * Official CKW spinner with orbiting dots, animated with CSS so that
+ * `prefers-reduced-motion`, forced colours and SSR work without JavaScript.
+ * Each instance gets a unique, SSR-stable filter ID from `useId`.
+ */
+const BrandSpinner = React.forwardRef<SVGSVGElement, SpinnerImplProps>(function BrandSpinner(
+  { size, className, style, ...props },
+  ref,
+) {
+  // useId returns ":r1:" (React 18) or "_r_1_" (React 19); keep only characters safe in url(#…).
+  const filterId = `ckw-spinner-filter-${React.useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
 
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      className={className}
+      {...props}
+      ref={ref}
+      className={['ckw-loading-spinner--brand', className].filter(Boolean).join(' ')}
       width={size}
       height={size}
       viewBox="15 15 70 70"
       preserveAspectRatio="xMidYMid"
-      aria-hidden="true"
-      role="presentation"
-      style={{ display: 'block', shapeRendering: 'auto' }}
+      style={{ display: 'block', shapeRendering: 'auto', ...style }}
     >
       <defs>
         <filter
@@ -92,122 +120,14 @@ function BrandSpinner({ size, className }: SpinnerImplProps) {
         </filter>
       </defs>
       <g filter={`url(#${filterId})`}>
-        <g transform="translate(50 50)">
-          <g>
-            <circle cx="20" cy="0" r="5" fill="#f2f5cc">
-              <animate
-                attributeName="r"
-                keyTimes="0;0.5;1"
-                values="3.6;8.4;3.6"
-                dur="5.556s"
-                repeatCount="indefinite"
-                begin="-0.18s"
-              />
-            </circle>
-            <animateTransform
-              attributeName="transform"
-              type="rotate"
-              keyTimes="0;1"
-              values="0;360"
-              dur="5.556s"
-              repeatCount="indefinite"
-              begin="0s"
-            />
+        {BRAND_DOT_FILLS.map((fill, index) => (
+          <g key={fill} transform="translate(50 50)">
+            <g className={`ckw-loading-spinner__orbit ckw-loading-spinner__orbit--${index + 1}`}>
+              <circle className="ckw-loading-spinner__dot" cx="20" cy="0" r="5" fill={fill} />
+            </g>
           </g>
-        </g>
-        <g transform="translate(50 50)">
-          <g>
-            <circle cx="20" cy="0" r="5" fill="#e4ec9a">
-              <animate
-                attributeName="r"
-                keyTimes="0;0.5;1"
-                values="3.6;8.4;3.6"
-                dur="2.778s"
-                repeatCount="indefinite"
-                begin="-0.144s"
-              />
-            </circle>
-            <animateTransform
-              attributeName="transform"
-              type="rotate"
-              keyTimes="0;1"
-              values="0;360"
-              dur="2.778s"
-              repeatCount="indefinite"
-              begin="-0.036s"
-            />
-          </g>
-        </g>
-        <g transform="translate(50 50)">
-          <g>
-            <circle cx="20" cy="0" r="5" fill="#d7e267">
-              <animate
-                attributeName="r"
-                keyTimes="0;0.5;1"
-                values="3.6;8.4;3.6"
-                dur="1.852s"
-                repeatCount="indefinite"
-                begin="-0.108s"
-              />
-            </circle>
-            <animateTransform
-              attributeName="transform"
-              type="rotate"
-              keyTimes="0;1"
-              values="0;360"
-              dur="1.852s"
-              repeatCount="indefinite"
-              begin="-0.072s"
-            />
-          </g>
-        </g>
-        <g transform="translate(50 50)">
-          <g>
-            <circle cx="20" cy="0" r="5" fill="#c9d935">
-              <animate
-                attributeName="r"
-                keyTimes="0;0.5;1"
-                values="3.6;8.4;3.6"
-                dur="1.389s"
-                repeatCount="indefinite"
-                begin="-0.072s"
-              />
-            </circle>
-            <animateTransform
-              attributeName="transform"
-              type="rotate"
-              keyTimes="0;1"
-              values="0;360"
-              dur="1.389s"
-              repeatCount="indefinite"
-              begin="-0.108s"
-            />
-          </g>
-        </g>
-        <g transform="translate(50 50)">
-          <g>
-            <circle cx="20" cy="0" r="5" fill="#bccf02">
-              <animate
-                attributeName="r"
-                keyTimes="0;0.5;1"
-                values="3.6;8.4;3.6"
-                dur="1.111s"
-                repeatCount="indefinite"
-                begin="-0.036s"
-              />
-            </circle>
-            <animateTransform
-              attributeName="transform"
-              type="rotate"
-              keyTimes="0;1"
-              values="0;360"
-              dur="1.111s"
-              repeatCount="indefinite"
-              begin="-0.144s"
-            />
-          </g>
-        </g>
+        ))}
       </g>
     </svg>
   );
-}
+});

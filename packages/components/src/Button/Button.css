@@ -287,3 +287,15 @@
     opacity: 1;
   }
 }
+
+/* ============================================
+   Reduced motion
+   Colour changes stay, but happen instantly.
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .ckw-button,
+  .ckw-button--primary::before {
+    transition: none;
+  }
+}

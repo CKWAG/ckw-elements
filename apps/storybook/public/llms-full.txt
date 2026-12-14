@@ -267,6 +267,7 @@ All prop values are lowercase in code. Figma shows the same values in Title Case
 
 - `size`: number in pixels, defaults to 20
 - `className`: string
+- `label`: accessible name; renders `role="status"` with that name. Without it the spinner is decorative (`aria-hidden`). Forwards `ref` and native SVG props
 
 ## Icons
 
