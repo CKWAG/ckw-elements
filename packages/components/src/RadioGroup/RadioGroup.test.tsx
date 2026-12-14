@@ -98,6 +98,49 @@ describe('RadioGroup', () => {
     expect(new FormData(form).get('produkt')).toBe('gas');
   });
 
+  it('returns to defaultValue after form.reset() and stays in sync on re-render', async () => {
+    function Wrapper() {
+      const [count, setCount] = React.useState(0);
+      return (
+        <form data-testid="form">
+          <RadioGroup label="Produkt" options={options} name="produkt" defaultValue="gas" />
+          <button type="button" onClick={() => setCount(count + 1)}>
+            Neu rendern {count}
+          </button>
+        </form>
+      );
+    }
+    render(<Wrapper />);
+    const form = screen.getByTestId('form') as HTMLFormElement;
+    await userEvent.click(screen.getByRole('radio', { name: 'Strom' }));
+    expect(screen.getByRole('radio', { name: 'Strom' })).toBeChecked();
+    form.reset();
+    expect(screen.getByRole('radio', { name: 'Gas' })).toBeChecked();
+    await userEvent.click(screen.getByRole('button', { name: /Neu rendern/ }));
+    expect(screen.getByRole('radio', { name: 'Gas' })).toBeChecked();
+    expect(screen.getByRole('radio', { name: 'Strom' })).not.toBeChecked();
+    expect(new FormData(form).get('produkt')).toBe('gas');
+    // After the reset, picking the previously chosen option again must work.
+    await userEvent.click(screen.getByRole('radio', { name: 'Strom' }));
+    expect(screen.getByRole('radio', { name: 'Strom' })).toBeChecked();
+  });
+
+  it('uses a German default name for the info button and accepts infoLabel', () => {
+    const { rerender } = render(<RadioGroup label="Produkt" options={options} showInfo />);
+    expect(screen.getByRole('button', { name: 'Weitere Informationen' })).toBeInTheDocument();
+    rerender(
+      <RadioGroup label="Produkt" options={options} showInfo infoLabel="Mehr zum Produkt" />,
+    );
+    expect(screen.getByRole('button', { name: 'Mehr zum Produkt' })).toBeInTheDocument();
+  });
+
+  it('renders the group description in a div so block content is valid', () => {
+    render(<RadioGroup label="Produkt" options={options} description={<p>Absatz</p>} />);
+    const description = screen.getByText('Absatz').parentElement;
+    expect(description?.tagName).toBe('DIV');
+    expect(screen.getByRole('radiogroup')).toHaveAccessibleDescription('Absatz');
+  });
+
   it('has no axe violations', async () => {
     const { container } = render(
       <RadioGroup

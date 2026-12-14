@@ -2,8 +2,8 @@
 
 import React from 'react';
 import { IconViewOff, IconViewOn } from '@ckwag/elements-icons';
-import { InputField } from '../InputField/InputField';
-import type { InputFieldProps } from '../InputField/InputField';
+import { InputField } from '../InputField/InputField.js';
+import type { InputFieldProps } from '../InputField/InputField.js';
 import './PasswordInput.css';
 
 export interface PasswordInputProps extends Omit<InputFieldProps, 'type' | 'icon'> {
@@ -13,7 +13,10 @@ export interface PasswordInputProps extends Omit<InputFieldProps, 'type' | 'icon
   defaultVisible?: boolean;
   /** Called whenever the visibility toggle requests a state change. */
   onVisibilityChange?: (visible: boolean) => void;
-  /** Additional native button props for the visibility toggle. */
+  /**
+   * Additional native button props for the visibility toggle. The default accessible name is
+   * "Passwort anzeigen"; `aria-pressed` reports whether the password is shown.
+   */
   visibilityToggleButtonProps?: React.ButtonHTMLAttributes<HTMLButtonElement>;
 }
 
@@ -22,6 +25,8 @@ export interface PasswordInputProps extends Omit<InputFieldProps, 'type' | 'icon
  *
  * Composes InputField so labels, errors, disabled state, native input props,
  * generated ids, and semantic token styling stay consistent with text inputs.
+ * Spellcheck, autocapitalize and autocorrect are off by default (overridable via props),
+ * so the password is not sent to spellcheck services or altered on mobile keyboards.
  */
 export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputProps>(
   function PasswordInput(
@@ -44,7 +49,7 @@ export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputPro
     const isVisible = visible ?? uncontrolledVisible;
     const {
       className: toggleButtonClassName,
-      'aria-label': toggleAriaLabel = 'Passwort anzeigen oder verbergen',
+      'aria-label': toggleAriaLabel = 'Passwort anzeigen',
       onClick: onToggleClick,
       onMouseDown: onToggleMouseDown,
       onPointerDown: onTogglePointerDown,
@@ -84,6 +89,9 @@ export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputPro
 
     return (
       <InputField
+        spellCheck={false}
+        autoCapitalize="off"
+        autoCorrect="off"
         {...inputFieldProps}
         ref={ref}
         id={inputId}

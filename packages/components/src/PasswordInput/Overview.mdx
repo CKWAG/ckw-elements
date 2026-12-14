@@ -95,9 +95,11 @@ import * as PasswordInputPlayground from './PasswordInput.playground.stories';
   <div className="docs-section">
     <div className="docs-section-title">Accessibility</div>
     <div className="docs-subsection-description">
-      The toggle is a native button with <code>type="button"</code>, a stable
-      <code> aria-label</code>, and <code>aria-pressed</code> reflecting visibility. Pointer
-      interaction keeps focus on the input, while keyboard users can still tab to the toggle.
+      The toggle is a native button with <code>type="button"</code>, the stable name "Passwort
+      anzeigen" and <code>aria-pressed</code> reflecting visibility. Pointer interaction keeps focus
+      on the input, while keyboard users can still tab to the toggle. Spellcheck, autocapitalize and
+      autocorrect are off by default so the password is not altered or sent to spellcheck services.
+      There is no default placeholder.
     </div>
   </div>
 </div>

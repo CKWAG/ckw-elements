@@ -31,6 +31,8 @@ export interface ChoiceGroupBaseProps extends Omit<
   showInfo?: boolean;
   /** Info button click handler. */
   onInfoClick?: React.MouseEventHandler<HTMLButtonElement>;
+  /** Accessible name of the info button. */
+  infoLabel?: string;
   /** Disables every option in the group. */
   disabled?: boolean;
   /** Id of the group element. Auto-generated when omitted. */
@@ -61,6 +63,7 @@ export const ChoiceGroup = React.forwardRef<HTMLDivElement, ChoiceGroupProps>(fu
     optional = false,
     showInfo = false,
     onInfoClick,
+    infoLabel = 'Weitere Informationen',
     disabled = false,
     required,
     id,
@@ -119,7 +122,7 @@ export const ChoiceGroup = React.forwardRef<HTMLDivElement, ChoiceGroupProps>(fu
             type="button"
             className="ckw-input-field__info-icon"
             onClick={onInfoClick}
-            aria-label="More information"
+            aria-label={infoLabel}
           >
             <IconInformation size={18} />
           </button>
@@ -127,9 +130,9 @@ export const ChoiceGroup = React.forwardRef<HTMLDivElement, ChoiceGroupProps>(fu
       </div>
 
       {description && (
-        <p className="ckw-input-field__description" id={descriptionId}>
+        <div className="ckw-input-field__description" id={descriptionId}>
           {description}
-        </p>
+        </div>
       )}
 
       <div className="ckw-choice-group__options">

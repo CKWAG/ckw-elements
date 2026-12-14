@@ -20,13 +20,11 @@ const meta = {
   argTypes: {
     label: {
       control: 'text',
-      description: 'Label text above the input.',
-      table: { defaultValue: { summary: 'Label' } },
+      description: 'Label text above the input. No label when omitted (then pass aria-label).',
     },
     placeholder: {
       control: 'text',
-      description: 'Placeholder text shown when empty.',
-      table: { defaultValue: { summary: 'Placeholder' } },
+      description: 'Placeholder text shown when empty. No placeholder by default.',
     },
     value: {
       control: 'text',

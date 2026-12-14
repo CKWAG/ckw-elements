@@ -62,6 +62,26 @@ describe('Checkbox', () => {
     expect(box).not.toBePartiallyChecked();
   });
 
+  it('returns to its default state after form.reset()', async () => {
+    render(
+      <form data-testid="form">
+        <Checkbox label="A" name="a" defaultChecked />
+        <Checkbox label="B" name="b" />
+      </form>,
+    );
+    const form = screen.getByTestId('form') as HTMLFormElement;
+    const a = screen.getByRole('checkbox', { name: 'A' });
+    const b = screen.getByRole('checkbox', { name: 'B' });
+    await userEvent.click(a);
+    await userEvent.click(b);
+    expect(a).not.toBeChecked();
+    expect(b).toBeChecked();
+    form.reset();
+    expect(a).toBeChecked();
+    expect(b).not.toBeChecked();
+    expect(new FormData(form).get('a')).toBe('on');
+  });
+
   it('is not operable when disabled', async () => {
     const onCheckedChange = vi.fn();
     render(<Checkbox label="A" disabled onCheckedChange={onCheckedChange} />);
@@ -79,8 +99,13 @@ describe('Checkbox', () => {
   });
 
   it('merges a custom aria-describedby with description and error ids', () => {
-    render(<Checkbox label="A" description="Hilfe" aria-describedby="extern" />);
-    expect(screen.getByRole('checkbox').getAttribute('aria-describedby')).toMatch(/^extern /);
+    render(
+      <>
+        <p id="extern">Extern</p>
+        <Checkbox label="A" description="Hilfe" aria-describedby="extern" />
+      </>,
+    );
+    expect(screen.getByRole('checkbox')).toHaveAccessibleDescription('Extern Hilfe');
   });
 
   it('forwards ref, className and native props', () => {
@@ -185,7 +210,7 @@ describe('CheckboxGroup', () => {
         <Checkbox label="A" />
       </CheckboxGroup>,
     );
-    await userEvent.click(screen.getByRole('button', { name: 'More information' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Weitere Informationen' }));
     expect(onInfoClick).toHaveBeenCalled();
   });
 

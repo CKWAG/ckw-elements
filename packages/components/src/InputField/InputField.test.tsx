@@ -43,8 +43,41 @@ describe('InputField', () => {
     render(<InputField label="Name" disabled defaultValue="a" />);
     const input = screen.getByRole('textbox', { name: 'Name' });
     expect(input).toBeDisabled();
+    await userEvent.click(input, { force: true });
+    expect(input).not.toHaveFocus();
+    await userEvent.tab();
+    expect(input).not.toHaveFocus();
     await userEvent.type(input, 'b');
     expect(input).toHaveValue('a');
+  });
+
+  it('ships no placeholder or label text by default', () => {
+    const { container } = render(<InputField aria-label="Suche" />);
+    const input = screen.getByRole('textbox', { name: 'Suche' });
+    expect(input).not.toHaveAttribute('placeholder');
+    expect(container.querySelector('label')).toBeNull();
+    expect(container).not.toHaveTextContent('Label');
+  });
+
+  it('uses a German default name for the info button', () => {
+    render(<InputField label="IBAN" showInfo />);
+    expect(screen.getByRole('button', { name: 'Weitere Informationen' })).toBeInTheDocument();
+  });
+
+  it('renders the description in a div so block content is valid', () => {
+    render(<InputField label="Vertrag" description={<p>Absatz</p>} />);
+    expect(screen.getByText('Absatz').parentElement?.tagName).toBe('DIV');
+    expect(screen.getByRole('textbox')).toHaveAccessibleDescription('Absatz');
+  });
+
+  it('shows a visible focus change in the error state', async () => {
+    const { container } = render(<InputField label="E-Mail" errorText="Fehler" />);
+    const inner = container.querySelector('.ckw-input-field__inner') as HTMLElement;
+    const before = getComputedStyle(inner);
+    expect(before.outlineColor).toBe('rgba(0, 0, 0, 0)');
+    await userEvent.click(screen.getByRole('textbox'));
+    // The outline colour has a 150 ms transition; poll until it ends on a visible colour.
+    await expect.poll(() => getComputedStyle(inner).outlineColor).toMatch(/^rgb\(/);
   });
 
   it('shows the error text, marks the input invalid and links it via aria-describedby', () => {

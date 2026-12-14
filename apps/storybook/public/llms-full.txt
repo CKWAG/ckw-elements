@@ -118,14 +118,16 @@ All prop values are lowercase in code. Figma shows the same values in Title Case
 <InputField label="Amount" prefix="CHF" suffix=".00" description="Without VAT" />
 ```
 
-- `label`, `placeholder`: string
-- `description`: help text below the input
+- `label`: string; no label is rendered when omitted, then give the input an `aria-label`
+- `placeholder`: string; no placeholder by default
+- `description`: help text below the input (React node, block content allowed)
 - `errorText`: non-empty string triggers the error state
 - `optional`: shows "(optional)" next to the label
 - `prefix`, `suffix`: short text inside the field, e.g. currency or unit
 - `icon`: trailing React node
 - `showInfo`, `onInfoClick`: info button next to the label
-- `infoLabel`: accessible name of the info button, defaults to "More information"
+- `infoLabel`: accessible name of the info button, defaults to "Weitere Informationen"
+- Errored fields keep the error border and show the default focus ring on focus
 - `type`: native input type, defaults to `text`
 - `id`: auto-generated when omitted and wired to the label
 - Accepts native `<input>` props (`value`, `onChange`, `disabled`, `name`, `required`, ...) and forwards its ref
@@ -140,7 +142,9 @@ All prop values are lowercase in code. Figma shows the same values in Title Case
 - `visible`: controlled visibility state
 - `defaultVisible`: initial uncontrolled visibility state
 - `onVisibilityChange`: `(visible: boolean) => void`
-- `visibilityToggleButtonProps`: native toggle button props
+- `visibilityToggleButtonProps`: native toggle button props; the toggle is named "Passwort anzeigen" by default
+  and reports the state with `aria-pressed`
+- Sets `spellCheck={false}`, `autoCapitalize="off"` and `autoCorrect="off"` on the input; props override them
 
 ### Select
 
@@ -161,11 +165,55 @@ All prop values are lowercase in code. Figma shows the same values in Title Case
 - `options`: array of `{ value, label, disabled }`; `value` must not be an empty string (see KNOWN_ISSUES.md)
 - `value` / `defaultValue`: controlled or uncontrolled selection
 - `onValueChange`: `(value: string) => void`
-- `placeholder`, `description`, `errorText`, `optional`, `showInfo`, `onInfoClick`
-- `infoLabel`: accessible name of the info button; `form` and `aria-describedby` are forwarded
+- `placeholder` (defaults to "Bitte wählen"), `description`, `errorText`, `optional`, `showInfo`, `onInfoClick`
+- `infoLabel`: accessible name of the info button, defaults to "Weitere Informationen"; `form` and
+  `aria-describedby` are forwarded
 - `disabled`, `required`, `name` (renders a hidden native select for form submission), `id`
 - `open`, `defaultOpen`, `onOpenChange`: list open state
+- Other native and ARIA props (`onFocus`, `onBlur`, `aria-label`, `data-*`, ...) go to the trigger button;
+  `className` goes to the root
+- `required`: an invalid submit focuses the trigger, not Radix's hidden native select (see KNOWN_ISSUES.md)
 - Built on `@radix-ui/react-select`; forwards its ref to the trigger button
+
+### Checkbox and CheckboxGroup
+
+```tsx
+<Checkbox label="Newsletter abonnieren" name="newsletter" defaultChecked />
+<CheckboxGroup label="Interessen" errorText={error} showInfo infoLabel="Mehr zu Interessen">
+  <Checkbox label="Strom" name="strom" />
+  <Checkbox label="Wärme" name="waerme" />
+</CheckboxGroup>
+```
+
+- `Checkbox`: native `<input type="checkbox">`; accepts native input props and forwards its ref
+- `checked` / `defaultChecked`: `true`, `false` or `'indeterminate'`; `onCheckedChange`: `(checked: boolean) => void`
+- `form.reset()` does not restore an uncontrolled `defaultChecked="indeterminate"` (the box shows unchecked)
+- `label`, `description`, `errorText` (non-empty string triggers the error state)
+- `CheckboxGroup`: `label` (required), `description`, `errorText`, `optional`, `disabled`, `showInfo`,
+  `onInfoClick`, `infoLabel` (defaults to "Weitere Informationen"); `disabled` and `errorText` reach every
+  Checkbox inside; ref and native `div` props go to the group element
+
+### RadioGroup
+
+```tsx
+<RadioGroup
+  label="Wie wohnen Sie?"
+  name="wohnform"
+  options={[
+    { value: 'haus', label: 'Einfamilienhaus' },
+    { value: 'wohnung', label: 'Wohnung', description: 'Miete oder Eigentum' },
+  ]}
+  defaultValue="haus"
+/>
+```
+
+- `options`: array of `{ value, label, description, disabled }`
+- `value` / `defaultValue`: controlled or uncontrolled selection; `onValueChange`: `(value: string) => void`
+- Uncontrolled radios keep their state in the native inputs, so `form.reset()` returns to `defaultValue`
+- `name` (auto-generated when omitted), `required`
+- `label` (required), `description`, `errorText`, `optional`, `disabled`, `showInfo`, `onInfoClick`,
+  `infoLabel` (defaults to "Weitere Informationen")
+- Native radios in `role="radiogroup"`; ref and native `div` props go to the group element
 
 ### InlineMessage
 

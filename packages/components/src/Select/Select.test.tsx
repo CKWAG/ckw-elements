@@ -53,9 +53,17 @@ describe('Select', () => {
     expect(trigger).toHaveFocus();
     await userEvent.keyboard('{Enter}');
     expect(await screen.findByRole('listbox')).toBeInTheDocument();
-    await userEvent.keyboard('{ArrowDown}{Enter}');
+    // Radix highlights the first option on open, ArrowDown moves to the second.
+    await waitFor(() => expect(screen.getByRole('option', { name: 'Schweiz' })).toHaveFocus());
+    await userEvent.keyboard('{ArrowDown}');
+    await waitFor(() =>
+      expect(screen.getByRole('option', { name: 'Deutschland' })).toHaveAttribute(
+        'data-highlighted',
+      ),
+    );
+    await userEvent.keyboard('{Enter}');
     await waitFor(() => expect(screen.queryByRole('listbox')).not.toBeInTheDocument());
-    expect(trigger.textContent).toMatch(/Schweiz|Deutschland/);
+    expect(trigger).toHaveTextContent('Deutschland');
     expect(trigger).toHaveFocus();
   });
 
@@ -172,6 +180,66 @@ describe('Select', () => {
     await userEvent.click(await screen.findByRole('option', { name: 'Deutschland' }));
     await userEvent.click(screen.getByRole('button', { name: 'Senden' }));
     expect(onSubmit).toHaveReturnedWith({ land: 'de' });
+  });
+
+  it('focuses the trigger, not the hidden native select, on an invalid submit', async () => {
+    const onSubmit = vi.fn((e: React.FormEvent) => e.preventDefault());
+    render(
+      <form onSubmit={onSubmit}>
+        <Select label="Land" options={options} name="land" required />
+        <button type="submit">Senden</button>
+      </form>,
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Senden' }));
+    expect(onSubmit).not.toHaveBeenCalled();
+    await waitFor(() => expect(screen.getByRole('combobox', { name: 'Land' })).toHaveFocus());
+  });
+
+  it('passes native and ARIA props to the trigger', async () => {
+    const onFocus = vi.fn();
+    const onBlur = vi.fn();
+    render(
+      <>
+        <Select
+          label="Land"
+          options={options}
+          data-testid="trigger"
+          aria-label="Wohnland"
+          title="Land"
+          onFocus={onFocus}
+          onBlur={onBlur}
+        />
+        <button type="button">Weiter</button>
+      </>,
+    );
+    const trigger = screen.getByTestId('trigger');
+    expect(trigger).toBe(screen.getByRole('combobox', { name: 'Wohnland' }));
+    expect(trigger).toHaveAttribute('title', 'Land');
+    await userEvent.tab();
+    expect(onFocus).toHaveBeenCalled();
+    await userEvent.tab();
+    expect(screen.getByRole('button', { name: 'Weiter' })).toHaveFocus();
+    expect(onBlur).toHaveBeenCalled();
+  });
+
+  it('uses a German default name for the info button', () => {
+    render(<Select label="Land" options={options} showInfo />);
+    expect(screen.getByRole('button', { name: 'Weitere Informationen' })).toBeInTheDocument();
+  });
+
+  it('renders the description in a div so block content is valid', () => {
+    render(<Select label="Land" options={options} description={<p>Absatz</p>} />);
+    expect(screen.getByText('Absatz').parentElement?.tagName).toBe('DIV');
+  });
+
+  it('shows a visible focus change in the error state', async () => {
+    render(<Select label="Land" options={options} errorText="Fehler" />);
+    const trigger = screen.getByRole('combobox');
+    expect(getComputedStyle(trigger).outlineColor).toBe('rgba(0, 0, 0, 0)');
+    await userEvent.tab();
+    expect(trigger).toHaveFocus();
+    // The outline colour has a 150 ms transition; poll until it ends on a visible colour.
+    await expect.poll(() => getComputedStyle(trigger).outlineColor).toMatch(/^rgb\(/);
   });
 
   it('has no axe violations (closed and open)', async () => {

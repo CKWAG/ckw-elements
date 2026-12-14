@@ -24,6 +24,32 @@ describe('PasswordInput', () => {
     expect(getInput()).toHaveAttribute('type', 'password');
   });
 
+  it('names the toggle "Passwort anzeigen" and reports the state with aria-pressed', async () => {
+    render(<PasswordInput label="Passwort" />);
+    const toggle = screen.getByRole('button', { name: 'Passwort anzeigen' });
+    expect(toggle).toHaveAttribute('aria-pressed', 'false');
+    await userEvent.click(toggle);
+    expect(screen.getByRole('button', { name: 'Passwort anzeigen' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+  });
+
+  it('ships no placeholder by default', () => {
+    render(<PasswordInput label="Passwort" />);
+    expect(getInput()).not.toHaveAttribute('placeholder');
+  });
+
+  it('turns off spellcheck, autocapitalize and autocorrect, overridable by props', () => {
+    const { rerender } = render(<PasswordInput label="Passwort" />);
+    expect(getInput()).toHaveAttribute('spellcheck', 'false');
+    expect(getInput()).toHaveAttribute('autocapitalize', 'off');
+    expect(getInput()).toHaveAttribute('autocorrect', 'off');
+    rerender(<PasswordInput label="Passwort" spellCheck autoCapitalize="on" />);
+    expect(getInput()).toHaveAttribute('spellcheck', 'true');
+    expect(getInput()).toHaveAttribute('autocapitalize', 'on');
+  });
+
   it('honours defaultVisible', () => {
     render(<PasswordInput label="Passwort" defaultVisible />);
     expect(getInput()).toHaveAttribute('type', 'text');

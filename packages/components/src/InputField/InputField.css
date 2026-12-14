@@ -222,6 +222,13 @@
   background-color: var(--background-input);
 }
 
+/* Error + focus — keeps the error border and adds the same outline ring as the default focus,
+   so focus is visible in the error state too (WCAG 2.4.7). */
+.ckw-input-field--error:not(.ckw-input-field--disabled)
+  .ckw-input-field__inner:has(.ckw-input-field__input:focus) {
+  outline-color: var(--border-hover);
+}
+
 .ckw-input-field__error {
   display: flex;
   gap: var(--spacing-2xs);
