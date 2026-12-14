@@ -15,8 +15,11 @@ export interface LoadingSpinnerProps extends Omit<
   /** Width and height of the spinner in pixels. Defaults to 20 (brand) or 24 (inline). */
   size?: number;
   /**
-   * Accessible name, for example "Daten werden geladen". When set, the spinner is a
-   * `role="status"` element with this name, so assistive technology reports the loading state. Without it the spinner is decorative and hidden from assistive
+   * Accessible name, for example "Daten werden geladen". When set (or when `aria-label` is
+   * passed), the spinner is a `role="status"` element with this name, so it can be found and
+   * identified by assistive technology. A newly mounted status element is not reliably
+   * announced, though: to announce loading, keep a live region (e.g. `role="status"`) mounted
+   * and change its text. Without a name the spinner is decorative and hidden from assistive
    * technology; then mark the busy region with `aria-busy` or announce progress elsewhere.
    */
   label?: string;
@@ -32,13 +35,18 @@ export interface LoadingSpinnerProps extends Omit<
  * 800 ms, linear, endless (2400 ms with `prefers-reduced-motion`). It matches the Inline
  * Spinner component in Figma. With `prefers-reduced-motion` both variants run three times slower.
  *
- * Decorative by default (`aria-hidden`); pass `label` to expose it as a named `role="status"`.
+ * Decorative by default (`aria-hidden`); pass `label` (or `aria-label`) to expose it as a named
+ * `role="status"`. The name identifies the spinner; it is not a reliable announcement.
  * The ref and native SVG props are forwarded to the `svg` element.
  */
 export const LoadingSpinner = React.forwardRef<SVGSVGElement, LoadingSpinnerProps>(
-  function LoadingSpinner({ variant = 'brand', size, label, ...props }, ref) {
-    const a11yProps = label
-      ? ({ role: 'status', 'aria-label': label } as const)
+  function LoadingSpinner(
+    { variant = 'brand', size, label, 'aria-label': ariaLabel, ...props },
+    ref,
+  ) {
+    const name = label ?? ariaLabel;
+    const a11yProps = name
+      ? ({ role: 'status', 'aria-label': name } as const)
       : ({ role: 'presentation', 'aria-hidden': true } as const);
     if (variant === 'inline') {
       return <InlineSpinner {...props} {...a11yProps} ref={ref} size={size ?? 24} />;

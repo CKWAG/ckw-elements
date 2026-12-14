@@ -21,7 +21,8 @@ export interface TextLinkProps extends Omit<React.ComponentProps<'a'>, 'ref'> {
   trailingIcon?: React.ReactNode;
   /**
    * Opens the link in a new tab: sets `target="_blank"`, `rel="noopener noreferrer"`,
-   * shows the external-link icon and adds a hidden hint for screen readers.
+   * shows the external-link icon and adds a hidden hint for screen readers. With an explicit
+   * `target` other than `_blank` the link does not open a new tab, so icon and hint are left out.
    */
   external?: boolean;
   /** Screen reader hint for external links. */
@@ -36,6 +37,26 @@ export interface TextLinkProps extends Omit<React.ComponentProps<'a'>, 'ref'> {
 interface ChildProps {
   className?: string;
   children?: React.ReactNode;
+  target?: string;
+  rel?: string;
+  ref?: React.Ref<HTMLAnchorElement>;
+}
+
+/** Calls or sets every given ref, so TextLink's ref and the child's own ref both receive the node. */
+function composeRefs<T>(...refs: Array<React.Ref<T> | undefined>): React.RefCallback<T> {
+  return (node) => {
+    refs.forEach((ref) => {
+      if (typeof ref === 'function') ref(node);
+      else if (ref) (ref as React.RefObject<T | null>).current = node;
+    });
+  };
+}
+
+/** The ref of a React element: a prop in React 19, a field on the element in React 18. */
+function getElementRef(element: React.ReactElement): React.Ref<HTMLAnchorElement> | undefined {
+  const props = element.props as ChildProps;
+  if ('ref' in props) return props.ref;
+  return (element as unknown as { ref?: React.Ref<HTMLAnchorElement> }).ref ?? undefined;
 }
 
 /**
@@ -61,8 +82,20 @@ export const TextLink = React.forwardRef<HTMLAnchorElement, TextLinkProps>(funct
   },
   ref,
 ) {
-  const linkTarget = external ? (target ?? '_blank') : target;
-  const linkRel = linkTarget === '_blank' ? (rel ?? 'noopener noreferrer') : rel;
+  const child = asChild ? React.Children.only(children) : null;
+  const childProps = React.isValidElement<ChildProps>(child) ? child.props : undefined;
+  // With asChild the child's own target and rel apply unless TextLink sets them.
+  const ownTarget = target ?? childProps?.target;
+  const ownRel = rel ?? childProps?.rel;
+  const linkTarget = external ? (ownTarget ?? '_blank') : ownTarget;
+  const linkRel = linkTarget === '_blank' ? (ownRel ?? 'noopener noreferrer') : ownRel;
+  // The new-tab icon and hint only appear when the link really opens in a new tab.
+  const opensNewTab = external && linkTarget === '_blank';
+  const childRef = React.isValidElement(child) ? getElementRef(child) : undefined;
+  const composedRef = React.useMemo(
+    () => (childRef ? composeRefs(ref, childRef) : ref),
+    [ref, childRef],
+  );
   const classes = (extra?: string) =>
     [
       'ckw-text-link',
@@ -87,7 +120,7 @@ export const TextLink = React.forwardRef<HTMLAnchorElement, TextLinkProps>(funct
           {trailingIcon}
         </span>
       )}
-      {external && (
+      {opensNewTab && (
         <>
           <span className="ckw-text-link__icon ckw-text-link__icon--trailing" aria-hidden="true">
             <IconExternalLink />
@@ -99,17 +132,18 @@ export const TextLink = React.forwardRef<HTMLAnchorElement, TextLinkProps>(funct
   );
 
   if (asChild) {
-    const child = React.Children.only(children);
     if (!React.isValidElement<ChildProps>(child)) return null;
+    // Only pass what is defined, so undefined values do not wipe the child's own props.
+    const linkProps: Record<string, unknown> = {
+      ...props,
+      className: classes(child.props.className),
+    };
+    if (linkTarget !== undefined) linkProps.target = linkTarget;
+    if (linkRel !== undefined) linkProps.rel = linkRel;
+    if (composedRef) linkProps.ref = composedRef;
     return React.cloneElement(
       child as React.ReactElement<ChildProps & Record<string, unknown>>,
-      {
-        ...props,
-        target: linkTarget,
-        rel: linkRel,
-        className: classes(child.props.className),
-        ref,
-      },
+      linkProps,
       content(child.props.children),
     );
   }

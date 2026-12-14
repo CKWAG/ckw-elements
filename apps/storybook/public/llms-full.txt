@@ -107,7 +107,7 @@ All prop values are lowercase in code. Figma shows the same values in Title Case
 - `status`: `neutral` (default), `info`, `success`, `warning`, `error`, `brand`
 - `size`: `medium` (default), `small`
 - `showIcon`: boolean; `info`, `success`, `warning`, and `error` have a default icon
-- `icon`: React node; required for `neutral` and `brand` when `showIcon` is true
+- `icon`: React node; required for `neutral` and `brand` when `showIcon` is true. Falsy values (`icon={cond && <Icon />}` with a false `cond`) count as no icon
 - `children`: short label; the meaning must always be in the text
 - Accepts native `<span>` props
 
@@ -267,7 +267,7 @@ All prop values are lowercase in code. Figma shows the same values in Title Case
 
 - `size`: number in pixels, defaults to 20
 - `className`: string
-- `label`: accessible name; renders `role="status"` with that name. Without it the spinner is decorative (`aria-hidden`). Forwards `ref` and native SVG props
+- `label`: accessible name (a passed `aria-label` works the same); renders `role="status"` with that name. The name identifies the spinner, but a newly mounted status element is not reliably announced: to announce loading, keep a live region mounted and change its text. Without a name the spinner is decorative (`aria-hidden`). Forwards `ref` and native SVG props
 
 ## Icons
 

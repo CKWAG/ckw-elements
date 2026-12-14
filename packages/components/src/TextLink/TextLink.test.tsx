@@ -133,6 +133,53 @@ describe('TextLink', () => {
     expect(screen.getAllByRole('link')).toHaveLength(1);
   });
 
+  it('asChild keeps the child target, rel and ref when TextLink sets none', () => {
+    const childRef = React.createRef<HTMLAnchorElement>();
+    render(
+      <TextLink asChild>
+        <a href="https://example.com" target="_blank" rel="noopener" ref={childRef}>
+          Kind
+        </a>
+      </TextLink>,
+    );
+    const link = screen.getByRole('link');
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link).toHaveAttribute('rel', 'noopener');
+    expect(childRef.current).toBe(link);
+  });
+
+  it('asChild composes its own ref with the child ref', () => {
+    const childRef = React.createRef<HTMLAnchorElement>();
+    const ref = React.createRef<HTMLAnchorElement>();
+    render(
+      <TextLink asChild ref={ref} external>
+        <a href="https://example.com" ref={childRef}>
+          Kind
+        </a>
+      </TextLink>,
+    );
+    const link = screen.getByRole('link');
+    expect(ref.current).toBe(link);
+    expect(childRef.current).toBe(link);
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+  });
+
+  it('external with a target other than _blank shows no new-tab hint or icon', async () => {
+    const { container } = render(
+      <TextLink href="https://example.com" external target="_self">
+        Extern
+      </TextLink>,
+    );
+    const link = screen.getByRole('link');
+    expect(link).toHaveAttribute('target', '_self');
+    await expect
+      .element(page.getByRole('link', { name: 'Extern', exact: true }))
+      .toBeInTheDocument();
+    expect(container.querySelector('.ckw-text-link__sr-only')).toBeNull();
+    expect(container.querySelector('.ckw-text-link__icon')).toBeNull();
+  });
+
   it('has no axe violations', async () => {
     const { container } = render(
       <>

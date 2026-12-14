@@ -19,7 +19,10 @@ export interface BadgeProps extends Omit<React.ComponentPropsWithoutRef<'span'>,
   size?: BadgeSize;
   /** Shows the leading icon. Info, Success, Warning and Error have a default status icon. */
   showIcon?: boolean;
-  /** Optional custom icon. Required for Neutral and Brand when showIcon is true. */
+  /**
+   * Optional custom icon. Required for Neutral and Brand when showIcon is true. Falsy values
+   * (`false`, `null`, `0`, `''`) count as no icon.
+   */
   icon?: React.ReactNode;
 }
 
@@ -45,7 +48,9 @@ export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(function Badg
   ref,
 ) {
   const DefaultIcon = BADGE_DEFAULT_ICONS[status];
-  const renderedIcon = showIcon ? (icon ?? (DefaultIcon ? <DefaultIcon /> : null)) : null;
+  // Any falsy icon (`icon={cond && <Icon />}` with a false cond) counts as absent.
+  const customIcon = icon || null;
+  const renderedIcon = showIcon ? (customIcon ?? (DefaultIcon ? <DefaultIcon /> : null)) : null;
   const hasIcon = renderedIcon !== null;
 
   const rootClasses = [

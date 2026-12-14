@@ -34,6 +34,18 @@ describe('Card', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'Gross' })).toBeInTheDocument();
   });
 
+  it('CardTitle ref accepts any HTMLElement, because `as` can be p or div', () => {
+    const ref = React.createRef<HTMLElement>();
+    render(
+      <Card>
+        <CardTitle as="div" ref={ref}>
+          Titel
+        </CardTitle>
+      </Card>,
+    );
+    expect(ref.current?.tagName).toBe('DIV');
+  });
+
   it('applies the padding modifier', () => {
     render(
       <Card padding="large" data-testid="card">

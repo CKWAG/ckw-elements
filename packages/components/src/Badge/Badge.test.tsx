@@ -57,6 +57,27 @@ describe('Badge', () => {
     expect(screen.getByTestId('custom')).toBeInTheDocument();
   });
 
+  it.each([false, null, undefined, 0, ''] as const)(
+    'treats a falsy icon (%s) as absent',
+    (falsy) => {
+      const { container, rerender } = render(
+        <Badge showIcon icon={falsy} data-testid="b">
+          Neutral
+        </Badge>,
+      );
+      expect(container.querySelector('.ckw-badge__icon')).toBeNull();
+      expect(screen.getByTestId('b')).not.toHaveClass('ckw-badge--has-icon');
+      // Statuses with a default icon fall back to it.
+      rerender(
+        <Badge status="success" showIcon icon={falsy} data-testid="b">
+          Ok
+        </Badge>,
+      );
+      expect(container.querySelector('.ckw-badge__icon svg')).not.toBeNull();
+      expect(screen.getByTestId('b')).toHaveClass('ckw-badge--has-icon');
+    },
+  );
+
   it('forwards ref, className and native props', () => {
     const ref = React.createRef<HTMLSpanElement>();
     render(

@@ -105,8 +105,9 @@ import * as TextLinkPlayground from './TextLink.playground.stories';
       Use arrow-left as leading icon for back links and arrow-right as trailing icon for arrow
       links. A leading icon can also describe the destination in link lists. <code>external</code>{' '}
       opens the link in a new tab, sets <code>rel="noopener noreferrer"</code>, shows the
-      external-link icon and adds a hidden "(öffnet in neuem Tab)" for screen readers. Icons are
-      decorative and hidden with <code>aria-hidden</code>.
+      external-link icon and adds a hidden "(öffnet in neuem Tab)" for screen readers. With an
+      explicit <code>target</code> other than <code>_blank</code> the link does not open a new tab,
+      so icon and hint are left out. Icons are decorative and hidden with <code>aria-hidden</code>.
     </div>
   </div>
 </div>
@@ -136,7 +137,9 @@ import * as TextLinkPlayground from './TextLink.playground.stories';
       For client-side routing, pass your router's link as the only child and set{' '}
       <code>asChild</code>. TextLink adds its classes, icons and props to that element instead of
       rendering its own <code>a</code>, for example{' '}
-      <code>{'<TextLink asChild><Link to="/rechnungen">Rechnungen</Link></TextLink>'}</code>.
+      <code>{'<TextLink asChild><Link to="/rechnungen">Rechnungen</Link></TextLink>'}</code>. The
+      child keeps its own <code>target</code>, <code>rel</code> and <code>ref</code> unless TextLink
+      sets them; both refs receive the element.
     </div>
   </div>
 </div>
