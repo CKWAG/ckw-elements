@@ -158,35 +158,20 @@
   }
 }
 
-/* Windows High Contrast (forced colors) */
+/* Windows High Contrast (forced colors): the list's shadow and the highlighted
+   option's background disappear, so draw them with system colours. */
 @media (forced-colors: active) {
   .ckw-select__content {
     border: var(--border-weight-s) solid CanvasText;
-    background-color: Canvas;
   }
 
   .ckw-select__item[data-highlighted] {
-    background-color: Highlight;
-    color: HighlightText;
     forced-color-adjust: none;
-  }
-
-  .ckw-select__item[data-highlighted] .ckw-select__check {
+    background-color: Highlight;
     color: HighlightText;
   }
 
   .ckw-select__item[data-disabled] {
-    color: GrayText;
-  }
-
-  .ckw-select__value,
-  .ckw-select__chevron {
-    color: ButtonText;
-  }
-
-  .ckw-select__trigger[data-placeholder] .ckw-select__value,
-  .ckw-input-field--disabled .ckw-select__value,
-  .ckw-input-field--disabled .ckw-select__chevron {
     color: GrayText;
   }
 }

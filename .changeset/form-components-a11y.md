@@ -10,8 +10,8 @@ Form components: accessibility and API consistency.
 - `PasswordInput` points its visibility toggle at the input with `aria-controls`.
 - `CheckboxGroup` no longer sets `aria-invalid` on the group (not supported on `role="group"`); each checkbox
   carries it. `RadioGroup` keeps it on the `radiogroup`.
-- `InputField`, `PasswordInput` and `Select` support Windows High Contrast (`forced-colors`); transitions
-  respect `prefers-reduced-motion`.
+- `InputField`, `PasswordInput` and `Select` keep the idle focus ring hidden and the Select list visible in Windows High
+  Contrast (`forced-colors`); transitions respect `prefers-reduced-motion`.
 - `RadioGroup` (uncontrolled) lets the native radios own their state, so `form.reset()` returns to
   `defaultValue` and the next render no longer flips it back.
 - `Select` passes native and ARIA props (`onFocus`, `onBlur`, `aria-label`, `data-*`, ...) to the trigger. A
