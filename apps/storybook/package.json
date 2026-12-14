@@ -9,7 +9,8 @@
     "predev": "pnpm --filter @ckwag/elements-icons run build",
     "dev": "storybook dev -p 6006",
     "prebuild": "pnpm --filter @ckwag/elements-icons run build",
-    "build": "storybook build"
+    "build": "storybook build",
+    "test": "vitest run"
   },
   "dependencies": {
     "@ckwag/elements": "workspace:*",
@@ -17,13 +18,18 @@
     "@ckwag/elements-tokens": "workspace:*"
   },
   "devDependencies": {
+    "@storybook/addon-a11y": "^10.6.9",
     "@storybook/addon-docs": "^10.6.9",
+    "@storybook/addon-vitest": "^10.6.9",
     "@storybook/react-vite": "^10.6.9",
     "@types/react": "^19.3.2",
     "@types/react-dom": "^19.3.0",
+    "@vitest/browser-playwright": "^5.1.2",
+    "playwright": "^1.66.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "storybook": "^10.6.9",
-    "vite": "^8.3.8"
+    "vite": "^8.3.8",
+    "vitest": "^5.1.2"
   }
 }

@@ -9,6 +9,11 @@ import '../src/docs.css';
 
 const preview: Preview = {
   parameters: {
+    a11y: {
+      // Every story runs through axe in `pnpm test` (addon-vitest). 'todo' reports
+      // violations without failing; switched to 'error' once all stories pass.
+      test: 'todo',
+    },
     docs: {
       theme: ckwTheme,
       codePanel: true,

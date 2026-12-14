@@ -18,27 +18,28 @@ Fix the stale doc in the same pull request (see [Keeping Docs in Sync](#keeping-
 
 ## Commands
 
-| What                                         | Command                                                     |
-| -------------------------------------------- | ----------------------------------------------------------- |
-| Install deps                                 | `pnpm install`                                              |
-| Token pipeline (transform + build)           | `pnpm tokens:sync` (root shortcut)                          |
-| Token transform only                         | `pnpm --filter @ckwag/elements-tokens run tokens:transform` |
-| Token build only (from existing tokens.json) | `pnpm --filter @ckwag/elements-tokens run build`            |
-| Check component CSS vars exist as tokens     | `pnpm tokens:check` (after the token build)                 |
-| Build icons                                  | `pnpm --filter @ckwag/elements-icons run build`             |
-| Build components (also builds icons)         | `pnpm --filter @ckwag/elements run build`                   |
-| Typecheck icons, components and Storybook    | `pnpm typecheck`                                            |
-| Generate icon components from `svg/`         | `pnpm icons:generate`                                       |
-| Check icons are in sync (CI)                 | `pnpm icons:check`                                          |
-| Sync Ready icons from Figma                  | `pnpm icons:sync` (`--dry-run` to report only)              |
-| Copy root docs to Storybook `public/`        | `pnpm docs:sync` (check: `pnpm docs:check`)                 |
-| Format code                                  | `pnpm format`                                               |
-| Check formatting (CI)                        | `pnpm format:check`                                         |
-| Start Storybook dev server                   | `pnpm --filter @ckwag/elements-storybook run dev`           |
-| Build Storybook for deployment               | `pnpm --filter @ckwag/elements-storybook run build`         |
-| Full release validation                      | `pnpm release:validate`                                     |
-| Validate Figma Code Connect templates        | `pnpm figma:parse`                                          |
-| Build all packages                           | `pnpm -r run build`                                         |
+| What                                          | Command                                                                                    |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Install deps                                  | `pnpm install`                                                                             |
+| Token pipeline (transform + build)            | `pnpm tokens:sync` (root shortcut)                                                         |
+| Token transform only                          | `pnpm --filter @ckwag/elements-tokens run tokens:transform`                                |
+| Token build only (from existing tokens.json)  | `pnpm --filter @ckwag/elements-tokens run build`                                           |
+| Check component CSS vars exist as tokens      | `pnpm tokens:check` (after the token build)                                                |
+| Build icons                                   | `pnpm --filter @ckwag/elements-icons run build`                                            |
+| Build components (also builds icons)          | `pnpm --filter @ckwag/elements run build`                                                  |
+| Typecheck icons, components and Storybook     | `pnpm typecheck`                                                                           |
+| Run component and story tests (Chromium, axe) | `pnpm test` (first time: `pnpm --filter @ckwag/elements exec playwright install chromium`) |
+| Generate icon components from `svg/`          | `pnpm icons:generate`                                                                      |
+| Check icons are in sync (CI)                  | `pnpm icons:check`                                                                         |
+| Sync Ready icons from Figma                   | `pnpm icons:sync` (`--dry-run` to report only)                                             |
+| Copy root docs to Storybook `public/`         | `pnpm docs:sync` (check: `pnpm docs:check`)                                                |
+| Format code                                   | `pnpm format`                                                                              |
+| Check formatting (CI)                         | `pnpm format:check`                                                                        |
+| Start Storybook dev server                    | `pnpm --filter @ckwag/elements-storybook run dev`                                          |
+| Build Storybook for deployment                | `pnpm --filter @ckwag/elements-storybook run build`                                        |
+| Full release validation                       | `pnpm release:validate`                                                                    |
+| Validate Figma Code Connect templates         | `pnpm figma:parse`                                                                         |
+| Build all packages                            | `pnpm -r run build`                                                                        |
 
 Engine requirements: **Node >= 22** (Style Dictionary 5 needs it for the token build), **pnpm >= 10**.
 CI runs Node 22. The pnpm version is pinned by `packageManager` in the root `package.json`; newer
@@ -55,8 +56,16 @@ approval of visual changes via the required `UI Tests` status; visual changes al
 job. See [Visual regression review](README.md#visual-regression-review) for setup, required checks
 and fork limitations. Storybook deployment waits for the full CI workflow, including Chromatic.
 
-No ESLint or test runner is configured. The `lint` scripts are placeholders. Do not add either
-unless explicitly asked.
+Tests run in a real Chromium (Vitest browser mode with Playwright), never in jsdom:
+
+- **Component tests** — `packages/components/src/<Component>/<Component>.test.tsx`, written with Testing Library
+  queries and `userEvent` from `vitest/browser` (real browser events). `axe` from `src/test/axe.ts` checks
+  accessibility with tokens and component CSS loaded, colour contrast included.
+- **Story tests** — `apps/storybook` runs every story through `@storybook/addon-vitest`; `@storybook/addon-a11y`
+  checks every story with axe (`a11y.test` in `.storybook/preview.ts`; `'error'` fails the story).
+- Exclusions are allowed only for issues documented in `KNOWN_ISSUES.md`, with a comment pointing there.
+
+No ESLint is configured; the `lint` scripts are placeholders. Do not add ESLint unless explicitly asked.
 
 ### Definition of Done
 
@@ -66,6 +75,7 @@ Run what CI runs before you open a pull request. The full set, in CI order:
 pnpm install --frozen-lockfile
 pnpm format:check
 pnpm typecheck
+pnpm test
 pnpm --filter @ckwag/elements-tokens run build
 pnpm tokens:check
 pnpm --filter @ckwag/elements run build
@@ -174,6 +184,7 @@ Each component lives in `packages/components/src/<Component>/`:
 | `index.ts`                           | Re-exports component and types                                   |
 | `<Component>.stories.tsx`            | Documented stories (states, variants, examples)                  |
 | `<Component>.playground.stories.tsx` | Interactive playground with controls                             |
+| `<Component>.test.tsx`               | Browser tests: roles, keyboard, controlled/uncontrolled, axe     |
 | `Overview.mdx`                       | Storybook docs page                                              |
 | `<Component>.figma.ts`               | Figma Code Connect template (Title Case ↔ lowercase prop values) |
 

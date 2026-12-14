@@ -40,6 +40,12 @@ jobs:
       - name: Typecheck
         run: pnpm typecheck
 
+      - name: Install Playwright Chromium
+        run: pnpm --filter @ckwag/elements exec playwright install --with-deps chromium
+
+      - name: Test components and stories (Chromium, axe)
+        run: pnpm test
+
       - name: Check icon Code Connect mappings are up to date
         run: |
           node scripts/generate-icon-code-connect.mjs
