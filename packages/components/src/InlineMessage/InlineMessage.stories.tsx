@@ -65,6 +65,30 @@ const meta = {
       control: false,
       table: { disable: true },
     },
+    statusLabel: {
+      control: 'text',
+      description:
+        'Visually hidden status prefix for screen readers. Defaults per status (Hinweis, Erfolg, Warnung, Fehler, Angebot); empty string removes it.',
+      table: { category: 'Accessibility', defaultValue: { summary: 'per status' } },
+    },
+    dismissLabel: {
+      control: 'text',
+      description: 'Accessible name of the close button.',
+      table: { category: 'Accessibility', defaultValue: { summary: 'Schliessen' } },
+    },
+    open: {
+      control: false,
+      description: 'Controlled visibility; hide the message from onDismiss.',
+      table: { category: 'General' },
+    },
+    defaultOpen: {
+      control: false,
+      table: { disable: true },
+    },
+    onDismiss: {
+      control: false,
+      table: { disable: true },
+    },
     role: {
       control: false,
       table: { disable: true },
@@ -376,6 +400,49 @@ export const Dismissible: Story = {
       </div>
     </div>
   ),
+};
+
+/**
+ * Controlled dismissal: pass `open` and hide the message from `onDismiss`. The close button
+ * unmounts with the message, so move focus to a sensible element yourself, here the button that
+ * shows the message again.
+ */
+export const DismissibleControlled: Story = {
+  name: 'Dismissible (controlled)',
+  render: function DismissibleControlledStory() {
+    const [open, setOpen] = React.useState(true);
+    const showButtonRef = React.useRef<HTMLButtonElement | HTMLAnchorElement>(null);
+    return (
+      <div style={sectionStyle}>
+        <div style={desktopFrameStyle}>
+          <InlineMessage
+            title="Tipp"
+            dismissible
+            open={open}
+            onDismiss={() => {
+              setOpen(false);
+              // the close button is gone after this render: move focus to the next control
+              requestAnimationFrame(() => showButtonRef.current?.focus());
+            }}
+          >
+            Mit der CKW App sehen Sie Ihren Verbrauch jederzeit.
+          </InlineMessage>
+        </div>
+        {!open && (
+          <div>
+            <Button
+              ref={showButtonRef}
+              variant="secondary"
+              size="small"
+              onClick={() => setOpen(true)}
+            >
+              Tipp wieder anzeigen
+            </Button>
+          </div>
+        )}
+      </div>
+    );
+  },
 };
 
 /** Breakpoint variants match the Figma Desktop and Mobile component variants. */

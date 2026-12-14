@@ -22,6 +22,8 @@
   --ckw-inline-message-gap: var(--spacing-s);
   --ckw-inline-message-icon-size: var(--spacing-xl);
 
+  /* containing block for the visually hidden status prefix */
+  position: relative;
   display: flex;
   gap: var(--ckw-inline-message-gap);
   width: 100%;
@@ -182,7 +184,26 @@
 
 .ckw-inline-message__close:focus-visible {
   outline: var(--border-weight-m) solid var(--border-active);
-  outline-offset: 2px;
+  outline-offset: var(--spacing-3xs);
+}
+
+/* ============================================
+   Visually hidden status prefix
+   Read by screen readers before the title or body, so the status
+   does not depend on colour or the icon.
+   ============================================ */
+
+.ckw-inline-message__status-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* ============================================
@@ -293,12 +314,27 @@
     color: ButtonText;
   }
 
+  .ckw-inline-message__close:hover {
+    outline: var(--border-weight-s) solid ButtonText;
+  }
+
   .ckw-inline-message__close:focus-visible {
-    outline-color: Highlight;
+    outline: var(--border-weight-m) solid Highlight;
   }
 
   .ckw-inline-message__status {
     forced-color-adjust: none;
     background-color: CanvasText;
+  }
+}
+
+/* ============================================
+   Reduced motion
+   The component has no animation of its own; keep state changes instant.
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .ckw-inline-message__close {
+    transition: none;
   }
 }
