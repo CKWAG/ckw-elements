@@ -86,3 +86,11 @@ component CSS. Until then, tests and Storybook a11y checks exclude exactly these
 `contrastExclude` option of `axe()` (`packages/components/src/test/axe.ts`), with a comment pointing here.
 axe cannot check the native `::placeholder` of `InputField`, so only the `Select` placeholder needs an
 exclusion, but the same token applies. Remove the exclusions once the tokens are changed.
+
+## SegmentedControl selects on arrow keys only while the key is held
+
+`SegmentedControl` uses `@radix-ui/react-radio-group`. Radix moves focus on the next tick after `keydown` and
+selects the focused radio only if an arrow key is still pressed at that moment. People and screen readers hold
+keys long enough; tools that send `keydown` and `keyup` at once (Playwright `press`, some switch-access
+software) move focus without selecting. Space still selects the focused segment. The keyboard test therefore
+holds each key for 50 ms.

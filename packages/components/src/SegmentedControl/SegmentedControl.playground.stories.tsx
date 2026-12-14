@@ -31,19 +31,21 @@ const meta = {
       description: 'Content display mode for segments.',
       table: { defaultValue: { summary: 'label' } },
     },
-    activeValue: {
+    value: {
       control: 'text',
       description: 'The currently active segment value.',
       table: { defaultValue: { summary: 'a' } },
     },
     segments: { control: false, table: { disable: true } },
-    onChange: { control: false, table: { disable: true } },
+    onValueChange: { control: false, table: { disable: true } },
+    activeValue: { table: { disable: true } },
+    onChange: { table: { disable: true } },
     className: { control: false, table: { disable: true } },
   },
   args: {
     segments: defaultSegments,
     contentMode: 'label',
-    activeValue: 'a',
+    value: 'a',
   },
 } satisfies Meta<typeof SegmentedControl>;
 
@@ -53,8 +55,8 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {
   name: 'Playground',
-  render: ({ contentMode, activeValue }) => {
-    const [currentValue, setCurrentValue] = React.useState(activeValue);
+  render: ({ contentMode, value }) => {
+    const [currentValue, setCurrentValue] = React.useState(value);
     const showIcons = contentMode !== 'label';
     const segments = [
       { value: 'a', label: 'Label', ...(showIcons ? { icon: <IconPlaceholder /> } : {}) },
@@ -63,16 +65,17 @@ export const Playground: Story = {
     ];
 
     React.useEffect(() => {
-      setCurrentValue(activeValue);
-    }, [activeValue]);
+      setCurrentValue(value);
+    }, [value]);
 
     return (
       <div style={{ maxWidth: '600px' }}>
         <SegmentedControl
           contentMode={contentMode}
           segments={segments}
-          activeValue={currentValue}
-          onChange={setCurrentValue}
+          value={currentValue}
+          onValueChange={setCurrentValue}
+          aria-label="Playground"
         />
       </div>
     );

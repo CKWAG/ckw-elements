@@ -10,8 +10,8 @@
  * States: Default, Hover, Active (white sliding indicator with shadow-xs), Focus
  *
  * Icon-compact uses CSS grid `0fr → 1fr` on each segment to animate the label
- * width. The indicator is positioned via offsetLeft/offsetWidth in a
- * useLayoutEffect — no hidden measurer needed.
+ * width. The indicator is positioned by measuring the active segment and kept
+ * in sync with a ResizeObserver — no hidden measurer needed.
  */
 
 /* ============================================
@@ -209,6 +209,24 @@
   color: var(--text-primary);
 }
 
+/* Disabled: whole control (data-disabled on the root) or a single segment */
+.ckw-segmented-control[data-disabled] {
+  opacity: 0.4;
+}
+
+.ckw-segmented-control[data-disabled] .ckw-segmented-control__segment,
+.ckw-segmented-control__segment:disabled {
+  cursor: not-allowed;
+}
+
+.ckw-segmented-control__segment:disabled:not([data-state='checked']) {
+  opacity: 0.4;
+}
+
+.ckw-segmented-control__segment:disabled:hover {
+  background: none;
+}
+
 /* ============================================
    Docs-only forced states
    ============================================ */
@@ -248,5 +266,19 @@
 
   .ckw-segmented-control__indicator {
     border: var(--border-weight-m) solid Highlight;
+  }
+}
+
+/* ============================================
+   Reduced motion: no sliding or label animation
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .ckw-segmented-control__indicator--animated,
+  .ckw-segmented-control__segment,
+  .ckw-segmented-control__compact-inner,
+  .ckw-segmented-control__label,
+  .ckw-segmented-control__icon {
+    transition: none;
   }
 }

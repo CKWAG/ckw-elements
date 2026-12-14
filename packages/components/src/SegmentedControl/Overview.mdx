@@ -83,8 +83,11 @@ import * as SegmentedControlPlayground from './SegmentedControl.playground.stori
   <div className="docs-section">
     <div className="docs-section-title">Controlled Usage</div>
     <div className="docs-subsection-description">
-      Keep segmented controls controlled when they switch application views, filters, or
-      user-selected modes.
+      Pass <code>value</code> and <code>onValueChange</code> when application state owns the
+      selection (filters, user-selected modes). Without them the control manages its own state; set
+      the starting segment with <code>defaultValue</code>. With <code>name</code> the active value
+      is submitted with a surrounding form. <code>activeValue</code> and <code>onChange</code> still
+      work but are deprecated.
     </div>
   </div>
 </div>
@@ -97,9 +100,9 @@ import * as SegmentedControlPlayground from './SegmentedControl.playground.stori
   <div className="docs-section">
     <div className="docs-section-title">State</div>
     <div className="docs-subsection-description">
-      Each segment has five states: Default (transparent background), Hover (subtle background
-      fill), Active (green background with border), Focus visible (accessibility outline), and
-      Disabled (muted appearance).
+      Default (transparent), Hover (subtle background fill), Active (white sliding indicator with a
+      small shadow), Focus visible (outline) and Disabled. Disable the whole control with{' '}
+      <code>disabled</code> or a single segment with <code>disabled</code> on the segment.
     </div>
   </div>
 </div>

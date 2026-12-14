@@ -57,7 +57,9 @@ export function Example() {
           { value: 'monthly', label: 'Monthly' },
           { value: 'yearly', label: 'Yearly' },
         ]}
-        activeValue="monthly"
+        name="billing"
+        defaultValue="monthly"
+        aria-label="Billing period"
       />
       <Button variant="primary">Save</Button>
     </form>

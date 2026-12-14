@@ -29,8 +29,8 @@ const items = segments.map((segment, index) => {
 export default {
   example: figma.code`<SegmentedControl
   segments={[${items.join(', ')}]}
-  activeValue="${activeValue}"
-  onChange={setActiveValue}
+  value="${activeValue}"
+  onValueChange={setValue}
 />`,
   imports: ["import { SegmentedControl } from '@ckwag/elements';"],
   id: 'segmented-control',
