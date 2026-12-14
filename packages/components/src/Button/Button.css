@@ -267,24 +267,13 @@
 
 /* ============================================
    Windows High Contrast (forced colors)
-   Backgrounds and shadows are removed there, so every button gets a real
-   border in the system button colour and the gradient layer is hidden.
+   Backgrounds, gradient and shadows disappear there, so every button gets a
+   real border in the system button colour.
    ============================================ */
 
 @media (forced-colors: active) {
   .ckw-button {
     border: var(--border-weight-s) solid ButtonText;
-  }
-
-  .ckw-button--primary::before {
-    display: none;
-  }
-
-  .ckw-button:is(:disabled, [aria-disabled='true']:not(.ckw-button--loading)) {
-    border-color: GrayText;
-    color: GrayText;
-    /* GrayText already signals "disabled", opacity would fade it twice */
-    opacity: 1;
   }
 }
 

@@ -132,22 +132,3 @@
   align-items: center;
   gap: var(--spacing-s);
 }
-
-/* ============================================
-   Windows High Contrast (forced colors)
-   Background and shadow disappear there; a border keeps the card shape.
-   ============================================ */
-
-@media (forced-colors: active) {
-  .ckw-card {
-    border-color: CanvasText;
-  }
-
-  .ckw-card--interactive {
-    border-color: LinkText;
-  }
-
-  .ckw-card--interactive:hover {
-    border-color: Highlight;
-  }
-}

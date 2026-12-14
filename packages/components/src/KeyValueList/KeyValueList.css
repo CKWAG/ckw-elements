@@ -87,14 +87,3 @@
 .ckw-key-value-item--total .ckw-key-value-item__label {
   color: var(--text-primary);
 }
-
-/* ============================================
-   Windows High Contrast (forced colors)
-   The total separator keeps a visible system colour.
-   ============================================ */
-
-@media (forced-colors: active) {
-  .ckw-key-value-item--total {
-    border-top-color: CanvasText;
-  }
-}

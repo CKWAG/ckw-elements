@@ -83,14 +83,3 @@
     animation-duration: calc(var(--ckw-spinner-duration) * 3);
   }
 }
-
-/*
- * Windows High Contrast: the fixed brand greens are replaced by the system text colour.
- * The inline spinner needs no rule: it uses currentColor, which already follows the
- * forced colour of its context (ButtonText in a button, LinkText in a link).
- */
-@media (forced-colors: active) {
-  .ckw-loading-spinner--brand circle {
-    fill: CanvasText;
-  }
-}

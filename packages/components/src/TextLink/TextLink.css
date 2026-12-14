@@ -162,24 +162,6 @@
 }
 
 /* ============================================
-   Windows High Contrast (forced colors)
-   Use the system link colour and always underline, so standalone links stay
-   recognisable without the brand colour.
-   ============================================ */
-
-@media (forced-colors: active) {
-  .ckw-text-link,
-  .ckw-text-link:visited,
-  .ckw-text-link:hover {
-    color: LinkText;
-  }
-
-  .ckw-text-link__label {
-    text-decoration-line: underline;
-  }
-}
-
-/* ============================================
    Reduced motion
    ============================================ */
 
