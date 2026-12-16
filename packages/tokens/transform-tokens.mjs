@@ -34,6 +34,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { assertValidTokens } from './validate-tokens.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const RAW_FILE = join(__dirname, 'tokens-raw.json');
@@ -447,6 +448,8 @@ function transform() {
   // -------------------------------------------------------------------------
   // Write output
   // -------------------------------------------------------------------------
+
+  assertValidTokens(output);
 
   // Check if existing tokens.json exists for diff
   let diff = null;
