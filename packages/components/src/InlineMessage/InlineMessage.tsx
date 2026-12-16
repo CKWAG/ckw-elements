@@ -1,14 +1,17 @@
 import React from 'react';
 import {
   IconCheckCircleFilled,
+  IconClose,
   IconInformation,
+  IconPriceTag,
   IconWarningCircleFilled,
   IconWarningFilled,
 } from '@ckwag/elements-icons';
 import './InlineMessage.css';
 
-export type InlineMessageStatus = 'info' | 'success' | 'warning' | 'error';
+export type InlineMessageStatus = 'info' | 'success' | 'warning' | 'error' | 'promo';
 export type InlineMessageBreakpoint = 'auto' | 'desktop' | 'mobile';
+export type InlineMessageActionsPosition = 'bottom' | 'end';
 
 export interface InlineMessageProps {
   /** Optional headline shown above the body text. */
@@ -20,7 +23,22 @@ export interface InlineMessageProps {
    * Buttons. Items sit in a row with an `m` gap and wrap when space runs out.
    */
   actions?: React.ReactNode;
-  /** Semantic status variant. */
+  /**
+   * Where the actions sit. `bottom` places them below the body in the text column. `end` places
+   * them to the right of the text, vertically centered, e.g. for a single Button. On mobile
+   * widths `end` falls back to `bottom`, unless `breakpoint="desktop"` forces the desktop layout.
+   */
+  actionsPosition?: InlineMessageActionsPosition;
+  /**
+   * Shows a close button at the top right. Clicking it hides the message and calls `onDismiss`.
+   * To keep the message mounted, render it conditionally from your own state instead.
+   */
+  dismissible?: boolean;
+  /** Called after the user dismissed the message with the close button. */
+  onDismiss?: () => void;
+  /** Accessible name of the close button. */
+  dismissLabel?: string;
+  /** Semantic status variant. `promo` highlights offers and news (violet). */
   status?: InlineMessageStatus;
   /** Optional custom icon. If omitted, a status icon is rendered. */
   icon?: React.ReactNode;
@@ -47,6 +65,10 @@ function InlineMessageDefaultIcon({ status }: InlineMessageDefaultIconProps) {
     return <IconWarningFilled />;
   }
 
+  if (status === 'promo') {
+    return <IconPriceTag />;
+  }
+
   if (status === 'error') {
     return <IconWarningCircleFilled />;
   }
@@ -64,6 +86,10 @@ export function InlineMessage({
   title,
   children,
   actions,
+  actionsPosition = 'bottom',
+  dismissible = false,
+  onDismiss,
+  dismissLabel = 'Schliessen',
   status = 'info',
   icon,
   showIcon = true,
@@ -71,11 +97,19 @@ export function InlineMessage({
   role = 'note',
   className,
 }: InlineMessageProps) {
+  const [dismissed, setDismissed] = React.useState(false);
+
+  if (dismissed) {
+    return null;
+  }
+
   const rootClasses = [
     'ckw-inline-message',
     `ckw-inline-message--${status.toLowerCase()}`,
     title ? 'ckw-inline-message--has-title' : '',
     showIcon ? 'ckw-inline-message--has-icon' : '',
+    dismissible ? 'ckw-inline-message--dismissible' : '',
+    actions && actionsPosition === 'end' ? 'ckw-inline-message--actions-end' : '',
     breakpoint !== 'auto' ? `ckw-inline-message--breakpoint-${breakpoint.toLowerCase()}` : '',
     className ?? '',
   ]
@@ -96,9 +130,27 @@ export function InlineMessage({
         <div className="ckw-inline-message__text">
           {title && <div className="ckw-inline-message__title">{title}</div>}
           <div className="ckw-inline-message__body">{children}</div>
-          {actions && <div className="ckw-inline-message__actions">{actions}</div>}
+          {actions && actionsPosition === 'bottom' && (
+            <div className="ckw-inline-message__actions">{actions}</div>
+          )}
         </div>
+        {actions && actionsPosition === 'end' && (
+          <div className="ckw-inline-message__actions">{actions}</div>
+        )}
       </div>
+      {dismissible && (
+        <button
+          type="button"
+          className="ckw-inline-message__close"
+          aria-label={dismissLabel}
+          onClick={() => {
+            setDismissed(true);
+            onDismiss?.();
+          }}
+        >
+          <IconClose />
+        </button>
+      )}
     </div>
   );
 }
