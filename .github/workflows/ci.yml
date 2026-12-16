@@ -45,6 +45,9 @@ jobs:
           node scripts/generate-icon-code-connect.mjs
           git diff --exit-code packages/icons/code-connect/
 
+      - name: Test token validation
+        run: pnpm --filter @ckwag/elements-tokens run test
+
       - name: Build tokens
         run: pnpm --filter @ckwag/elements-tokens run build
 
