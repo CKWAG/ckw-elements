@@ -136,15 +136,17 @@ export interface CardTitleProps extends React.ComponentPropsWithoutRef<'h3'> {
 
 /**
  * Title of a Card. Renders an `h3` by default; set `as` to match the page's heading outline.
+ * The ref is typed `HTMLElement`, because `as` can also render a `p` or `div`.
  */
-export const CardTitle = React.forwardRef<HTMLHeadingElement, CardTitleProps>(function CardTitle(
+export const CardTitle = React.forwardRef<HTMLElement, CardTitleProps>(function CardTitle(
   { children, as: Element = 'h3', className, ...props },
   ref,
 ) {
   return (
     <Element
       {...props}
-      ref={ref}
+      // The element type depends on `as`; every option is an HTMLElement.
+      ref={ref as React.Ref<HTMLDivElement>}
       className={['ckw-card__title', className ?? ''].filter(Boolean).join(' ')}
     >
       {children}

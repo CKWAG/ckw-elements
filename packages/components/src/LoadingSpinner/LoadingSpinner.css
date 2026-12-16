@@ -1,9 +1,9 @@
 /**
  * LoadingSpinner Styles
  *
- * The brand variant animates with SMIL inside the SVG. The inline variant rotates
- * with CSS: one full turn in 800 ms, linear, endless. It takes its colour from
- * the surrounding text (currentColor).
+ * Both variants animate with CSS. Brand: five dots orbit the centre at different
+ * speeds and pulse in size (scale 0.72 ↔ 1.68, the original r 3.6 ↔ 8.4).
+ * Inline: one full turn in 800 ms, linear, endless, in currentColor.
  */
 
 .ckw-loading-spinner--inline {
@@ -16,8 +16,70 @@
   }
 }
 
+/* Orbit timing per dot, from the original CKW spinner animation. */
+.ckw-loading-spinner__orbit--1 {
+  --ckw-spinner-duration: 5.556s;
+  --ckw-spinner-rotate-delay: 0s;
+  --ckw-spinner-pulse-delay: -0.18s;
+}
+
+.ckw-loading-spinner__orbit--2 {
+  --ckw-spinner-duration: 2.778s;
+  --ckw-spinner-rotate-delay: -0.036s;
+  --ckw-spinner-pulse-delay: -0.144s;
+}
+
+.ckw-loading-spinner__orbit--3 {
+  --ckw-spinner-duration: 1.852s;
+  --ckw-spinner-rotate-delay: -0.072s;
+  --ckw-spinner-pulse-delay: -0.108s;
+}
+
+.ckw-loading-spinner__orbit--4 {
+  --ckw-spinner-duration: 1.389s;
+  --ckw-spinner-rotate-delay: -0.108s;
+  --ckw-spinner-pulse-delay: -0.072s;
+}
+
+.ckw-loading-spinner__orbit--5 {
+  --ckw-spinner-duration: 1.111s;
+  --ckw-spinner-rotate-delay: -0.144s;
+  --ckw-spinner-pulse-delay: -0.036s;
+}
+
+/* Each orbit rotates around the spinner centre (its local origin after translate(50 50)). */
+.ckw-loading-spinner__orbit {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  animation: ckw-loading-spinner-rotate var(--ckw-spinner-duration) linear infinite;
+  animation-delay: var(--ckw-spinner-rotate-delay);
+}
+
+.ckw-loading-spinner__dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ckw-loading-spinner-pulse var(--ckw-spinner-duration) linear infinite;
+  animation-delay: var(--ckw-spinner-pulse-delay);
+}
+
+@keyframes ckw-loading-spinner-pulse {
+  0%,
+  100% {
+    transform: scale(0.72);
+  }
+  50% {
+    transform: scale(1.68);
+  }
+}
+
+/* Reduced motion: keep the loading signal, but three times slower. */
 @media (prefers-reduced-motion: reduce) {
   .ckw-loading-spinner--inline {
     animation-duration: 2400ms;
+  }
+
+  .ckw-loading-spinner__orbit,
+  .ckw-loading-spinner__dot {
+    animation-duration: calc(var(--ckw-spinner-duration) * 3);
   }
 }

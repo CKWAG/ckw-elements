@@ -20,11 +20,15 @@ const size = instance.getEnum('Size', {
   Small: 'small',
 });
 const showIcon = instance.getBoolean('Show Icon');
+// Only these statuses have a default icon in code. Neutral and Brand render no icon from
+// `showIcon` alone, so it is left out for them.
+const hasDefaultIcon =
+  status === 'info' || status === 'success' || status === 'warning' || status === 'error';
 
 // Defaults (status neutral, size medium, no icon) are left out to keep the snippet short.
 const statusProp = status && status !== 'neutral' ? ` status="${status}"` : '';
 const sizeProp = size && size !== 'medium' ? ` size="${size}"` : '';
-const iconProp = showIcon ? ' showIcon' : '';
+const iconProp = showIcon && hasDefaultIcon ? ' showIcon' : '';
 
 export default {
   example: figma.code`<Badge${statusProp}${sizeProp}${iconProp}>${label}</Badge>`,

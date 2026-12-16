@@ -10,7 +10,10 @@ import * as LoadingSpinnerPlayground from './LoadingSpinner.playground.stories';
     The Loading Spinner shows that something is in progress. Button uses it in its loading state;
     use it on its own for areas that load content. It is decorative (<code>aria-hidden</code>):
     announce the loading state to screen readers on the surrounding element, for example with{' '}
-    <code>aria-busy</code> or a visually hidden status text.
+    <code>aria-busy</code> or a visually hidden status text. With <code>label</code> (or{' '}
+    <code>aria-label</code>) the spinner becomes a named <code>role="status"</code>. The name
+    identifies the spinner, but a newly mounted status element is not reliably announced: to
+    announce loading, keep a live region mounted and change its text.
   </div>
 </div>
 

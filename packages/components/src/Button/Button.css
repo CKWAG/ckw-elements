@@ -138,13 +138,13 @@
   opacity: 0;
 }
 
-.ckw-button--primary:is(:disabled, [aria-disabled='true']) {
+.ckw-button--primary:is(:disabled, [aria-disabled='true']:not(.ckw-button--loading)) {
   opacity: 0.4;
   box-shadow: none;
   cursor: not-allowed;
 }
 
-.ckw-button--primary:is(:disabled, [aria-disabled='true'])::before {
+.ckw-button--primary:is(:disabled, [aria-disabled='true']:not(.ckw-button--loading))::before {
   opacity: 1;
 }
 
@@ -168,7 +168,7 @@
   box-shadow: inset 0 0 0 var(--border-weight-m) var(--border-active);
 }
 
-.ckw-button--secondary:is(:disabled, [aria-disabled='true']) {
+.ckw-button--secondary:is(:disabled, [aria-disabled='true']:not(.ckw-button--loading)) {
   opacity: 0.4;
   cursor: not-allowed;
 }
@@ -192,7 +192,7 @@
   background-color: var(--interactive-secondary-active);
 }
 
-.ckw-button--tertiary:is(:disabled, [aria-disabled='true']) {
+.ckw-button--tertiary:is(:disabled, [aria-disabled='true']:not(.ckw-button--loading)) {
   opacity: 0.4;
   cursor: not-allowed;
 }
@@ -267,23 +267,24 @@
 
 /* ============================================
    Windows High Contrast (forced colors)
-   Backgrounds and shadows are removed there, so every button gets a real
-   border in the system button colour and the gradient layer is hidden.
+   Backgrounds, gradient and shadows disappear there, so every button gets a
+   real border in the system button colour.
    ============================================ */
 
 @media (forced-colors: active) {
   .ckw-button {
     border: var(--border-weight-s) solid ButtonText;
   }
+}
 
+/* ============================================
+   Reduced motion
+   Colour changes stay, but happen instantly.
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .ckw-button,
   .ckw-button--primary::before {
-    display: none;
-  }
-
-  .ckw-button:is(:disabled, [aria-disabled='true']) {
-    border-color: GrayText;
-    color: GrayText;
-    /* GrayText already signals "disabled", opacity would fade it twice */
-    opacity: 1;
+    transition: none;
   }
 }
