@@ -100,7 +100,7 @@ test('rejects unexpected CSS selectors and declarations', () => {
     ),
   );
   assert.throws(
-    () => assertSafeGeneratedCss('.injected { color: red; }'),
+    () => assertSafeGeneratedCss('.injected {\n  color: red;\n}'),
     /Unexpected selector or at-rule/,
   );
   assert.throws(

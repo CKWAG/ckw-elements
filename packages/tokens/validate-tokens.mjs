@@ -11,7 +11,8 @@ const FONT_FAMILY_NAME = '(?:"[A-Za-z0-9 -]+"|[A-Za-z][A-Za-z0-9-]*(?: [A-Za-z][
 const FONT_FAMILY_PATTERN = new RegExp(`^${FONT_FAMILY_NAME}(?:,\\s*${FONT_FAMILY_NAME})*$`);
 const FONT_WEIGHT_PATTERN = /^(?:Book|Medium|Bold|[1-9]\d{0,3})$/;
 const CSS_LENGTH = '-?(?:\\d+(?:\\.\\d+)?|\\.\\d+)px';
-const SHADOW_COLOR = 'rgba\\(\\s*\\d+(?:\\.\\d+)?\\s*,\\s*\\d+(?:\\.\\d+)?\\s*,\\s*\\d+(?:\\.\\d+)?\\s*,\\s*(?:0|1|0?\\.\\d+)\\s*\\)';
+const SHADOW_COLOR =
+  'rgba\\(\\s*\\d+(?:\\.\\d+)?\\s*,\\s*\\d+(?:\\.\\d+)?\\s*,\\s*\\d+(?:\\.\\d+)?\\s*,\\s*(?:0|1|0?\\.\\d+)\\s*\\)';
 const SHADOW_PATTERN = new RegExp(
   `^(?:${CSS_LENGTH}\\s+){4}(?:${SHADOW_COLOR}|#[\\da-f]{6}(?:[\\da-f]{2})?)(?:\\s*,\\s*(?:${CSS_LENGTH}\\s+){4}(?:${SHADOW_COLOR}|#[\\da-f]{6}(?:[\\da-f]{2})?))*$`,
   'i',
@@ -67,12 +68,7 @@ const RESERVED_JS_IDENTIFIERS = new Set([
   'with',
   'yield',
 ]);
-const ALLOWED_CSS_PROPERTIES = new Set([
-  'font-family',
-  'font-size',
-  'font-weight',
-  'line-height',
-]);
+const ALLOWED_CSS_PROPERTIES = new Set(['font-family', 'font-size', 'font-weight', 'line-height']);
 
 /**
  * Return the token name emitted by the Style Dictionary name transform.
@@ -203,7 +199,7 @@ export function assertSafeGeneratedCss(css) {
       throw new Error(`Unexpected content outside a CSS block: ${line}`);
     }
 
-    const declaration = line.match(/^([a-z-]+):\s*([^;{}]+);$/);
+    const declaration = line.match(/^(--[a-z0-9-]+|[a-z-]+):\s*([^;{}]+);$/);
     if (!declaration) throw new Error(`Invalid generated CSS declaration: ${line}`);
 
     const [, property, value] = declaration;
