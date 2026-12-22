@@ -216,6 +216,10 @@
     "figmaNodeId": "491:842"
   },
   {
+    "name": "code-hand",
+    "figmaNodeId": "2229:402"
+  },
+  {
     "name": "coins",
     "figmaNodeId": "326:6453"
   },
@@ -252,6 +256,10 @@
     "figmaNodeId": "492:104"
   },
   {
+    "name": "file-code",
+    "figmaNodeId": "2226:401"
+  },
+  {
     "name": "file-download",
     "figmaNodeId": "492:107"
   },
@@ -262,6 +270,10 @@
   {
     "name": "graph-ascend",
     "figmaNodeId": "492:168"
+  },
+  {
+    "name": "grid",
+    "figmaNodeId": "2825:430"
   },
   {
     "name": "heart",
@@ -364,6 +376,10 @@
     "figmaNodeId": "537:559"
   },
   {
+    "name": "minus",
+    "figmaNodeId": "2391:1822"
+  },
+  {
     "name": "minus-circle",
     "figmaNodeId": "492:754"
   },
@@ -460,6 +476,10 @@
     "figmaNodeId": "533:565"
   },
   {
+    "name": "rows",
+    "figmaNodeId": "2825:420"
+  },
+  {
     "name": "ruler",
     "figmaNodeId": "533:569"
   },
@@ -486,6 +506,14 @@
   {
     "name": "solar-panel",
     "figmaNodeId": "1316:686"
+  },
+  {
+    "name": "sparkle",
+    "figmaNodeId": "2853:803"
+  },
+  {
+    "name": "sparkle-filled",
+    "figmaNodeId": "2856:802"
   },
   {
     "name": "standard-badge",
