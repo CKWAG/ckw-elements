@@ -6,26 +6,17 @@ import figma from 'figma';
 
 const instance = figma.selectedInstance;
 
-// Platform=iOS holds the native Apple control (nested instance "Segmented Control" with
-// "Option" instances); Web and Android hold CKW "Segment" instances. Match exact names so
-// the nested Apple control is never mistaken for a segment.
+// Platform=iOS holds the native Apple control. It exists in Figma only until the native
+// components are built, so it gets a note instead of React code.
 const isApple = instance.getEnum('Platform', { iOS: true });
 
+// Web and Android hold CKW "Segment" instances.
 const segments = instance
-  .findLayers(
-    (node) => node.type === 'INSTANCE' && node.name === (isApple ? 'Option' : 'Segment'),
-    {
-      // The Apple options sit inside the nested control's slot.
-      traverseInstances: isApple === true,
-    },
-  )
+  .findLayers((node) => node.type === 'INSTANCE' && node.name === 'Segment')
   .filter((node) => node.type === 'INSTANCE');
 
-// Only CKW segments carry icons; the Apple control is text only.
-const showsIcon = (segment: (typeof segments)[number]) =>
-  !isApple && segment.getBoolean('Show Icon');
-const showsLabel = (segment: (typeof segments)[number]) =>
-  isApple || segment.getBoolean('Show Label');
+const showsIcon = (segment: (typeof segments)[number]) => segment.getBoolean('Show Icon');
+const showsLabel = (segment: (typeof segments)[number]) => segment.getBoolean('Show Label');
 const hasIcons = segments.some(showsIcon);
 // Compact: only the active segment shows its label, the others are icon only.
 const isCompact =
@@ -38,7 +29,7 @@ const isCompact =
 let activeValue = '';
 const usedValues = new Set<string>();
 const items = segments.map((segment, index) => {
-  const label = isApple ? segment.getString('Title') : segment.getString('Label');
+  const label = segment.getString('Label');
   // Slug of the label (letters, digits, dashes), so the value is safe inside a JSX attribute.
   const slug = (label || '')
     .toLowerCase()
@@ -50,9 +41,7 @@ const items = segments.map((segment, index) => {
   let value = base;
   for (let n = index + 1; usedValues.has(value); n += 1) value = `${base}-${n}`;
   usedValues.add(value);
-  const active = isApple
-    ? segment.getEnum('Is Selected', { True: true })
-    : segment.getEnum('State', { Active: true });
+  const active = segment.getEnum('State', { Active: true });
   if (active) activeValue = value;
   // JSON.stringify escapes quotes and backslashes in labels; empty labels are left out.
   const props = [`value: ${JSON.stringify(value)}`];
@@ -74,14 +63,18 @@ const contentModeProp = hasIcons
   ? `  contentMode="${isCompact ? 'icon-compact' : 'icon-label'}"\n`
   : '';
 
-export default {
-  // aria-label is a placeholder: name the group after what it switches.
-  example: figma.code`<SegmentedControl
+// aria-label is a placeholder: name the group after what it switches.
+const webExample = figma.code`<SegmentedControl
   aria-label="Ansicht" // TODO: describe what the control switches
   segments={[${segmentList}]}
 ${contentModeProp}${activeValue ? `  value="${activeValue}"\n` : ''}  onValueChange={setValue}
-/>`,
-  imports: ["import { SegmentedControl } from '@ckwag/elements';"],
+/>`;
+
+export default {
+  example: isApple
+    ? figma.code`// Native iOS Segmented Control: no code component yet.`
+    : webExample,
+  imports: isApple ? [] : ["import { SegmentedControl } from '@ckwag/elements';"],
   id: 'segmented-control',
   metadata: {
     nestable: true,
