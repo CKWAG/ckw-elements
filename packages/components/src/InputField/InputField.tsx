@@ -10,9 +10,12 @@ export interface InputFieldProps extends Omit<
   React.ComponentProps<'input'>,
   'className' | 'type' | 'prefix'
 > {
-  /** Label text above the input. */
+  /**
+   * Label text above the input. When omitted no label is rendered; give the input an
+   * accessible name with `aria-label` or `aria-labelledby` instead.
+   */
   label?: string;
-  /** Placeholder text shown when empty. */
+  /** Placeholder text shown when empty. No placeholder by default. */
   placeholder?: string;
   /** Whether the field is optional (shows "(optional)" next to label). */
   optional?: boolean;
@@ -30,6 +33,8 @@ export interface InputFieldProps extends Omit<
   showInfo?: boolean;
   /** Info icon click handler. */
   onInfoClick?: React.MouseEventHandler<HTMLButtonElement>;
+  /** Accessible name of the info button. Default "Weitere Informationen". */
+  infoLabel?: string;
   /** HTML input type attribute. */
   type?: React.HTMLInputTypeAttribute;
   /**
@@ -51,8 +56,8 @@ export interface InputFieldProps extends Omit<
  */
 export const InputField = React.forwardRef<HTMLInputElement, InputFieldProps>(function InputField(
   {
-    label = 'Label',
-    placeholder = 'Placeholder',
+    label,
+    placeholder,
     disabled = false,
     optional = false,
     description,
@@ -62,6 +67,7 @@ export const InputField = React.forwardRef<HTMLInputElement, InputFieldProps>(fu
     icon,
     showInfo = false,
     onInfoClick,
+    infoLabel = 'Weitere Informationen',
     type = 'text',
     id,
     className,
@@ -93,22 +99,26 @@ export const InputField = React.forwardRef<HTMLInputElement, InputFieldProps>(fu
   return (
     <div className={rootClasses}>
       {/* Label row */}
-      <div className="ckw-input-field__label-row">
-        <label className="ckw-input-field__label" htmlFor={inputId}>
-          {label}
-        </label>
-        {optional && <span className="ckw-input-field__optional">(optional)</span>}
-        {showInfo && (
-          <button
-            type="button"
-            className="ckw-input-field__info-icon"
-            onClick={onInfoClick}
-            aria-label="More information"
-          >
-            <IconInformation size={18} />
-          </button>
-        )}
-      </div>
+      {(label || optional || showInfo) && (
+        <div className="ckw-input-field__label-row">
+          {label && (
+            <label className="ckw-input-field__label" htmlFor={inputId}>
+              {label}
+            </label>
+          )}
+          {optional && <span className="ckw-input-field__optional">(optional)</span>}
+          {showInfo && (
+            <button
+              type="button"
+              className="ckw-input-field__info-icon"
+              onClick={onInfoClick}
+              aria-label={infoLabel}
+            >
+              <IconInformation size={18} />
+            </button>
+          )}
+        </div>
+      )}
 
       {/* Input wrapper — provides hover outline */}
       <div className="ckw-input-field__outer">
@@ -140,15 +150,15 @@ export const InputField = React.forwardRef<HTMLInputElement, InputFieldProps>(fu
 
       {/* Help text */}
       {description && (
-        <p className="ckw-input-field__description" id={descriptionId}>
+        <div className="ckw-input-field__description" id={descriptionId}>
           {description}
-        </p>
+        </div>
       )}
 
       {/* Error row */}
       {hasError && (
         <div className="ckw-input-field__error" id={errorId}>
-          <span className="ckw-input-field__error-icon">
+          <span className="ckw-input-field__error-icon" aria-hidden="true">
             <IconWarningCircle size={16} />
           </span>
           <span className="ckw-input-field__error-text">{errorText}</span>

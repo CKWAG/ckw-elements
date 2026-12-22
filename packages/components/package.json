@@ -43,6 +43,10 @@
     "prebuild": "pnpm --filter @ckwag/elements-icons run build",
     "build": "node build-components.mjs",
     "prepack": "pnpm run build",
+    "pretest": "pnpm --filter @ckwag/elements-icons run build",
+    "test": "vitest run",
+    "pretest:watch": "pnpm --filter @ckwag/elements-icons run build",
+    "test:watch": "vitest",
     "lint": "echo 'lint step — will be configured with eslint'"
   },
   "files": [
@@ -55,6 +59,7 @@
   "dependencies": {
     "@ckwag/elements-icons": "workspace:*",
     "@ckwag/elements-tokens": "workspace:*",
+    "@radix-ui/react-radio-group": "^1.5.4",
     "@radix-ui/react-select": "^2.4.1"
   },
   "peerDependencies": {
@@ -62,10 +67,16 @@
     "react-dom": ">=18 <20"
   },
   "devDependencies": {
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
     "@types/react": "^19.3.2",
     "@types/react-dom": "^19.3.0",
+    "@vitest/browser-playwright": "^5.1.2",
+    "axe-core": "^4.14.1",
+    "playwright": "^1.66.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   }
 }

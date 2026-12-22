@@ -12,12 +12,15 @@ export interface CheckboxGroupProps extends ChoiceGroupBaseProps {
 /**
  * CheckboxGroup puts several Checkboxes under one question, with optional help text and one
  * error text for the whole group (`role="group"` labelled by the question). Its `disabled` and
- * `errorText` reach every Checkbox inside.
+ * `errorText` reach every Checkbox inside. The ref points to the group element and native
+ * div props are passed through.
  */
-export function CheckboxGroup({ children, ...props }: CheckboxGroupProps) {
-  return (
-    <ChoiceGroup role="group" {...props}>
-      {children}
-    </ChoiceGroup>
-  );
-}
+export const CheckboxGroup = React.forwardRef<HTMLDivElement, CheckboxGroupProps>(
+  function CheckboxGroup({ children, ...props }, ref) {
+    return (
+      <ChoiceGroup ref={ref} role="group" {...props}>
+        {children}
+      </ChoiceGroup>
+    );
+  },
+);

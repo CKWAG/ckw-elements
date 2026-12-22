@@ -12,7 +12,7 @@ import * as SegmentedControlPlayground from './SegmentedControl.playground.stori
     Segmented controls allow users to switch between related options, views, or states within the
     same context. They are used to toggle between a small set of mutually exclusive choices while
     keeping the interface clear, lightweight, and easy to scan. The component supports label-only,
-    icon + label, and icon-compact modes, as well as the default and fill layout variants.
+    icon + label, and icon-compact modes and fills the width of its container.
   </div>
 </div>
 
@@ -53,16 +53,16 @@ import * as SegmentedControlPlayground from './SegmentedControl.playground.stori
 
 <div className="sb-unstyled">
   <div className="docs-section">
-    <div className="docs-section-title">Variants</div>
+    <div className="docs-section-title">Width</div>
     <div className="docs-subsection-description">
-      **Default** renders segments at their intrinsic width. **Fill** stretches all segments equally
-      to fill the container width.
+      The control fills the width of its container and gives all segments equal width. To make it
+      narrower, constrain the container or set a width through `className`.
     </div>
   </div>
 </div>
 
 <div style={{ marginTop: '24px' }}>
-  <Story of={SegmentedControlStories.Variants} />
+  <Story of={SegmentedControlStories.Width} />
 </div>
 
 <div className="sb-unstyled">
@@ -83,8 +83,12 @@ import * as SegmentedControlPlayground from './SegmentedControl.playground.stori
   <div className="docs-section">
     <div className="docs-section-title">Controlled Usage</div>
     <div className="docs-subsection-description">
-      Keep segmented controls controlled when they switch application views, filters, or
-      user-selected modes.
+      Pass <code>value</code> and <code>onValueChange</code> when application state owns the
+      selection (filters, user-selected modes). Without them the control manages its own state; set
+      the starting segment with <code>defaultValue</code>. With <code>name</code> the active value
+      is submitted with a surrounding form. <code>activeValue</code> and <code>onChange</code> still
+      work but are deprecated; when both <code>value</code> and <code>activeValue</code> are set,{' '}
+      <code>value</code> wins.
     </div>
   </div>
 </div>
@@ -97,9 +101,9 @@ import * as SegmentedControlPlayground from './SegmentedControl.playground.stori
   <div className="docs-section">
     <div className="docs-section-title">State</div>
     <div className="docs-subsection-description">
-      Each segment has five states: Default (transparent background), Hover (subtle background
-      fill), Active (green background with border), Focus visible (accessibility outline), and
-      Disabled (muted appearance).
+      Default (transparent), Hover (subtle background fill), Active (white sliding indicator with a
+      small shadow), Focus visible (outline) and Disabled. Disable the whole control with{' '}
+      <code>disabled</code> or a single segment with <code>disabled</code> on the segment.
     </div>
   </div>
 </div>
@@ -114,9 +118,11 @@ import * as SegmentedControlPlayground from './SegmentedControl.playground.stori
     <div className="docs-subsection-description">
       The control is a radio group (WAI-ARIA): the container has <code>role="radiogroup"</code>,
       each segment <code>role="radio"</code> with <code>aria-checked</code>. Arrow keys move the
-      selection, Tab moves into and out of the group. Give the group an <code>aria-label</code>,
-      keep labels short and unique, and provide accessible labels for icon-only states. If the
-      segments switch content panels, use tabs instead.
+      selection, Tab moves into and out of the group. Give the group an <code>aria-label</code> and
+      keep labels short and unique. A segment without <code>label</code> (icon only) needs an{' '}
+      <code>aria-label</code> on the segment, otherwise it has no accessible name. In right-to-left
+      layouts set <code>dir="rtl"</code> so the arrow keys follow the visual order. If the segments
+      switch content panels, use tabs instead.
     </div>
   </div>
 </div>
@@ -124,9 +130,7 @@ import * as SegmentedControlPlayground from './SegmentedControl.playground.stori
 <div className="sb-unstyled">
   <div className="docs-section">
     <div className="docs-section-title">All Variants</div>
-    <div className="docs-subsection-description">
-      Complete matrix showing all icon modes across the default and fill layout variants.
-    </div>
+    <div className="docs-subsection-description">Complete matrix showing all icon modes.</div>
   </div>
 </div>
 

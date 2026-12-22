@@ -48,4 +48,7 @@ import {
 - Brand color is green, not blue.
 - Font is Gotham through `var(--font-family-brand), sans-serif`.
 - Keep `import React from 'react';` in TSX files in this repository.
-- Do not introduce Turborepo, Nx, Tailwind, ESLint, or test runners unless explicitly requested.
+- Do not introduce Turborepo, Nx, Tailwind, or ESLint unless explicitly requested.
+- Tests run in real Chromium with Vitest browser mode (`pnpm test`): component tests in
+  `packages/components/src/<Component>/<Component>.test.tsx`, every story through `@storybook/addon-vitest`,
+  both checked with axe. Never use jsdom.

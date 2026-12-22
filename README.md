@@ -108,7 +108,9 @@ export function Example() {
           { value: 'monthly', label: 'Monthly' },
           { value: 'yearly', label: 'Yearly' },
         ]}
-        activeValue="monthly"
+        name="billing"
+        defaultValue="monthly"
+        aria-label="Billing period"
       />
       <Button variant="primary">Save</Button>
     </form>
@@ -207,6 +209,7 @@ See [ARCHITECTURE.md](./ARCHITECTURE.md) for full pipeline details.
 | `pnpm install`                                      | Install dependencies                    |
 | `pnpm tokens:sync`                                  | Full token pipeline (transform + build) |
 | `pnpm --filter @ckwag/elements run build`           | Build React component package           |
+| `pnpm test`                                         | Component and story tests (Chromium)    |
 | `pnpm format`                                       | Format code (Prettier)                  |
 | `pnpm format:check`                                 | Check formatting (CI)                   |
 | `pnpm --filter @ckwag/elements-storybook run dev`   | Start Storybook                         |
@@ -224,6 +227,7 @@ See [ARCHITECTURE.md](./ARCHITECTURE.md) for full pipeline details.
 | [TypeScript 7](https://www.typescriptlang.org)    | Type safety              |
 | [Storybook 10](https://storybook.js.org)          | Documentation            |
 | [Vite 8](https://vite.dev)                        | Build tool               |
+| [Vitest 5](https://vitest.dev) (browser mode)     | Tests in real Chromium   |
 | [Prettier](https://prettier.io)                   | Code formatting          |
 
 ## Contributing
@@ -240,10 +244,10 @@ We welcome contributions! Here's how to get started:
 
 After CI checks succeed, [Chromatic](https://www.chromatic.com/storybook) captures Storybook stories
 on pull requests, pushes to `main`, and merge queues and compares them with approved baselines.
-The CI workflow can also be started manually from GitHub Actions. The **Visual regression** job
-passes when snapshots change (`exitZeroOnChanges`); Chromatic's **UI Tests** check on the pull
-request stays pending until the changes are reviewed. Changes are never automatically accepted.
-Storybook deployment on `main` waits for the full CI workflow, including Chromatic.
+The CI workflow can also be started manually from GitHub Actions. Visual changes do not fail the
+**Visual regression** job and are not automatically accepted. Chromatic's **UI Tests** status stays
+pending until the changes are reviewed. Storybook deployment on `main` waits for the full CI
+workflow, including Chromatic.
 
 1. Open the Chromatic build linked from the **UI Tests** check and inspect the visual changes.
 2. Accept intentional changes as baselines, or reject them and push a fix. New stories need review
@@ -255,9 +259,9 @@ Maintainers must create a Chromatic project for this repository, install its Git
 Review, and add its project token as the GitHub Actions repository secret `CHROMATIC_PROJECT_TOKEN`.
 Run the workflow on `main` to establish the initial baseline, then update existing branches from
 `main`. Link the Chromatic project to this repository (Manage → Configure → Connected
-Applications) so it posts **UI Tests** checks, then configure `UI Tests` (and `UI Review` if
-enabled) as required status checks in the repository's branch protection/ruleset; without those
-settings, GitHub does not block merging.
+Applications) so it posts **UI Tests** checks. Configure `check`, `Visual regression`, and Chromatic's `UI Tests` as required status checks
+in the repository's branch protection/ruleset; without the `UI Tests` requirement, GitHub does not
+block merging while visual changes await approval. If UI Review is enabled, also require its status.
 Assign default reviewers in Chromatic when approval by specific teammates is required.
 
 Secrets are not available to forked pull requests. A maintainer can review the code and open a pull

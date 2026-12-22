@@ -57,8 +57,9 @@ import * as InputFieldPlayground from './InputField.playground.stories';
     <div className="docs-subsection-description">
       Empty input fields show the placeholder text in a muted color. Hover turns the border green;
       focus keeps the field white and adds a green border plus a soft outer ring. The Error state
-      shows a red border and error message below the input. Disabled fields have a muted background
-      and cannot be interacted with.
+      shows a red border and error message below the input; focus adds the same soft outer ring as
+      the default state, so focus stays visible. Disabled fields have a muted background and cannot
+      be interacted with.
     </div>
   </div>
 </div>
@@ -116,8 +117,11 @@ import * as InputFieldPlayground from './InputField.playground.stories';
   <div className="docs-section">
     <div className="docs-section-title">Accessibility</div>
     <div className="docs-subsection-description">
-      Every input needs a visible label. Error text is connected to the input with
-      <code> aria-describedby</code>, and error state sets <code>aria-invalid</code>. Keep helper
+      Every input needs a visible label. There is no default label or placeholder: without{' '}
+      <code>label</code> no label is rendered, so pass <code>aria-label</code> instead. Error text
+      is connected to the input with
+      <code> aria-describedby</code>, and error state sets <code>aria-invalid</code>. The info
+      button is named "Weitere Informationen" unless you pass <code>infoLabel</code>. Keep helper
       and error copy specific enough to let users recover.
     </div>
   </div>

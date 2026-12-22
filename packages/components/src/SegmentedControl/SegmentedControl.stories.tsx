@@ -24,32 +24,28 @@ const meta = {
     },
   },
   argTypes: {
-    variant: {
-      control: 'radio',
-      options: ['default', 'fill'],
-      description: 'Layout variant. default = auto-width; fill = equal-width stretch.',
-      table: { defaultValue: { summary: 'default' } },
-    },
     contentMode: {
       control: 'radio',
       options: ['label', 'icon-label', 'icon-compact'],
       description: 'Content display mode for segments.',
       table: { defaultValue: { summary: 'label' } },
     },
-    activeValue: {
+    defaultValue: {
       control: 'text',
-      description: 'The currently active segment value.',
+      description: 'The initially active segment value (uncontrolled).',
       table: { defaultValue: { summary: 'a' } },
     },
     segments: { control: false, table: { disable: true } },
-    onChange: { control: false, table: { disable: true } },
+    onValueChange: { control: false, table: { disable: true } },
+    activeValue: { table: { disable: true } },
+    onChange: { table: { disable: true } },
     className: { control: false, table: { disable: true } },
   },
   args: {
     segments: defaultSegments,
-    variant: 'default',
     contentMode: 'label',
-    activeValue: 'a',
+    defaultValue: 'a',
+    'aria-label': 'Ansicht',
   },
 } satisfies Meta<typeof SegmentedControl>;
 
@@ -61,7 +57,8 @@ type Story = StoryObj<typeof meta>;
 export const Basic: Story = {
   args: {
     segments: defaultSegments,
-    activeValue: 'a',
+    defaultValue: 'a',
+    'aria-label': 'Ansicht',
   },
 };
 
@@ -87,7 +84,8 @@ const labelStyle: React.CSSProperties = {
   minWidth: '100px',
 };
 
-export const Variants: Story = {
+/** The control fills the width of its container; constrain the container to make it narrower. */
+export const Width: Story = {
   render: () => {
     const segments3 = [
       { value: 'a', label: 'Label' },
@@ -97,13 +95,15 @@ export const Variants: Story = {
     return (
       <div style={sectionStyle}>
         <div style={rowStyle}>
-          <span style={labelStyle}>Default</span>
-          <SegmentedControl segments={segments3} activeValue="a" />
+          <span style={labelStyle}>Full width</span>
+          <div style={{ flex: 1 }}>
+            <SegmentedControl segments={segments3} defaultValue="a" aria-label="Beispiel" />
+          </div>
         </div>
         <div style={rowStyle}>
-          <span style={labelStyle}>Fill</span>
-          <div style={{ width: '396px' }}>
-            <SegmentedControl segments={segments3} activeValue="a" variant="fill" />
+          <span style={labelStyle}>Fixed width</span>
+          <div style={{ width: '243px' }}>
+            <SegmentedControl segments={segments3} defaultValue="a" aria-label="Beispiel" />
           </div>
         </div>
       </div>
@@ -122,15 +122,30 @@ export const Icons: Story = {
       <div style={sectionStyle}>
         <div style={rowStyle}>
           <span style={labelStyle}>Label only</span>
-          <SegmentedControl segments={segments} activeValue="a" contentMode="label" />
+          <SegmentedControl
+            segments={segments}
+            defaultValue="a"
+            aria-label="Beispiel"
+            contentMode="label"
+          />
         </div>
         <div style={rowStyle}>
           <span style={labelStyle}>Icon + Label</span>
-          <SegmentedControl segments={segments} activeValue="a" contentMode="icon-label" />
+          <SegmentedControl
+            segments={segments}
+            defaultValue="a"
+            aria-label="Beispiel"
+            contentMode="icon-label"
+          />
         </div>
         <div style={rowStyle}>
           <span style={labelStyle}>Icon compact</span>
-          <SegmentedControl segments={segments} activeValue="a" contentMode="icon-compact" />
+          <SegmentedControl
+            segments={segments}
+            defaultValue="a"
+            aria-label="Beispiel"
+            contentMode="icon-compact"
+          />
         </div>
       </div>
     );
@@ -140,7 +155,7 @@ export const Icons: Story = {
 /** Controlled example showing how application state owns the active segment. */
 export const Controlled: Story = {
   render: () => {
-    const [activeValue, setActiveValue] = React.useState('list');
+    const [view, setView] = React.useState('list');
     const segments = [
       { value: 'list', label: 'List' },
       { value: 'grid', label: 'Grid' },
@@ -150,9 +165,9 @@ export const Controlled: Story = {
     return (
       <SegmentedControl
         segments={segments}
-        activeValue={activeValue}
-        onChange={setActiveValue}
-        variant="default"
+        value={view}
+        onValueChange={setView}
+        aria-label="Ansicht"
       />
     );
   },
@@ -160,70 +175,46 @@ export const Controlled: Story = {
 
 export const States: Story = {
   render: () => {
-    const segmentBase: React.CSSProperties = {
-      display: 'inline-flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      height: 'var(--spacing-2xl)',
-      padding: 'var(--spacing-2xs) var(--spacing-m)',
-      borderRadius: 'var(--border-radius-full)',
-      border: 'var(--border-weight-s) solid transparent',
-      background: 'none',
-      fontFamily: 'var(--font-family-brand), sans-serif',
-      fontSize: 'var(--label-m-size)',
-      lineHeight: 'var(--label-m-height)',
-      fontWeight: 'var(--label-m-weight)' as unknown as number,
-      color: 'var(--text-secondary)',
-      cursor: 'default',
-    };
-
-    const hoverStyle: React.CSSProperties = {
-      ...segmentBase,
-      backgroundColor: 'var(--background-hover-medium)',
-    };
-
-    const activeStyle: React.CSSProperties = {
-      ...segmentBase,
-      backgroundColor: 'var(--background-active)',
-      borderColor: 'var(--border-active)',
-      color: 'var(--text-on-interactive-secondary)',
-    };
-
-    const focusVisibleStyle: React.CSSProperties = {
-      ...segmentBase,
-      outline: 'var(--border-weight-m) solid var(--border-active)',
-      outlineOffset: '2px',
-    };
-
-    const disabledStyle: React.CSSProperties = {
-      ...segmentBase,
-      color: 'var(--text-tertiary)',
-      backgroundColor: 'var(--background-canvas)',
-      borderColor: 'var(--border-light)',
-      cursor: 'not-allowed',
-    };
+    // Real components. Hover and focus are forced with the docs-only state classes,
+    // so the first segment shows the state without user interaction.
+    const states = [
+      { label: 'Default', props: {} },
+      { label: 'Hover', props: { className: 'ckw-segmented-control--state-hover' } },
+      {
+        label: 'Focus visible',
+        props: { className: 'ckw-segmented-control--state-focus-visible' },
+      },
+      { label: 'Disabled', props: { disabled: true } },
+    ];
 
     return (
       <div style={sectionStyle}>
+        {states.map((state) => (
+          <div key={state.label} style={rowStyle}>
+            <span style={labelStyle}>{state.label}</span>
+            <div style={{ width: '320px' }}>
+              <SegmentedControl
+                segments={defaultSegments}
+                defaultValue="b"
+                aria-label={state.label}
+                {...state.props}
+              />
+            </div>
+          </div>
+        ))}
         <div style={rowStyle}>
-          <span style={labelStyle}>Default</span>
-          <span style={segmentBase}>Label</span>
-        </div>
-        <div style={rowStyle}>
-          <span style={labelStyle}>Hover</span>
-          <span style={hoverStyle}>Label</span>
-        </div>
-        <div style={rowStyle}>
-          <span style={labelStyle}>Active</span>
-          <span style={activeStyle}>Label</span>
-        </div>
-        <div style={rowStyle}>
-          <span style={labelStyle}>Focus visible</span>
-          <span style={focusVisibleStyle}>Label</span>
-        </div>
-        <div style={rowStyle}>
-          <span style={labelStyle}>Disabled</span>
-          <span style={disabledStyle}>Label</span>
+          <span style={labelStyle}>Disabled segment</span>
+          <div style={{ width: '320px' }}>
+            <SegmentedControl
+              segments={[
+                defaultSegments[0],
+                defaultSegments[1],
+                { ...defaultSegments[2], disabled: true },
+              ]}
+              defaultValue="a"
+              aria-label="Disabled segment"
+            />
+          </div>
         </div>
       </div>
     );
@@ -238,76 +229,39 @@ export const AllVariants: Story = {
       { value: 'c', label: 'Label', icon: <IconPlaceholder /> },
     ];
 
-    const headerStyle: React.CSSProperties = {
-      fontFamily: 'var(--font-family-brand), sans-serif',
-      fontSize: '13px',
-      fontWeight: 500,
-      color: 'var(--text-secondary)',
-      padding: '0 0 4px 0',
-    };
-
-    const groupStyle: React.CSSProperties = {
-      display: 'flex',
-      flexDirection: 'column',
-      gap: '16px',
-    };
-
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-        <div>
-          <div style={headerStyle}>Default</div>
-          <div style={groupStyle}>
-            <div style={rowStyle}>
-              <span style={labelStyle}>Label only</span>
-              <SegmentedControl segments={segments3} activeValue="a" contentMode="label" />
-            </div>
-            <div style={rowStyle}>
-              <span style={labelStyle}>Icon + Label</span>
-              <SegmentedControl segments={segments3} activeValue="a" contentMode="icon-label" />
-            </div>
-            <div style={rowStyle}>
-              <span style={labelStyle}>Icon compact</span>
-              <SegmentedControl segments={segments3} activeValue="a" contentMode="icon-compact" />
-            </div>
+      <div style={sectionStyle}>
+        <div style={rowStyle}>
+          <span style={labelStyle}>Label only</span>
+          <div style={{ flex: 1 }}>
+            <SegmentedControl
+              segments={segments3}
+              defaultValue="a"
+              aria-label="Beispiel"
+              contentMode="label"
+            />
           </div>
         </div>
-
-        <div>
-          <div style={headerStyle}>Fill</div>
-          <div style={groupStyle}>
-            <div style={rowStyle}>
-              <span style={labelStyle}>Label only</span>
-              <div style={{ flex: 1 }}>
-                <SegmentedControl
-                  segments={segments3}
-                  activeValue="a"
-                  variant="fill"
-                  contentMode="label"
-                />
-              </div>
-            </div>
-            <div style={rowStyle}>
-              <span style={labelStyle}>Icon + Label</span>
-              <div style={{ flex: 1 }}>
-                <SegmentedControl
-                  segments={segments3}
-                  activeValue="a"
-                  variant="fill"
-                  contentMode="icon-label"
-                />
-              </div>
-            </div>
-            <div style={rowStyle}>
-              <span style={labelStyle}>Icon compact</span>
-              <div style={{ flex: 1 }}>
-                <SegmentedControl
-                  segments={segments3}
-                  activeValue="a"
-                  variant="fill"
-                  contentMode="icon-compact"
-                />
-              </div>
-            </div>
+        <div style={rowStyle}>
+          <span style={labelStyle}>Icon + Label</span>
+          <div style={{ flex: 1 }}>
+            <SegmentedControl
+              segments={segments3}
+              defaultValue="a"
+              aria-label="Beispiel"
+              contentMode="icon-label"
+            />
+          </div>
+        </div>
+        <div style={rowStyle}>
+          <span style={labelStyle}>Icon compact</span>
+          <div style={{ flex: 1 }}>
+            <SegmentedControl
+              segments={segments3}
+              defaultValue="a"
+              aria-label="Beispiel"
+              contentMode="icon-compact"
+            />
           </div>
         </div>
       </div>

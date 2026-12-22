@@ -161,17 +161,13 @@
 
 /* ============================================
    Forced colors (Windows High Contrast)
-   Fill and dot are backgrounds, which forced colors removes: draw the dot in a system colour.
+   The dot is a background, which forced colors removes: draw it in a system colour.
    ============================================ */
 
 @media (forced-colors: active) {
-  .ckw-radio__circle:checked {
-    border-color: Highlight;
-  }
-
   .ckw-radio__dot {
     forced-color-adjust: none;
-    background-color: Highlight;
+    background-color: CanvasText;
   }
 
   .ckw-radio__circle:disabled {
@@ -180,5 +176,15 @@
 
   .ckw-radio__circle:disabled ~ .ckw-radio__dot {
     background-color: GrayText;
+  }
+}
+
+/* ============================================
+   Reduced motion
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .ckw-radio__circle {
+    transition: none;
   }
 }

@@ -37,28 +37,20 @@ export interface RadioGroupProps extends ChoiceGroupBaseProps {
  * Native `<input type="radio">` elements with one shared name inside `role="radiogroup"`,
  * labelled by the group label: Tab moves into the group, the arrow keys move and select,
  * like the WAI-ARIA radio group pattern. Label, help and error text match Input Field.
+ * The ref points to the group element; native div props are passed through.
  */
-export function RadioGroup({
-  options,
-  value,
-  defaultValue,
-  onValueChange,
-  name,
-  required,
-  ...groupProps
-}: RadioGroupProps) {
+export const RadioGroup = React.forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGroup(
+  { options, value, defaultValue, onValueChange, name, required, ...groupProps },
+  ref,
+) {
   const reactId = React.useId();
   const groupName = name ?? `ckw-radio-group-${reactId}`;
-  const [innerValue, setInnerValue] = React.useState(defaultValue);
-  const selected = value !== undefined ? value : innerValue;
-
-  const handleSelect = (next: string) => {
-    if (value === undefined) setInnerValue(next);
-    onValueChange?.(next);
-  };
+  // Uncontrolled: the native radios own the state (defaultChecked), so form.reset() and the
+  // browser stay in sync with what is shown. Controlled: `value` sets `checked`.
+  const isControlled = value !== undefined;
 
   return (
-    <ChoiceGroup role="radiogroup" required={required} {...groupProps}>
+    <ChoiceGroup ref={ref} role="radiogroup" required={required} {...groupProps}>
       {options.map((option) => (
         <Radio
           key={option.value}
@@ -66,12 +58,13 @@ export function RadioGroup({
           value={option.value}
           label={option.label}
           description={option.description}
-          checked={selected === option.value}
+          checked={isControlled ? value === option.value : undefined}
+          defaultChecked={isControlled ? undefined : defaultValue === option.value}
           disabled={option.disabled}
           required={required}
-          onSelect={handleSelect}
+          onSelect={onValueChange}
         />
       ))}
     </ChoiceGroup>
   );
-}
+});

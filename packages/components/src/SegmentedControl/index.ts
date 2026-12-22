@@ -3,5 +3,4 @@ export type {
   Segment,
   SegmentedControlContentMode,
   SegmentedControlProps,
-  SegmentedControlVariant,
 } from './SegmentedControl.js';

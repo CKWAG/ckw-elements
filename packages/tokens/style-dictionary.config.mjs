@@ -26,6 +26,7 @@
  */
 
 import { usesReferences, getReferences } from 'style-dictionary/utils';
+import { assertSafeGeneratedCss, getGeneratedTokenName } from './validate-tokens.mjs';
 
 // ---------------------------------------------------------------------------
 // Custom transform: generate clean CSS variable names from token paths
@@ -43,23 +44,7 @@ import { usesReferences, getReferences } from 'style-dictionary/utils';
 const stripPrefixTransform = {
   type: 'name',
   transform: (token) => {
-    const path = [...token.path];
-
-    // Remove top-level layer prefix
-    if (path[0] === 'primitive') {
-      path.shift(); // remove 'primitive'
-    } else if (path[0] === 'semantic') {
-      path.shift(); // remove 'semantic'
-      // Also remove 'color' since semantic names already include the category
-      if (path[0] === 'color') {
-        path.shift();
-      }
-    } else if (path[0] === 'typography') {
-      path.shift(); // remove 'typography'
-      path.shift(); // remove 'desktop' or 'mobile'
-    }
-
-    return path.join('-');
+    return getGeneratedTokenName(token.path);
   },
 };
 
@@ -410,6 +395,7 @@ function formatTokensCSS({ dictionary }) {
     css += '}\n\n';
   }
 
+  assertSafeGeneratedCss(css);
   return css;
 }
 

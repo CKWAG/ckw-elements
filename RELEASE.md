@@ -66,8 +66,9 @@ when a GitHub Release is published:
 2. Create a GitHub Release with tag `vX.Y.Z` on `main` and paste the notes
    into the release description.
 3. The workflow sets `X.Y.Z` in all three `package.json` files (CI only, not
-   committed), checks formatting and types, builds the packages, validates the
-   release and publishes them to npm under `latest`.
+   committed), checks formatting and types, builds the packages, runs the
+   component and story tests (`pnpm test`), validates the release and publishes
+   them to npm under `latest`.
 
 ## Trusted Publishing
 

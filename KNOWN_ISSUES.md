@@ -69,3 +69,42 @@ Your app (or one of its dependencies) is using an outdated JSX transform.
 The warning is harmless and only appears in development. The Storybook build
 and the published packages are not affected. It goes away when the repo
 switches to the automatic JSX runtime.
+
+## Token colour contrast below WCAG AA
+
+The browser tests (axe, real Chromium) found two token pairs below the 4.5:1 contrast that WCAG 2.2 AA
+requires for normal text:
+
+| Where                                    | Tokens                                    | Ratio  |
+| ---------------------------------------- | ----------------------------------------- | ------ |
+| `Badge` with `status="error"`            | `--status-error-text` on `--status-error` | 4.28:1 |
+| Placeholder in `Select` and `InputField` | `--text-tertiary` on `--background-input` | 3.05:1 |
+
+Both are design decisions in the CKW Elements Figma file; the fix belongs in the tokens (Tokens Studio), not in
+component CSS. Until then, tests and Storybook a11y checks exclude exactly these selectors for the
+`color-contrast` rule only; every other axe rule still checks them. In component tests this is the
+`contrastExclude` option of `axe()` (`packages/components/src/test/axe.ts`), with a comment pointing here.
+axe cannot check the native `::placeholder` of `InputField`, so only the `Select` placeholder needs an
+exclusion, but the same token applies. Remove the exclusions once the tokens are changed.
+
+## SegmentedControl selects on arrow keys only while the key is held
+
+`SegmentedControl` uses `@radix-ui/react-radio-group`. Radix moves focus on the next tick after `keydown` and
+selects the focused radio only if an arrow key is still pressed at that moment. This is a test-tooling
+constraint: test helpers that send `keydown` and `keyup` at once (for example Playwright `press` or
+`userEvent.keyboard('{ArrowRight}')`) move focus without selecting. The keyboard tests therefore hold the key
+(`{ArrowRight>}`), wait until focus has moved, and only then release it (`{/ArrowRight}`).
+
+## Required Select focuses the hidden native select
+
+`Select` is built on `@radix-ui/react-select`, which takes part in form validation through a hidden native
+`<select>` (`aria-hidden="true"`, `tabindex="-1"`, visually hidden). With `required` and no value, an invalid
+submit makes the browser focus that hidden element and anchor its validation bubble to it: keyboard and screen
+reader users end up on an element they cannot see or use, and the visible trigger gets no focus.
+
+Workaround in `Select.tsx`: the root listens for the `invalid` event in the capture phase (it does not bubble).
+For the hidden select it calls `preventDefault()`, which stops the browser from focusing it and from showing the
+native bubble, and focuses the trigger instead. Because the native bubble is suppressed, show the reason with
+`errorText`. Limitation: the browser still focuses the first invalid control it handles itself, so when another
+field of the form is invalid too, that field ends up focused, even if it comes after the Select. Remove the
+workaround if Radix moves focus to the trigger itself.

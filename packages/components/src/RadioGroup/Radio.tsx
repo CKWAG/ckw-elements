@@ -11,10 +11,13 @@ interface RadioProps {
   value: string;
   label: React.ReactNode;
   description?: React.ReactNode;
-  checked: boolean;
+  /** Checked state when the group is controlled. */
+  checked?: boolean;
+  /** Initial checked state when the group is uncontrolled. */
+  defaultChecked?: boolean;
   disabled?: boolean;
   required?: boolean;
-  onSelect: (value: string) => void;
+  onSelect?: (value: string) => void;
 }
 
 /**
@@ -27,6 +30,7 @@ export function Radio({
   label,
   description,
   checked,
+  defaultChecked,
   disabled,
   required,
   onSelect,
@@ -55,7 +59,8 @@ export function Radio({
           name={name}
           value={value}
           checked={checked}
-          onChange={() => onSelect(value)}
+          defaultChecked={defaultChecked}
+          onChange={() => onSelect?.(value)}
           disabled={isDisabled}
           required={required}
           aria-invalid={isInvalid || undefined}

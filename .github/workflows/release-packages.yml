@@ -67,11 +67,39 @@ jobs:
       - name: Typecheck
         run: pnpm typecheck
 
+      - name: Test token validation
+        run: pnpm --filter @ckwag/elements-tokens run test
+
       - name: Build packages
         run: |
           pnpm --filter @ckwag/elements-tokens run build
           pnpm --filter @ckwag/elements-icons run build
           pnpm --filter @ckwag/elements run build
+
+      - name: Resolve Playwright version
+        id: playwright
+        run: |
+          set -euo pipefail
+          VERSION=$(pnpm --filter @ckwag/elements exec playwright --version | awk '{print $2}')
+          [ -n "$VERSION" ] || { echo "::error::cannot resolve the Playwright version"; exit 1; }
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}-chromium-headless-shell
+
+      - name: Install Playwright Chromium headless shell
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: pnpm --filter @ckwag/elements exec playwright install --only-shell chromium
+
+      - name: Install Playwright system dependencies
+        run: pnpm --filter @ckwag/elements exec playwright install-deps chromium
+
+      - name: Test components and stories (Chromium, axe)
+        run: pnpm test
 
       - name: Validate release
         run: node scripts/validate-release.mjs --publish
