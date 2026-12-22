@@ -116,7 +116,21 @@ const meta = {
       description: 'Auto follows viewport width; Desktop/Mobile force a documented variant.',
       table: { defaultValue: { summary: 'auto' } },
     },
+    statusLabel: {
+      control: 'text',
+      description:
+        'Visually hidden status prefix for screen readers. Defaults per status (Hinweis, Erfolg, Warnung, Fehler, Angebot); empty string removes it.',
+      table: { defaultValue: { summary: 'per status' } },
+    },
+    dismissLabel: {
+      control: 'text',
+      description: 'Accessible name of the close button.',
+      table: { defaultValue: { summary: 'Schliessen' } },
+    },
     icon: { control: false, table: { disable: true } },
+    open: { control: false, table: { disable: true } },
+    defaultOpen: { control: false, table: { disable: true } },
+    onDismiss: { control: false, table: { disable: true } },
     role: { control: false, table: { disable: true } },
     className: { control: false, table: { disable: true } },
   },
