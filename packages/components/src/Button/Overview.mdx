@@ -11,8 +11,8 @@ import * as ButtonPlayground from './Button.playground.stories';
   <div className="docs-description">
     Buttons allow users to trigger actions within the interface. They are used to submit forms,
     confirm choices, or initiate processes. The component supports three visual variants (Primary,
-    Secondary, Tertiary), three sizes (Large, Medium, Small), optional leading or trailing icons,
-    and a full-width container mode.
+    Secondary, Tertiary), four sizes (Large, Medium, Small, XSmall), optional leading or trailing
+    icons, and a full-width container mode.
   </div>
 </div>
 
@@ -68,8 +68,10 @@ import * as ButtonPlayground from './Button.playground.stories';
   <div className="docs-section">
     <div className="docs-section-title">Sizes</div>
     <div className="docs-subsection-description">
-      Large uses label-l (18/22), Medium and Small use label-m (16/20). Small has a reduced height
-      of 40 px.
+      Large uses label-l (18/22), all other sizes label-m (16/20). Small is 40 px high. XSmall is 32
+      px high, has no minimum width and is meant for dense desktop layouts such as table rows: use
+      Secondary or Tertiary there. For navigation inside tables, use Text Link. On touch layouts
+      prefer a larger size.
     </div>
   </div>
 </div>
@@ -97,10 +99,10 @@ import * as ButtonPlayground from './Button.playground.stories';
     <div className="docs-section-title">Icons</div>
     <div className="docs-subsection-description">
       Icons sit before (leading) or after (trailing) the label and scale with it: 24 px for Large,
-      20 px for Medium and Small (the loading spinner too). The side with the icon gets less padding
-      (16 px, Small 12 px) so the button looks balanced; the gap between icon and label is 8 px. A
-      button may have a leading OR a trailing icon, never both. Icon color inherits from the button
-      text color.
+      20 px for Medium and Small, 16 px for XSmall (the loading spinner too). The side with the icon
+      gets less padding (16 px, Small and XSmall 12 px) so the button looks balanced; the gap
+      between icon and label is 8 px. A button may have a leading OR a trailing icon, never both.
+      Icon color inherits from the button text color.
     </div>
   </div>
 </div>

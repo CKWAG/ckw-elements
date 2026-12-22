@@ -22,6 +22,14 @@ describe('Button', () => {
     expect(button).toHaveClass('ckw-button--secondary', 'ckw-button--small');
   });
 
+  it('xsmall is 32px high and only as wide as its content', () => {
+    render(<Button size="xsmall">Los</Button>);
+    const button = screen.getByRole('button', { name: 'Los' });
+    expect(button).toHaveClass('ckw-button--xsmall');
+    expect(button.getBoundingClientRect().height).toBe(32);
+    expect(button.getBoundingClientRect().width).toBeLessThan(120);
+  });
+
   it('calls onClick on click and on Enter and Space', async () => {
     const onClick = vi.fn();
     const user = userEvent.setup();

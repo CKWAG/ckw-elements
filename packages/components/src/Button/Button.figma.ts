@@ -17,6 +17,7 @@ const size = instance.getEnum('Size', {
   Large: 'large',
   Medium: 'medium',
   Small: 'small',
+  XSmall: 'xsmall',
 });
 const disabled = instance.getEnum('State', { Disabled: true });
 const loading = instance.getEnum('State', { Loading: true });
