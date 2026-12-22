@@ -28,7 +28,20 @@ const hasDefaultIcon =
 // Defaults (status neutral, size medium, no icon) are left out to keep the snippet short.
 const statusProp = status && status !== 'neutral' ? ` status="${status}"` : '';
 const sizeProp = size && size !== 'medium' ? ` size="${size}"` : '';
-const iconProp = showIcon && hasDefaultIcon ? ' showIcon' : '';
+
+// The Figma default is the placeholder icon, which stands for "the status icon". Only a swapped
+// icon is written out. Neutral and Brand have no status icon, so they keep the placeholder.
+const icon = showIcon ? instance.getInstanceSwap('Icon') : undefined;
+const connectedIcon = icon && icon.type === 'INSTANCE' && icon.hasCodeConnect() ? icon : undefined;
+const writeIcon =
+  connectedIcon && (!hasDefaultIcon || connectedIcon.codeConnectId() !== 'icon-placeholder');
+const iconProp = !showIcon
+  ? ''
+  : writeIcon
+    ? figma.code` showIcon icon={${connectedIcon.executeTemplate().example}}`
+    : hasDefaultIcon
+      ? ' showIcon'
+      : '';
 
 export default {
   example: figma.code`<Badge${statusProp}${sizeProp}${iconProp}>${label}</Badge>`,
