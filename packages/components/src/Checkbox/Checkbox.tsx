@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { IconCheck, IconWarningCircle } from '@ckwag/elements-icons';
+import { IconCheck, IconWarningCircleFilled } from '@ckwag/elements-icons';
 import { ChoiceGroupContext } from '../ChoiceGroup/ChoiceGroup.js';
 import '../InputField/InputField.css';
 import './Checkbox.css';
@@ -157,7 +157,7 @@ export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(functi
           {hasOwnError && (
             <span className="ckw-input-field__error ckw-checkbox__error" id={errorId}>
               <span className="ckw-input-field__error-icon">
-                <IconWarningCircle size={16} />
+                <IconWarningCircleFilled size={16} />
               </span>
               <span className="ckw-input-field__error-text">{errorText}</span>
             </span>

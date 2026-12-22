@@ -37,6 +37,8 @@ import {
   PasswordInput,
   SegmentedControl,
   Select,
+  Textarea,
+  TextLink,
 } from '@ckwag/elements';
 ```
 

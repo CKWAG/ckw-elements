@@ -96,6 +96,13 @@ export const figmaReferences = {
     scope: 'component-node',
     note: 'Exact Segmented Control component source in the CKW Elements Figma design system.',
   },
+  textarea: {
+    componentName: 'Textarea',
+    url: getFigmaNodeUrl('2859:766'),
+    nodeId: '2859:766',
+    scope: 'component-node',
+    note: 'Exact Textarea component source in the CKW Elements Figma design system.',
+  },
   textLink: {
     componentName: 'Text Link',
     url: getFigmaNodeUrl('2391:2501'),

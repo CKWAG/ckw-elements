@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { IconInformation, IconWarningCircle } from '@ckwag/elements-icons';
+import { IconInformation, IconWarningCircleFilled } from '@ckwag/elements-icons';
 import '../InputField/InputField.css';
 import './ChoiceGroup.css';
 
@@ -142,7 +142,7 @@ export const ChoiceGroup = React.forwardRef<HTMLDivElement, ChoiceGroupProps>(fu
       {hasError && (
         <div className="ckw-input-field__error" id={errorId}>
           <span className="ckw-input-field__error-icon">
-            <IconWarningCircle size={16} />
+            <IconWarningCircleFilled size={16} />
           </span>
           <span className="ckw-input-field__error-text">{errorText}</span>
         </div>
