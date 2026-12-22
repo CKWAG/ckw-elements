@@ -241,6 +241,7 @@
 .ckw-inline-message--actions-end.ckw-inline-message--breakpoint-mobile
   .ckw-inline-message__content {
   flex-wrap: wrap;
+  row-gap: 0;
   align-items: flex-start;
 }
 
@@ -265,6 +266,7 @@
   .ckw-inline-message--actions-end:not(.ckw-inline-message--breakpoint-desktop)
     .ckw-inline-message__content {
     flex-wrap: wrap;
+    row-gap: 0;
     align-items: flex-start;
   }
 
