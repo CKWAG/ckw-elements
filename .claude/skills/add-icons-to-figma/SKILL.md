@@ -131,7 +131,10 @@ maintainer: the icons arrive as a pull request with the next nightly run, or rig
 Run workflow.
 
 When the maintainer wants it now and locally, run `pnpm icons:sync --dry-run` to show the report, then `pnpm icons:sync`
-(writes SVGs, aliases for renames, `src/`, `.changeset/icons-sync.md`; commits nothing). It needs a Figma token
+(writes SVGs, aliases for renames, `src/`, `.changeset/icons-sync.md`; commits nothing). Then **always run
+`pnpm figma:icons`**: it regenerates the icon Code Connect mappings in `packages/icons/code-connect/`, and CI fails if
+they are missing (the nightly Action does this itself). Each sync run rewrites the changeset with only its own
+icons, so if an earlier sync is still uncommitted, add those names back. It needs a Figma token
 (`FIGMA_ACCESS_TOKEN` or the Keychain entry from `pnpm figma:token`). The sync never deletes an icon: anything listed
 under "Needs attention" (gone from Figma without rename, export problems) needs the maintainer's decision.
 
@@ -151,7 +154,7 @@ script, so both paths produce identical files:
    consumers may use it. Then `node packages/icons/import-svgs.mjs --prune < list.tsv` removes SVGs that are no longer
    in the Ready list. Ask the maintainer before removing an icon without an alias.
 5. **Generate and verify.**
-   - `pnpm icons:generate`, then `pnpm icons:check`, `pnpm format:check`, `pnpm typecheck`.
+   - `pnpm icons:generate` and `pnpm figma:icons`, then `pnpm icons:check`, `pnpm format:check`, `pnpm typecheck`.
    - Compare the hash lists again: `--hashes` of the repo must equal the Figma list for every name. A mismatch means a
      transcription error, redo that batch.
 6. **Changeset.** Add `.changeset/<short-name>.md` for `@ckwag/elements-icons`: `minor` for new icons or aliases,
