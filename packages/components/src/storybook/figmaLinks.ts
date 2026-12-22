@@ -117,6 +117,13 @@ export const figmaReferences = {
     scope: 'component-node',
     note: 'Exact Stepper component source in the CKW Elements Figma design system.',
   },
+  pagination: {
+    componentName: 'Pagination',
+    url: getFigmaNodeUrl('2895:644'),
+    nodeId: '2895:644',
+    scope: 'component-node',
+    note: 'Exact Pagination component source in the CKW Elements Figma design system.',
+  },
   textarea: {
     componentName: 'Textarea',
     url: getFigmaNodeUrl('2859:766'),
