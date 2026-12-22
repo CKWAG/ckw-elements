@@ -55,6 +55,7 @@ export const iconNames = [
   'close',
   'close-circle-filled',
   'cloudy',
+  'code-hand',
   'coins',
   'coins-filled',
   'copy',
@@ -64,9 +65,11 @@ export const iconNames = [
   'external-link',
   'faq',
   'file',
+  'file-code',
   'file-download',
   'file-upload',
   'graph-ascend',
+  'grid',
   'heart',
   'heater',
   'high-voltage-pole',
@@ -92,6 +95,7 @@ export const iconNames = [
   'menu',
   'message',
   'meter',
+  'minus',
   'minus-circle',
   'more-horizontal',
   'more-vertical',
@@ -116,6 +120,7 @@ export const iconNames = [
   'question-filled',
   'reactive-energy',
   'redo-arrow',
+  'rows',
   'ruler',
   'search',
   'security',
@@ -239,6 +244,7 @@ export const iconMetadata = [
   { name: 'close', componentName: 'IconClose', figmaNodeId: '491:824' },
   { name: 'close-circle-filled', componentName: 'IconCloseCircleFilled', figmaNodeId: '491:838' },
   { name: 'cloudy', componentName: 'IconCloudy', figmaNodeId: '491:842' },
+  { name: 'code-hand', componentName: 'IconCodeHand', figmaNodeId: '2229:402' },
   { name: 'coins', componentName: 'IconCoins', figmaNodeId: '326:6453' },
   { name: 'coins-filled', componentName: 'IconCoinsFilled', figmaNodeId: '2077:447' },
   { name: 'copy', componentName: 'IconCopy', figmaNodeId: '2177:526' },
@@ -248,9 +254,11 @@ export const iconMetadata = [
   { name: 'external-link', componentName: 'IconExternalLink', figmaNodeId: '492:461' },
   { name: 'faq', componentName: 'IconFaq', figmaNodeId: '537:573' },
   { name: 'file', componentName: 'IconFile', figmaNodeId: '492:104' },
+  { name: 'file-code', componentName: 'IconFileCode', figmaNodeId: '2226:401' },
   { name: 'file-download', componentName: 'IconFileDownload', figmaNodeId: '492:107' },
   { name: 'file-upload', componentName: 'IconFileUpload', figmaNodeId: '492:110' },
   { name: 'graph-ascend', componentName: 'IconGraphAscend', figmaNodeId: '492:168' },
+  { name: 'grid', componentName: 'IconGrid', figmaNodeId: '2825:430' },
   { name: 'heart', componentName: 'IconHeart', figmaNodeId: '535:984' },
   { name: 'heater', componentName: 'IconHeater', figmaNodeId: '492:182' },
   { name: 'high-voltage-pole', componentName: 'IconHighVoltagePole', figmaNodeId: '495:146' },
@@ -276,6 +284,7 @@ export const iconMetadata = [
   { name: 'menu', componentName: 'IconMenu', figmaNodeId: '2177:572' },
   { name: 'message', componentName: 'IconMessage', figmaNodeId: '492:750' },
   { name: 'meter', componentName: 'IconMeter', figmaNodeId: '537:559' },
+  { name: 'minus', componentName: 'IconMinus', figmaNodeId: '2391:1822' },
   { name: 'minus-circle', componentName: 'IconMinusCircle', figmaNodeId: '492:754' },
   { name: 'more-horizontal', componentName: 'IconMoreHorizontal', figmaNodeId: '2177:584' },
   { name: 'more-vertical', componentName: 'IconMoreVertical', figmaNodeId: '2177:596' },
@@ -300,6 +309,7 @@ export const iconMetadata = [
   { name: 'question-filled', componentName: 'IconQuestionFilled', figmaNodeId: '535:956' },
   { name: 'reactive-energy', componentName: 'IconReactiveEnergy', figmaNodeId: '324:5958' },
   { name: 'redo-arrow', componentName: 'IconRedoArrow', figmaNodeId: '533:565' },
+  { name: 'rows', componentName: 'IconRows', figmaNodeId: '2825:420' },
   { name: 'ruler', componentName: 'IconRuler', figmaNodeId: '533:569' },
   { name: 'search', componentName: 'IconSearch', figmaNodeId: '533:615' },
   { name: 'security', componentName: 'IconSecurity', figmaNodeId: '533:619' },
@@ -1625,6 +1635,28 @@ export function IconCloudy({ title, size = 24, ...props }: IconProps) {
   );
 }
 
+/** Renders the code hand icon from the CKW Elements Figma icon set. */
+export function IconCodeHand({ title, size = 24, ...props }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      focusable="false"
+      {...getAccessibilityProps(title)}
+      {...props}
+    >
+      {title && <title>{title}</title>}
+      <path
+        d="M10.1364 12.8333C11.0832 12.8334 11.9493 13.3684 12.3728 14.2152L13.3485 16.1667H17.9326C19.2582 16.1668 20.3333 17.2418 20.3333 18.5674C20.3332 19.7553 19.4638 20.7648 18.2891 20.9412L11.2903 21.9911C11.1821 22.0072 11.0711 22.0013 10.9648 21.9748L2 19.7336V18.0164L11.2058 20.3178L18.0417 19.2925C18.4006 19.2385 18.6665 18.9304 18.6667 18.5674C18.6667 18.1623 18.3378 17.8335 17.9326 17.8333H8.66667V16.1667H11.4848L10.8818 14.9606C10.7407 14.6785 10.4518 14.5001 10.1364 14.5H2V12.8333H10.1364ZM13.1564 10.3333H11.3994L14.1769 2H15.9339L13.1564 10.3333ZM10.0892 3.42253L7.34505 6.16667L10.0892 8.91081L8.91081 10.0892L5.57748 6.75586C5.25203 6.43043 5.25203 5.90291 5.57748 5.57748L8.91081 2.24414L10.0892 3.42253ZM21.7558 5.57748C22.0813 5.90291 22.0813 6.43043 21.7558 6.75586L18.4225 10.0892L17.2442 8.91081L19.9883 6.16667L17.2442 3.42253L18.4225 2.24414L21.7558 5.57748Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
 /** Renders the coins icon from the CKW Elements Figma icon set. */
 export function IconCoins({ title, size = 24, ...props }: IconProps) {
   return (
@@ -1833,6 +1865,30 @@ export function IconFile({ title, size = 24, ...props }: IconProps) {
   );
 }
 
+/** Renders the file code icon from the CKW Elements Figma icon set. */
+export function IconFileCode({ title, size = 24, ...props }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      focusable="false"
+      {...getAccessibilityProps(title)}
+      {...props}
+    >
+      {title && <title>{title}</title>}
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M4.49996 2C4.03973 2 3.66663 2.3731 3.66663 2.83333V21.1667C3.66663 21.6269 4.03973 22 4.49996 22H20.3333C20.7935 22 21.1666 21.6269 21.1666 21.1667V7.83333C21.1666 7.61232 21.0788 7.40036 20.9225 7.24407L15.9225 2.24408C15.7663 2.0878 15.5543 2 15.3333 2H4.49996ZM5.33329 20.3333V3.66667H14.5V8.66667H19.5V20.3333H5.33329ZM8.07737 13.9108L10.5774 11.4108L11.7559 12.5892L9.84513 14.5L11.7559 16.4108L10.5774 17.5892L8.07737 15.0892C7.75193 14.7638 7.75193 14.2362 8.07737 13.9108ZM13.0774 12.5892L14.9881 14.5L13.0774 16.4108L14.2559 17.5892L16.7559 15.0892C17.0813 14.7638 17.0813 14.2362 16.7559 13.9108L14.2559 11.4108L13.0774 12.5892Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
 /** Renders the file download icon from the CKW Elements Figma icon set. */
 export function IconFileDownload({ title, size = 24, ...props }: IconProps) {
   return (
@@ -1893,6 +1949,28 @@ export function IconGraphAscend({ title, size = 24, ...props }: IconProps) {
       {title && <title>{title}</title>}
       <path
         d="M21.1667 5.3335C21.6269 5.3335 22 5.7066 22 6.16683V11.1668H20.3333V8.17855L14.2558 14.256C13.9587 14.5532 13.4865 14.5824 13.1547 14.3244L9.98502 11.8594L3.42252 18.4227L2.24414 17.2443L9.32748 10.161L9.38525 10.1081C9.68317 9.86111 10.1176 9.8508 10.4286 10.0926L13.5975 12.5568L19.1549 7.00016H16.1667V5.3335H21.1667Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
+/** Renders the grid icon from the CKW Elements Figma icon set. */
+export function IconGrid({ title, size = 24, ...props }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      focusable="false"
+      {...getAccessibilityProps(title)}
+      {...props}
+    >
+      {title && <title>{title}</title>}
+      <path
+        d="M10.3334 12.8335C10.7936 12.8335 11.1667 13.2066 11.1667 13.6668V20.3335C11.1667 20.7937 10.7936 21.1668 10.3334 21.1668H3.66671C3.20647 21.1668 2.83337 20.7937 2.83337 20.3335V13.6668C2.83337 13.2066 3.20647 12.8335 3.66671 12.8335H10.3334ZM20.3334 12.8335C20.7936 12.8335 21.1667 13.2066 21.1667 13.6668V20.3335C21.1667 20.7937 20.7936 21.1668 20.3334 21.1668H13.6667C13.2065 21.1668 12.8334 20.7937 12.8334 20.3335V13.6668C12.8334 13.2066 13.2065 12.8335 13.6667 12.8335H20.3334ZM4.50004 19.5002H9.50004V14.5002H4.50004V19.5002ZM14.5 19.5002H19.5V14.5002H14.5V19.5002ZM10.3334 2.8335C10.7936 2.8335 11.1667 3.2066 11.1667 3.66683V10.3335C11.1667 10.7937 10.7936 11.1668 10.3334 11.1668H3.66671C3.20647 11.1668 2.83337 10.7937 2.83337 10.3335V3.66683C2.83337 3.2066 3.20647 2.8335 3.66671 2.8335H10.3334ZM20.3334 2.8335C20.7936 2.8335 21.1667 3.2066 21.1667 3.66683V10.3335C21.1667 10.7937 20.7936 11.1668 20.3334 11.1668H13.6667C13.2065 11.1668 12.8334 10.7937 12.8334 10.3335V3.66683C12.8334 3.2066 13.2065 2.8335 13.6667 2.8335H20.3334ZM4.50004 9.50016H9.50004V4.50016H4.50004V9.50016ZM14.5 9.50016H19.5V4.50016H14.5V9.50016Z"
         fill="currentColor"
       />
     </svg>
@@ -2469,6 +2547,25 @@ export function IconMeter({ title, size = 24, ...props }: IconProps) {
   );
 }
 
+/** Renders the minus icon from the CKW Elements Figma icon set. */
+export function IconMinus({ title, size = 24, ...props }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      focusable="false"
+      {...getAccessibilityProps(title)}
+      {...props}
+    >
+      {title && <title>{title}</title>}
+      <path d="M21.1667 11.167V12.8337H2.83337V11.167H21.1667Z" fill="currentColor" />
+    </svg>
+  );
+}
+
 /** Renders the minus circle icon from the CKW Elements Figma icon set. */
 export function IconMinusCircle({ title, size = 24, ...props }: IconProps) {
   return (
@@ -3041,6 +3138,28 @@ export function IconRedoArrow({ title, size = 24, ...props }: IconProps) {
       {title && <title>{title}</title>}
       <path
         d="M10.6288 3.39941C14.4758 3.39947 17.7325 5.92558 18.8319 9.40934L20.501 6.2762L21.9715 7.05989L19.1314 12.3927C18.9149 12.7984 18.4103 12.9523 18.0043 12.7362L12.6722 9.89599L13.4551 8.42464L17.4045 10.5283C16.7292 7.40602 13.9531 5.06615 10.6288 5.06608C6.7991 5.06608 3.69437 8.1708 3.69437 12.0004C3.69446 15.8301 6.79915 18.9349 10.6288 18.9349V20.6015C5.87867 20.6015 2.02779 16.7506 2.02771 12.0004C2.02771 7.25032 5.87862 3.39941 10.6288 3.39941Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
+/** Renders the rows icon from the CKW Elements Figma icon set. */
+export function IconRows({ title, size = 24, ...props }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      focusable="false"
+      {...getAccessibilityProps(title)}
+      {...props}
+    >
+      {title && <title>{title}</title>}
+      <path
+        d="M19.5 16.1667C19.9602 16.1667 20.3333 16.5398 20.3333 17V21.1667C20.3333 21.6269 19.9602 22 19.5 22H4.49996C4.03973 22 3.66663 21.6269 3.66663 21.1667V17C3.66663 16.5398 4.03973 16.1667 4.49996 16.1667H19.5ZM5.33329 20.3333H18.6666V17.8333H5.33329V20.3333ZM19.5 9.08333C19.9602 9.08333 20.3333 9.45642 20.3333 9.91667V14.0833C20.3333 14.5436 19.9602 14.9167 19.5 14.9167H4.49996C4.03973 14.9167 3.66663 14.5436 3.66663 14.0833V9.91667C3.66663 9.45642 4.03973 9.08333 4.49996 9.08333H19.5ZM5.33329 13.25H18.6666V10.75H5.33329V13.25ZM19.5 2C19.9602 2 20.3333 2.3731 20.3333 2.83333V7C20.3333 7.46023 19.9602 7.83333 19.5 7.83333H4.49996C4.03973 7.83333 3.66663 7.46023 3.66663 7V2.83333C3.66663 2.3731 4.03973 2 4.49996 2H19.5ZM5.33329 6.16667H18.6666V3.66667H5.33329V6.16667Z"
         fill="currentColor"
       />
     </svg>
@@ -3628,6 +3747,7 @@ export const iconComponents = {
   close: IconClose,
   'close-circle-filled': IconCloseCircleFilled,
   cloudy: IconCloudy,
+  'code-hand': IconCodeHand,
   coins: IconCoins,
   'coins-filled': IconCoinsFilled,
   copy: IconCopy,
@@ -3637,9 +3757,11 @@ export const iconComponents = {
   'external-link': IconExternalLink,
   faq: IconFaq,
   file: IconFile,
+  'file-code': IconFileCode,
   'file-download': IconFileDownload,
   'file-upload': IconFileUpload,
   'graph-ascend': IconGraphAscend,
+  grid: IconGrid,
   heart: IconHeart,
   heater: IconHeater,
   'high-voltage-pole': IconHighVoltagePole,
@@ -3665,6 +3787,7 @@ export const iconComponents = {
   menu: IconMenu,
   message: IconMessage,
   meter: IconMeter,
+  minus: IconMinus,
   'minus-circle': IconMinusCircle,
   'more-horizontal': IconMoreHorizontal,
   'more-vertical': IconMoreVertical,
@@ -3689,6 +3812,7 @@ export const iconComponents = {
   'question-filled': IconQuestionFilled,
   'reactive-energy': IconReactiveEnergy,
   'redo-arrow': IconRedoArrow,
+  rows: IconRows,
   ruler: IconRuler,
   search: IconSearch,
   security: IconSecurity,
