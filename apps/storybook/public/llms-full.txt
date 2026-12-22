@@ -132,6 +132,26 @@ All prop values are lowercase in code. Figma shows the same values in Title Case
 - `id`: auto-generated when omitted and wired to the label
 - Accepts native `<input>` props (`value`, `onChange`, `disabled`, `name`, `required`, ...) and forwards its ref
 
+### Stepper
+
+```tsx
+<Stepper
+  steps={[{ label: 'Angaben' }, { label: 'Kontakt' }, { label: 'Kontrolle' }]}
+  currentStep={2}
+  onStepClick={goToStep}
+/>
+```
+
+- Position in a multi-step flow with a fixed order (`<nav>` + ordered list, `aria-current="step"`)
+- `steps`: array of `{ label, completed }`; `completed` defaults to "lies before the current step". Set it to
+  `true` to keep filled-in later steps clickable after going back
+- `currentStep`: starts at 1; `steps.length + 1` marks the flow as finished
+- `onStepClick`: `(step: number) => void`; completed steps become buttons. Without it the Stepper is display only
+- `breakpoint`: `auto` (default, mobile below 768px viewport width), `desktop`, `mobile`. Mobile has no clickable
+  steps, so keep a back button in the flow
+- `formatCounter`: `(current, total) => string`, defaults to `Schritt 2 von 3`; `completedLabel` defaults to
+  `erledigt`; `aria-label` defaults to `Fortschritt`
+
 ### Textarea
 
 ```tsx

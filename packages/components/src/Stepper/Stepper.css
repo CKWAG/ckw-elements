@@ -1,0 +1,228 @@
+/**
+ * Stepper Styles
+ *
+ * Uses only semantic design tokens from @ckwag/elements-tokens.
+ * Desktop: one column per step (connector, circle, label).
+ * Mobile: counter, step title and a segmented bar.
+ * `auto` follows the viewport with the same 767px breakpoint as Inline Message.
+ */
+
+.ckw-stepper {
+  box-sizing: border-box;
+  width: 100%;
+  font-family: var(--font-family-brand), sans-serif;
+  color: var(--text-primary);
+}
+
+.ckw-stepper__list {
+  display: flex;
+  align-items: flex-start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ckw-stepper__step {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.ckw-stepper__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-xs);
+  width: 100%;
+}
+
+.ckw-stepper__button {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.ckw-stepper__track {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2xs);
+  width: 100%;
+}
+
+.ckw-stepper__connector {
+  flex: 1;
+  height: var(--border-weight-m);
+  background-color: var(--border-medium);
+}
+
+.ckw-stepper__connector--filled {
+  background-color: var(--interactive-primary);
+}
+
+.ckw-stepper__connector--hidden {
+  visibility: hidden;
+}
+
+.ckw-stepper__indicator {
+  box-sizing: border-box;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--spacing-2xl);
+  height: var(--spacing-2xl);
+  border-radius: var(--border-radius-full);
+  background-color: var(--background-control);
+  color: var(--text-secondary);
+  font-size: var(--label-m-size);
+  line-height: var(--label-m-height);
+  font-weight: var(--label-m-weight);
+  transition: background-color 150ms ease;
+}
+
+.ckw-stepper__check {
+  width: var(--spacing-m);
+  height: var(--spacing-m);
+}
+
+.ckw-stepper__step--done .ckw-stepper__indicator {
+  background-color: var(--interactive-primary);
+  color: var(--text-on-interactive-primary);
+}
+
+.ckw-stepper__step--current .ckw-stepper__indicator {
+  border: var(--border-weight-m) solid var(--interactive-primary);
+  background-color: var(--background-card);
+  color: var(--interactive-text);
+}
+
+.ckw-stepper__label {
+  max-width: 100%;
+  padding-inline: var(--spacing-2xs);
+  box-sizing: border-box;
+  font-size: var(--body-s-size);
+  line-height: var(--body-s-height);
+  font-weight: var(--body-s-weight);
+  text-align: center;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.ckw-stepper__step--current .ckw-stepper__label {
+  font-weight: var(--body-s-emphasized-weight);
+}
+
+.ckw-stepper__step--upcoming .ckw-stepper__label {
+  color: var(--text-secondary);
+}
+
+/* Hover and focus: only completed steps are buttons. */
+.ckw-stepper__button:hover .ckw-stepper__indicator,
+.ckw-stepper--state-hover .ckw-stepper__button .ckw-stepper__indicator {
+  background-color: var(--interactive-primary-hover);
+}
+
+.ckw-stepper__button:focus-visible {
+  outline: none;
+}
+
+.ckw-stepper__button:focus-visible .ckw-stepper__indicator,
+.ckw-stepper--state-focus .ckw-stepper__button .ckw-stepper__indicator {
+  outline: var(--border-weight-m) solid var(--border-active);
+  outline-offset: 2px;
+}
+
+.ckw-stepper__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* ============================================
+   Mobile
+   ============================================ */
+
+.ckw-stepper__mobile {
+  display: none;
+  flex-direction: column;
+  gap: var(--spacing-3xs);
+}
+
+.ckw-stepper__counter {
+  color: var(--text-secondary);
+  font-size: var(--caption-size);
+  line-height: var(--caption-height);
+  font-weight: var(--caption-weight);
+}
+
+.ckw-stepper__title {
+  font-size: var(--body-m-emphasized-size);
+  line-height: var(--body-m-emphasized-height);
+  font-weight: var(--body-m-emphasized-weight);
+}
+
+.ckw-stepper__bar {
+  display: flex;
+  gap: var(--spacing-2xs);
+  margin-top: var(--spacing-s);
+}
+
+.ckw-stepper__segment {
+  flex: 1;
+  height: var(--spacing-2xs);
+  border-radius: var(--border-radius-full);
+  background-color: var(--border-medium);
+}
+
+.ckw-stepper__segment--filled {
+  background-color: var(--interactive-primary);
+}
+
+.ckw-stepper--breakpoint-mobile .ckw-stepper__list {
+  display: none;
+}
+
+.ckw-stepper--breakpoint-mobile .ckw-stepper__mobile {
+  display: flex;
+}
+
+@media (max-width: 767px) {
+  .ckw-stepper--breakpoint-auto .ckw-stepper__list {
+    display: none;
+  }
+
+  .ckw-stepper--breakpoint-auto .ckw-stepper__mobile {
+    display: flex;
+  }
+}
+
+/* Forced colors removes backgrounds: connectors, segments and filled circles would vanish. */
+@media (forced-colors: active) {
+  .ckw-stepper__connector,
+  .ckw-stepper__segment {
+    forced-color-adjust: none;
+    background-color: GrayText;
+  }
+
+  .ckw-stepper__connector--filled,
+  .ckw-stepper__segment--filled {
+    background-color: CanvasText;
+  }
+
+  .ckw-stepper__step--done .ckw-stepper__indicator {
+    border: var(--border-weight-s) solid CanvasText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ckw-stepper__indicator {
+    transition: none;
+  }
+}

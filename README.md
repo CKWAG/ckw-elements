@@ -93,6 +93,7 @@ import {
   InputField,
   PasswordInput,
   SegmentedControl,
+  Stepper,
 } from '@ckwag/elements';
 
 export function Example() {
