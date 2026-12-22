@@ -249,16 +249,17 @@ The CI workflow can also be started manually from GitHub Actions. Visual changes
 pending until the changes are reviewed. Storybook deployment on `main` waits for the full CI
 workflow, including Chromatic.
 
-1. Open the Chromatic build linked from the workflow or pull request and inspect the visual changes.
+1. Open the Chromatic build linked from the **UI Tests** check and inspect the visual changes.
 2. Accept intentional changes as baselines, or reject them and push a fix. New stories need review
    as well, even when Chromatic has no previous snapshot to compare.
-3. If UI Review is enabled, resolve discussions and obtain the assigned reviewers' approval there
-   too.
+3. Accepting all changes turns **UI Tests** green. If UI Review is enabled, resolve discussions and
+   obtain the assigned reviewers' approval there too.
 
 Maintainers must create a Chromatic project for this repository, install its GitHub app, enable UI
 Review, and add its project token as the GitHub Actions repository secret `CHROMATIC_PROJECT_TOKEN`.
 Run the workflow on `main` to establish the initial baseline, then update existing branches from
-`main`. Configure `check`, `Visual regression`, and Chromatic's `UI Tests` as required status checks
+`main`. Link the Chromatic project to this repository (Manage → Configure → Connected
+Applications) so it posts **UI Tests** checks. Configure `check`, `Visual regression`, and Chromatic's `UI Tests` as required status checks
 in the repository's branch protection/ruleset; without the `UI Tests` requirement, GitHub does not
 block merging while visual changes await approval. If UI Review is enabled, also require its status.
 Assign default reviewers in Chromatic when approval by specific teammates is required.
