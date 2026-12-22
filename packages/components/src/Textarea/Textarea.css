@@ -16,8 +16,10 @@
 
 .ckw-textarea .ckw-textarea__control {
   flex: none;
-  width: 100%;
-  min-height: calc(120px - 2 * var(--border-weight-s));
+  width: auto;
+  min-height: calc(120px - 2 * var(--border-weight-s) - var(--spacing-3xs));
+  /* The margin keeps the native resize handle clear of the rounded border */
+  margin: 0 var(--spacing-3xs) var(--spacing-3xs) 0;
   padding: var(--spacing-s) var(--spacing-m);
   resize: vertical;
   overflow: auto;

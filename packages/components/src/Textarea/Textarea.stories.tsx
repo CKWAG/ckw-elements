@@ -21,6 +21,8 @@ const columnStyle: React.CSSProperties = {
   display: 'flex',
   flexDirection: 'column',
   gap: 'var(--spacing-xl)',
+  // Room for the focus ring: Chromatic crops snapshots to the story's own box.
+  padding: 'var(--spacing-2xs)',
   width: '320px',
 };
 

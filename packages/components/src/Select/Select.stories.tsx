@@ -146,7 +146,14 @@ export const Open: Story = {
     docs: { story: { inline: false, height: '320px' } },
   },
   render: () => (
-    <div style={{ ...fieldWidth, height: '280px' }}>
+    <div
+      style={{
+        ...fieldWidth,
+        height: '280px',
+        // Room for the focus ring: Chromatic crops snapshots to the story's own box.
+        padding: 'var(--spacing-2xs)',
+      }}
+    >
       <Select label="Vertrag" options={contracts} defaultValue="kreuzmatt" defaultOpen />
     </div>
   ),
