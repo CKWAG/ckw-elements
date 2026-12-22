@@ -66,6 +66,17 @@ describe('Button', () => {
     expect(onClick).not.toHaveBeenCalled();
   });
 
+  it('loading keeps the Default look from Figma, only disabled fades', () => {
+    render(
+      <>
+        <Button loading>Laden</Button>
+        <Button disabled>Gesperrt</Button>
+      </>,
+    );
+    expect(getComputedStyle(screen.getByRole('button', { name: 'Laden' })).opacity).toBe('1');
+    expect(getComputedStyle(screen.getByRole('button', { name: 'Gesperrt' })).opacity).toBe('0.4');
+  });
+
   it('renders icons next to the label', () => {
     render(
       <Button leadingIcon={<svg data-testid="lead" />} trailingIcon={<svg data-testid="trail" />}>
@@ -129,6 +140,30 @@ describe('Button', () => {
       </Button>,
     );
     expect(ref.current).toBe(screen.getByRole('link'));
+  });
+
+  it('link mode while loading keeps href, blocks the click and leaves the tab order', async () => {
+    const onClick = vi.fn();
+    render(
+      <>
+        <Button href="#ziel" loading onClick={onClick}>
+          Weiter
+        </Button>
+        <button type="button">Danach</button>
+      </>,
+    );
+    const link = screen.getByRole('link', { name: 'Weiter' });
+    expect(link).toHaveAttribute('href', '#ziel');
+    expect(link).toHaveAttribute('aria-busy', 'true');
+    expect(link).toHaveAttribute('aria-disabled', 'true');
+    expect(link).toHaveAttribute('tabindex', '-1');
+    const event = new MouseEvent('click', { bubbles: true, cancelable: true });
+    link.dispatchEvent(event);
+    expect(event.defaultPrevented).toBe(true);
+    expect(onClick).not.toHaveBeenCalled();
+    expect(window.location.hash).not.toBe('#ziel');
+    await userEvent.tab();
+    expect(screen.getByRole('button', { name: 'Danach' })).toHaveFocus();
   });
 
   it('has no axe violations', async () => {

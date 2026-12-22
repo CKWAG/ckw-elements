@@ -69,8 +69,9 @@ import * as BadgePlayground from './Badge.playground.stories';
     <div className="docs-subsection-description">
       Icons are optional and off by default. Use them only on status badges, always with the same
       icon per status, and consistently within one list. Info, Success, Warning and Error have a
-      default status icon; Neutral and Brand need a custom icon. With an icon, the icon side gets
-      less padding so the badge stays optically balanced.
+      default status icon; Neutral and Brand need a custom icon. A falsy <code>icon</code> (for
+      example <code>{'icon={isNew && <IconStar />}'}</code> with <code>isNew</code> false) counts as
+      no icon. With an icon, the icon side gets less padding so the badge stays optically balanced.
     </div>
   </div>
 </div>

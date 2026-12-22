@@ -19,6 +19,7 @@ export default defineConfig({
       'axe-core',
       '@radix-ui/react-radio-group',
       '@radix-ui/react-select',
+      '@radix-ui/react-slot',
     ],
   },
   test: {

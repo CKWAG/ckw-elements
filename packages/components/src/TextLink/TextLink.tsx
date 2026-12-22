@@ -1,5 +1,6 @@
 import React from 'react';
 import { IconExternalLink } from '@ckwag/elements-icons';
+import { Slot } from '@radix-ui/react-slot';
 import './TextLink.css';
 
 export type TextLinkVariant = 'standalone' | 'inline';
@@ -21,7 +22,8 @@ export interface TextLinkProps extends Omit<React.ComponentProps<'a'>, 'ref'> {
   trailingIcon?: React.ReactNode;
   /**
    * Opens the link in a new tab: sets `target="_blank"`, `rel="noopener noreferrer"`,
-   * shows the external-link icon and adds a hidden hint for screen readers.
+   * shows the external-link icon and adds a hidden hint for screen readers. With an explicit
+   * `target` other than `_blank` the link does not open a new tab, so icon and hint are left out.
    */
   external?: boolean;
   /** Screen reader hint for external links. */
@@ -36,6 +38,8 @@ export interface TextLinkProps extends Omit<React.ComponentProps<'a'>, 'ref'> {
 interface ChildProps {
   className?: string;
   children?: React.ReactNode;
+  target?: string;
+  rel?: string;
 }
 
 /**
@@ -61,18 +65,23 @@ export const TextLink = React.forwardRef<HTMLAnchorElement, TextLinkProps>(funct
   },
   ref,
 ) {
-  const linkTarget = external ? (target ?? '_blank') : target;
-  const linkRel = linkTarget === '_blank' ? (rel ?? 'noopener noreferrer') : rel;
-  const classes = (extra?: string) =>
-    [
-      'ckw-text-link',
-      `ckw-text-link--${variant}`,
-      variant === 'standalone' ? `ckw-text-link--${size}` : '',
-      className ?? '',
-      extra ?? '',
-    ]
-      .filter(Boolean)
-      .join(' ');
+  const child = asChild ? React.Children.only(children) : null;
+  const childProps = React.isValidElement<ChildProps>(child) ? child.props : undefined;
+  // With asChild the child's own target and rel apply unless TextLink sets them.
+  const ownTarget = target ?? childProps?.target;
+  const ownRel = rel ?? childProps?.rel;
+  const linkTarget = external ? (ownTarget ?? '_blank') : ownTarget;
+  const linkRel = linkTarget === '_blank' ? (ownRel ?? 'noopener noreferrer') : ownRel;
+  // The new-tab icon and hint only appear when the link really opens in a new tab.
+  const opensNewTab = external && linkTarget === '_blank';
+  const classes = [
+    'ckw-text-link',
+    `ckw-text-link--${variant}`,
+    variant === 'standalone' ? `ckw-text-link--${size}` : '',
+    className ?? '',
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   const content = (label: React.ReactNode) => (
     <>
@@ -87,7 +96,7 @@ export const TextLink = React.forwardRef<HTMLAnchorElement, TextLinkProps>(funct
           {trailingIcon}
         </span>
       )}
-      {external && (
+      {opensNewTab && (
         <>
           <span className="ckw-text-link__icon ckw-text-link__icon--trailing" aria-hidden="true">
             <IconExternalLink />
@@ -98,24 +107,20 @@ export const TextLink = React.forwardRef<HTMLAnchorElement, TextLinkProps>(funct
     </>
   );
 
+  const linkProps = { ...props, className: classes, target: linkTarget, rel: linkRel };
+
   if (asChild) {
-    const child = React.Children.only(children);
     if (!React.isValidElement<ChildProps>(child)) return null;
-    return React.cloneElement(
-      child as React.ReactElement<ChildProps & Record<string, unknown>>,
-      {
-        ...props,
-        target: linkTarget,
-        rel: linkRel,
-        className: classes(child.props.className),
-        ref,
-      },
-      content(child.props.children),
+    // Slot (as in shadcn/ui) merges props, className and both refs onto the child element.
+    return (
+      <Slot {...linkProps} ref={ref}>
+        {React.cloneElement(child, undefined, content(child.props.children))}
+      </Slot>
     );
   }
 
   return (
-    <a {...props} ref={ref} className={classes()} target={linkTarget} rel={linkRel}>
+    <a {...linkProps} ref={ref}>
       {content(children)}
     </a>
   );
