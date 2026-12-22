@@ -1,0 +1,91 @@
+import { Meta, Canvas, Controls, Story } from '@storybook/addon-docs/blocks';
+import { DesignReference } from '../storybook/DesignReference';
+import { figmaReferences } from '../storybook/figmaLinks';
+import * as ChoicePillGroupStories from './ChoicePillGroup.stories';
+import * as ChoicePillGroupPlayground from './ChoicePillGroup.playground.stories';
+
+<Meta title="Components/Choice Pill Group" />
+
+<div className="sb-unstyled">
+  <div className="docs-page-title">Choice Pill Group</div>
+  <div className="docs-description">
+    A Choice Pill Group lets users pick exactly one of two to about four short answers in a form,
+    for example "Ja / Nein" or "Miete / Wohneigentum". For longer answers or help text per option
+    use a Radio Group, for switching a view a Segmented Control.
+  </div>
+</div>
+
+<div className="sb-unstyled">
+  <DesignReference reference={figmaReferences.choicePillGroup} />
+</div>
+
+<div className="sb-unstyled">
+  <div className="docs-section" style={{ marginTop: '48px' }}>
+    <div className="docs-section-title">Playground</div>
+    <div className="docs-subsection-description">
+      Use the controls below to configure label, options, help text, error and state.
+    </div>
+  </div>
+</div>
+
+<div style={{ marginTop: '24px' }}>
+  <Canvas of={ChoicePillGroupPlayground.Playground} />
+</div>
+
+<div style={{ marginTop: '16px' }}>
+  <Controls of={ChoicePillGroupPlayground.Playground} />
+</div>
+
+<div className="sb-unstyled">
+  <div className="docs-section">
+    <div className="docs-section-title">States</div>
+    <div className="docs-subsection-description">
+      The selected pill has a light green fill and a 2px dark green border. Every state has the same
+      size, so nothing jumps on selection. Error colours only unselected pills.
+    </div>
+  </div>
+</div>
+
+<div style={{ marginTop: '24px' }}>
+  <Story of={ChoicePillGroupStories.States} />
+</div>
+
+<div className="sb-unstyled">
+  <div className="docs-section">
+    <div className="docs-section-title">Specials</div>
+    <div className="docs-subsection-description">
+      Help text, optional hint and info button work exactly like in Input Field.
+    </div>
+  </div>
+</div>
+
+<div style={{ marginTop: '24px' }}>
+  <Story of={ChoicePillGroupStories.Specials} />
+</div>
+
+<div className="sb-unstyled">
+  <div className="docs-section">
+    <div className="docs-section-title">Wrapping</div>
+    <div className="docs-subsection-description">Pills wrap onto the next line.</div>
+  </div>
+</div>
+
+<div style={{ marginTop: '24px' }}>
+  <Story of={ChoicePillGroupStories.Wrapping} />
+</div>
+
+<div className="sb-unstyled">
+  <div className="docs-section">
+    <div className="docs-section-title">Accessibility</div>
+    <div className="docs-subsection-description">
+      Native <code>&lt;input type="radio"&gt;</code> elements inside <code>role="radiogroup"</code>:
+      Tab moves into the group, the arrow keys move and select. The value is submitted with forms
+      and a form reset returns to <code>defaultValue</code>. In Windows High Contrast the selected
+      pill uses the system highlight colour.
+    </div>
+  </div>
+</div>
+
+<div style={{ marginTop: '24px' }}>
+  <Story of={ChoicePillGroupStories.Controlled} />
+</div>

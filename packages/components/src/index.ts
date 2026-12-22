@@ -19,6 +19,8 @@ export type {
   CardTitleElement,
   CardTitleProps,
 } from './Card/index.js';
+export { ChoicePillGroup } from './ChoicePillGroup/index.js';
+export type { ChoicePillGroupProps, ChoicePillOption } from './ChoicePillGroup/index.js';
 export { Checkbox, CheckboxGroup } from './Checkbox/index.js';
 export type { CheckboxChecked, CheckboxGroupProps, CheckboxProps } from './Checkbox/index.js';
 export { InputField } from './InputField/index.js';

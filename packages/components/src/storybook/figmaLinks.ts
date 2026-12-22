@@ -75,6 +75,13 @@ export const figmaReferences = {
     scope: 'component-node',
     note: 'Exact Password Input component source in the CKW Elements Figma design system.',
   },
+  choicePillGroup: {
+    componentName: 'Choice Pill Group',
+    url: getFigmaNodeUrl('2878:741'),
+    nodeId: '2878:741',
+    scope: 'component-node',
+    note: 'Exact Choice Pill Group source in the CKW Elements Figma design system.',
+  },
   radioGroup: {
     componentName: 'Radio Group',
     url: getFigmaNodeUrl('2391:4344'),
