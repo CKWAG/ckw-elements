@@ -62,7 +62,7 @@ Tests run in a real Chromium (Vitest browser mode with Playwright), never in jsd
   queries and `userEvent` from `vitest/browser` (real browser events). `axe` from `src/test/axe.ts` checks
   accessibility with tokens and component CSS loaded, colour contrast included.
 - **Story tests** — `apps/storybook` runs every story through `@storybook/addon-vitest`; `@storybook/addon-a11y`
-  checks every story with axe (`a11y.test` in `.storybook/preview.ts`: `'todo'` reports, `'error'` fails the story).
+  fails a story on any axe violation (`a11y.test: 'error'` in `.storybook/preview.ts`).
 - Exclusions are allowed only for issues documented in `KNOWN_ISSUES.md`, with a comment pointing there, and only
   for the affected rule (`axe(container, { contrastExclude: [...] })` for token contrast).
 - Both test scripts build `@ckwag/elements-icons` first (`pretest`). CI and the release workflow run `pnpm test`
@@ -212,12 +212,35 @@ When adding a component, also:
 - For complex interactive primitives (select, popover, dialog), build on Radix and follow the
   WAI-ARIA pattern. Document Radix constraints in `KNOWN_ISSUES.md`.
 
+### Native first, Radix where needed
+
+- Use the native element when it already gives the right semantics and form participation
+  (`input`, `button`, `a`, `dl`, ...).
+- For interaction patterns with no native equivalent (select, popover, dialog, tooltip, tabs, radio-style
+  toggle groups), build on the matching Radix primitive and style it with CKW tokens, as `Select` and
+  `SegmentedControl` do. Do not hand-write focus management or roving tabindex.
+- Add a new Radix package only for the component that needs it, and keep Radix constraints in `KNOWN_ISSUES.md`.
+
+### Quality checklist (every component)
+
+- `React.forwardRef` to the root or native element, native props spread, `className` merged.
+- Controlled and uncontrolled usage for stateful components.
+- `type="button"` on every `<button>` that is not meant to submit.
+- Accessible name, `aria-invalid`/`aria-describedby` for error and help text, decorative icons `aria-hidden`.
+- `:focus-visible` and `@media (prefers-reduced-motion: reduce)` in the CSS; `@media (forced-colors: active)` only
+  where the browser cannot map the look itself (see CSS below).
+- A `<Component>.test.tsx` covering roles, keyboard, controlled/uncontrolled, disabled, ref/prop forwarding and axe.
+- Props referenced by `<Component>.figma.ts` keep their names and values; run `pnpm figma:parse` after any API change.
+
 ### CSS
 
 - Class names use the `ckw-<component>` prefix with BEM-style elements/modifiers.
 - Component-level custom properties use `--ckw-<component>-*` and are set from semantic tokens.
-- Provide visible focus styles (`:focus-visible`) and check `@media (forced-colors: active)` and
-  `prefers-reduced-motion` for anything that relies on color, borders or animation.
+- Provide visible focus styles (`:focus-visible`) and respect `prefers-reduced-motion` for animation.
+- Keep `@media (forced-colors: active)` minimal. The browser already maps text, borders, links, native
+  disabled controls and gradients to system colours. Add a rule only where something would vanish or appear
+  wrongly: a shape or state shown only by `box-shadow` or `background-color`, or a `transparent` border or
+  outline (it turns visible). Never design a new look for it (no extra borders, dashes or hover styles).
 - Never hardcode hex colors, spacing, radii or shadows — always `var(--token-name)`.
 
 ### Accessibility
