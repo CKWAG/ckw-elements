@@ -1,0 +1,84 @@
+import { Meta, Canvas, Controls, Story } from '@storybook/addon-docs/blocks';
+import { DesignReference } from '../storybook/DesignReference';
+import { figmaReferences } from '../storybook/figmaLinks';
+import * as AccordionStories from './Accordion.stories';
+import * as AccordionPlayground from './Accordion.playground.stories';
+
+<Meta title="Components/Accordion" />
+
+<div className="sb-unstyled">
+  <div className="docs-page-title">Accordion</div>
+  <div className="docs-description">
+    An Accordion hides details until they are needed, for example the questions of the home profile.
+    Each item shows an optional icon, a title and the current value; opening it reveals the input.
+  </div>
+</div>
+
+<div className="sb-unstyled">
+  <DesignReference reference={figmaReferences.accordion} />
+</div>
+
+<div className="sb-unstyled">
+  <div className="docs-section" style={{ marginTop: '48px' }}>
+    <div className="docs-section-title">Playground</div>
+  </div>
+</div>
+
+<div style={{ marginTop: '24px' }}>
+  <Canvas of={AccordionPlayground.Playground} />
+</div>
+
+<div style={{ marginTop: '16px' }}>
+  <Controls of={AccordionPlayground.Playground} />
+</div>
+
+<div className="sb-unstyled">
+  <div className="docs-section">
+    <div className="docs-section-title">Single</div>
+    <div className="docs-subsection-description">
+      The default: one item is open at a time, so opening an item closes the other one. A second
+      click closes the open item.
+    </div>
+  </div>
+</div>
+
+<div style={{ marginTop: '24px' }}>
+  <Story of={AccordionStories.Single} />
+</div>
+
+<div className="sb-unstyled">
+  <div className="docs-section">
+    <div className="docs-section-title">Multiple</div>
+    <div className="docs-subsection-description">
+      Use <code>type="multiple"</code> when people need to compare sections.
+    </div>
+  </div>
+</div>
+
+<div style={{ marginTop: '24px' }}>
+  <Story of={AccordionStories.Multiple} />
+</div>
+
+<div className="sb-unstyled">
+  <div className="docs-section">
+    <div className="docs-section-title">Options</div>
+    <div className="docs-subsection-description">
+      Icon and summary are optional. Long titles wrap, and a disabled item cannot be opened.
+    </div>
+  </div>
+</div>
+
+<div style={{ marginTop: '24px' }}>
+  <Story of={AccordionStories.Options} />
+</div>
+
+<div className="sb-unstyled">
+  <div className="docs-section">
+    <div className="docs-section-title">Accessibility</div>
+    <div className="docs-subsection-description">
+      Each header is a button inside a heading (<code>h3</code> by default, set{' '}
+      <code>headingLevel</code> to fit the page). Enter and Space toggle it, arrow keys move between
+      headers. The content of a closed item is not rendered, so keep form values in your state.
+    </div>
+  </div>
+</div>

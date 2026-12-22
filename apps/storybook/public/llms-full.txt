@@ -76,6 +76,24 @@ import rawTokens from '@ckwag/elements-tokens/tokens.json';
 
 All prop values are lowercase in code. Figma shows the same values in Title Case (`Variant=Primary` maps to `variant="primary"`). Components forward native HTML attributes where noted.
 
+### Accordion and AccordionItem
+
+```tsx
+<Accordion>
+  <AccordionItem value="home" icon={<IconHouse />} title="Haustyp" summary={home}>
+    <RadioGroup label="Wie wohnen Sie?" options={homeTypes} value={home} onValueChange={setHome} />
+  </AccordionItem>
+</Accordion>
+```
+
+- Collapsible sections. `type="single"` (default): one item open at a time, opening one closes the other;
+  `type="multiple"`: any number open
+- `value` / `defaultValue` / `onValueChange`: a string for `single` (`''` = all closed), a string array for `multiple`
+- `AccordionItem`: `value` (id, required), `title`, `summary` (current value), `icon`, `disabled`,
+  `headingLevel` (`h2`–`h6`, default `h3`)
+- Content of a closed item is not rendered: keep form values in state
+- Built on the Radix Accordion; Enter/Space toggle, arrow keys move between headers
+
 ### Button
 
 ```tsx
@@ -365,6 +383,7 @@ Use these deployed prompt files when an AI agent needs CKW-specific behavior:
 Use the CKW Design System file as the design source of truth:
 
 - Design system file: https://www.figma.com/design/wGx1Y74QZIsy40UATyN6bI/%F0%9F%92%A0-CKW-Elements-%C2%B7-Design-System
+- Accordion: https://www.figma.com/design/wGx1Y74QZIsy40UATyN6bI/%F0%9F%92%A0-CKW-Elements-%C2%B7-Design-System?node-id=2909-856&m=dev
 - Button: https://www.figma.com/design/wGx1Y74QZIsy40UATyN6bI/%F0%9F%92%A0-CKW-Elements-%C2%B7-Design-System?node-id=825-3416&m=dev
 - Badge: https://www.figma.com/design/wGx1Y74QZIsy40UATyN6bI/%F0%9F%92%A0-CKW-Elements-%C2%B7-Design-System?node-id=2330-461&m=dev
 - Input Field: https://www.figma.com/design/wGx1Y74QZIsy40UATyN6bI/%F0%9F%92%A0-CKW-Elements-%C2%B7-Design-System?node-id=100-443&m=dev

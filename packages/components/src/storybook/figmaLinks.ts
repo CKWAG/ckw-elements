@@ -54,6 +54,13 @@ export const figmaReferences = {
     scope: 'component-node',
     note: 'Exact Badge component source in the CKW Elements Figma design system.',
   },
+  accordion: {
+    componentName: 'Accordion',
+    url: getFigmaNodeUrl('2909:856'),
+    nodeId: '2909:856',
+    scope: 'component-node',
+    note: 'Exact Accordion and Accordion Item component source in the CKW Elements Figma design system.',
+  },
   card: {
     componentName: 'Card',
     url: getFigmaNodeUrl('2390:142'),
