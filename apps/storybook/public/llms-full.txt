@@ -226,6 +226,28 @@ All prop values are lowercase in code. Figma shows the same values in Title Case
   `infoLabel` (defaults to "Weitere Informationen")
 - Native radios in `role="radiogroup"`; ref and native `div` props go to the group element
 
+### ChoicePillGroup
+
+```tsx
+<ChoicePillGroup
+  label="Wohnen Sie zur Miete oder im Wohneigentum?"
+  name="wohnform"
+  options={[
+    { value: 'miete', label: 'Miete' },
+    { value: 'eigentum', label: 'Wohneigentum' },
+  ]}
+  onValueChange={setWohnform}
+/>
+```
+
+- One choice from two to about four short answers, shown as pills that wrap on narrow screens
+- `options`: array of `{ value, label, disabled }`
+- `value` / `defaultValue`: controlled or uncontrolled selection; `onValueChange`: `(value: string) => void`
+- `name` (auto-generated when omitted), `required`
+- `label` (required), `description`, `errorText`, `optional`, `disabled`, `showInfo`, `onInfoClick`,
+  `infoLabel` (defaults to "Weitere Informationen")
+- Native radios in `role="radiogroup"`; ref and native `div` props go to the group element
+
 ### InlineMessage
 
 ```tsx

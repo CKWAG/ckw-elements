@@ -1,0 +1,127 @@
+/**
+ * Choice Pill Group Styles
+ *
+ * Uses only semantic design tokens from @ckwag/elements-tokens.
+ * The native radio is invisible and covers the pill; the pill is the span behind it.
+ * - Selected: background-active with a 2px interactive-text border.
+ * - The 2px border is a 1px border plus 1px inset shadow, so no state changes the size.
+ * - Error only colours unselected pills.
+ */
+
+.ckw-choice-pill-group .ckw-choice-group__options {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+}
+
+.ckw-choice-pill {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+}
+
+.ckw-choice-pill__input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.ckw-choice-pill__label {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* 44px touch target: label-m line (20px) + 2 × spacing-s */
+  padding: calc(var(--spacing-s) - var(--border-weight-s)) var(--spacing-l);
+  border: var(--border-weight-s) solid var(--border-medium);
+  border-radius: var(--border-radius-full);
+  background-color: var(--background-card);
+  color: var(--text-primary);
+  font-family: var(--font-family-brand), sans-serif;
+  font-size: var(--label-m-size);
+  line-height: var(--label-m-height);
+  font-weight: var(--label-m-weight);
+  text-align: center;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+/* Hover */
+.ckw-choice-pill__input:hover:not(:checked):not(:disabled) + .ckw-choice-pill__label,
+.ckw-choice-pill-group--state-hover
+  .ckw-choice-pill__input:not(:checked):not(:disabled)
+  + .ckw-choice-pill__label {
+  border-color: var(--border-hover);
+}
+
+/* Selected */
+.ckw-choice-pill__input:checked + .ckw-choice-pill__label {
+  border-color: var(--interactive-text);
+  box-shadow: inset 0 0 0 var(--border-weight-s) var(--interactive-text);
+  background-color: var(--background-active);
+  color: var(--interactive-text);
+}
+
+/* Focus (the second selector is docs-only, on the checked pill) */
+.ckw-choice-pill__input:focus-visible + .ckw-choice-pill__label,
+.ckw-choice-pill-group--state-focus .ckw-choice-pill__input:checked + .ckw-choice-pill__label {
+  outline: var(--border-weight-m) solid var(--border-active);
+  outline-offset: 2px;
+}
+
+/* Error */
+.ckw-choice-pill--error
+  .ckw-choice-pill__input:not(:checked):not(:disabled)
+  + .ckw-choice-pill__label {
+  border-color: var(--status-error-border);
+}
+
+/* Disabled */
+.ckw-choice-pill__input:disabled {
+  cursor: not-allowed;
+}
+
+.ckw-choice-pill__input:disabled + .ckw-choice-pill__label {
+  border-color: var(--border-light);
+  background-color: var(--background-control);
+  color: var(--text-tertiary);
+}
+
+.ckw-choice-pill__input:disabled:checked + .ckw-choice-pill__label {
+  border-color: var(--border-medium);
+  box-shadow: inset 0 0 0 var(--border-weight-s) var(--border-medium);
+}
+
+/* Forced colors removes backgrounds and shadows: show the selection in system colours. */
+@media (forced-colors: active) {
+  .ckw-choice-pill__input:checked + .ckw-choice-pill__label {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    box-shadow: none;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+
+  .ckw-choice-pill__input:disabled + .ckw-choice-pill__label {
+    border-color: GrayText;
+    color: GrayText;
+  }
+
+  .ckw-choice-pill__input:disabled:checked + .ckw-choice-pill__label {
+    background-color: GrayText;
+    color: Canvas;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ckw-choice-pill__label {
+    transition: none;
+  }
+}
