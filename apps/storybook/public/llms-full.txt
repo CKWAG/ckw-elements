@@ -88,7 +88,7 @@ All prop values are lowercase in code. Figma shows the same values in Title Case
 ```
 
 - `variant`: `primary` (default), `secondary`, `tertiary`
-- `size`: `large` (default), `medium`, `small`
+- `size`: `large` (default), `medium`, `small`, `xsmall` (32px, no minimum width; dense desktop layouts such as table rows)
 - `fullWidth`: boolean
 - `leadingIcon`, `trailingIcon`: React node
 - `loading`: boolean; shows a spinner, sets `aria-busy`, and blocks interaction

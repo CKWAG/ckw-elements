@@ -3,7 +3,7 @@ import { LoadingSpinner } from '../LoadingSpinner/LoadingSpinner.js';
 import './Button.css';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'tertiary';
-export type ButtonSize = 'large' | 'medium' | 'small';
+export type ButtonSize = 'large' | 'medium' | 'small' | 'xsmall';
 
 export interface ButtonProps extends Omit<React.ComponentProps<'button'>, 'ref'> {
   /** The visible button label. */
@@ -37,8 +37,8 @@ export interface ButtonProps extends Omit<React.ComponentProps<'button'>, 'ref'>
 /**
  * Primary UI component for user interaction.
  *
- * Supports three visual variants (Primary, Secondary, Tertiary), three sizes
- * (Large, Medium, Small), and optional leading/trailing icons. All styling
+ * Supports three visual variants (Primary, Secondary, Tertiary), four sizes
+ * (Large, Medium, Small, XSmall), and optional leading/trailing icons. All styling
  * uses semantic design tokens — no hardcoded colors.
  */
 export const Button = React.forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps>(

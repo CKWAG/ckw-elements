@@ -35,9 +35,9 @@ const meta = {
     size: {
       name: 'Size',
       control: { type: 'inline-radio' },
-      options: ['large', 'medium', 'small'],
+      options: ['large', 'medium', 'small', 'xsmall'],
       description:
-        'Button size. Large uses label-l typography (18/22), Medium and Small use label-m (16/20).',
+        'Button size. Large uses label-l typography (18/22), Medium, Small and XSmall use label-m (16/20).',
       table: { category: 'General', defaultValue: { summary: 'large' } },
     },
     fullWidth: {
