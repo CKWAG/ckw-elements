@@ -27,7 +27,21 @@ const actionsPosition = instance.getEnum('Actions Position', { Bottom: 'bottom',
 // Desktop/Mobile variants document both layouts.
 const statusProp = status && status !== 'info' ? ` status="${status}"` : '';
 const titleProp = title ? ` title="${title}"` : '';
-const iconProp = showIcon ? '' : ' showIcon={false}';
+// The Figma default is the placeholder icon, which stands for the status icon the component
+// renders by itself. Only a swapped icon is written out.
+const icon = showIcon ? instance.getInstanceSwap('Icon') : undefined;
+const swappedIcon =
+  icon &&
+  icon.type === 'INSTANCE' &&
+  icon.hasCodeConnect() &&
+  icon.codeConnectId() !== 'icon-placeholder'
+    ? icon
+    : undefined;
+const iconProp = !showIcon
+  ? ' showIcon={false}'
+  : swappedIcon
+    ? figma.code` icon={${swappedIcon.executeTemplate().example}}`
+    : '';
 const dismissProp = dismissible ? ' dismissible' : '';
 const positionProp = showActions && actionsPosition === 'end' ? ' actionsPosition="end"' : '';
 
