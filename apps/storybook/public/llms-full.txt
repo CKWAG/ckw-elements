@@ -152,6 +152,20 @@ All prop values are lowercase in code. Figma shows the same values in Title Case
 - `formatCounter`: `(current, total) => string`, defaults to `Schritt 2 von 3`; `completedLabel` defaults to
   `erledigt`; `aria-label` defaults to `Fortschritt`
 
+### Pagination
+
+```tsx
+<Pagination pageCount={53} page={page} onPageChange={setPage} />
+```
+
+- Page navigation for long lists (`<nav>` + list, `aria-current="page"`); renders nothing for fewer than 2 pages
+- `page` + `onPageChange` (controlled) or `defaultPage` (uncontrolled), pages start at 1
+- `getPageHref`: `(page) => string`; pages and arrows become links. For client-side routing call
+  `event.preventDefault()` in `onPageChange: (page, event) => void`
+- `breakpoint`: `auto` (default, mobile below 768px viewport width), `desktop` (up to 7 places), `mobile`
+  (arrows and page count)
+- `formatStatus`, `formatPageLabel`, `previousLabel`, `nextLabel` and `aria-label` default to German texts
+
 ### Textarea
 
 ```tsx

@@ -37,6 +37,7 @@ import {
   PasswordInput,
   SegmentedControl,
   Stepper,
+  Pagination,
   Select,
   Textarea,
   TextLink,

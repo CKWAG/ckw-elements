@@ -1,0 +1,89 @@
+import { Meta, Canvas, Controls, Story } from '@storybook/addon-docs/blocks';
+import { DesignReference } from '../storybook/DesignReference';
+import { figmaReferences } from '../storybook/figmaLinks';
+import * as PaginationStories from './Pagination.stories';
+import * as PaginationPlayground from './Pagination.playground.stories';
+
+<Meta title="Components/Pagination" />
+
+<div className="sb-unstyled">
+  <div className="docs-page-title">Pagination</div>
+  <div className="docs-description">
+    Pagination splits a long list into pages, for example invoices or documents. For switching
+    between views use a Segmented Control, for the steps of a form a Stepper.
+  </div>
+</div>
+
+<div className="sb-unstyled">
+  <DesignReference reference={figmaReferences.pagination} />
+</div>
+
+<div className="sb-unstyled">
+  <div className="docs-section" style={{ marginTop: '48px' }}>
+    <div className="docs-section-title">Playground</div>
+    <div className="docs-subsection-description">
+      Use the controls below to configure page count and breakpoint.
+    </div>
+  </div>
+</div>
+
+<div style={{ marginTop: '24px' }}>
+  <Canvas of={PaginationPlayground.Playground} />
+</div>
+
+<div style={{ marginTop: '16px' }}>
+  <Controls of={PaginationPlayground.Playground} />
+</div>
+
+<div className="sb-unstyled">
+  <div className="docs-section">
+    <div className="docs-section-title">Positions</div>
+    <div className="docs-subsection-description">
+      Desktop always shows 7 places (first, last, current page and neighbours), so the arrows never
+      move while paging. Up to 7 pages there are no gaps. With one page nothing is rendered.
+    </div>
+  </div>
+</div>
+
+<div style={{ marginTop: '24px' }}>
+  <Story of={PaginationStories.Positions} />
+</div>
+
+<div className="sb-unstyled">
+  <div className="docs-section">
+    <div className="docs-section-title">Mobile</div>
+    <div className="docs-subsection-description">
+      Below 768px viewport width only the arrows and the page count are shown, like
+      <code>breakpoint="mobile"</code>.
+    </div>
+  </div>
+</div>
+
+<div style={{ marginTop: '24px' }}>
+  <Story of={PaginationStories.Mobile} />
+</div>
+
+<div className="sb-unstyled">
+  <div className="docs-section">
+    <div className="docs-section-title">Links</div>
+    <div className="docs-subsection-description">
+      With <code>getPageHref</code> pages and arrows are links. For client-side routing call
+      <code>event.preventDefault()</code> in <code>onPageChange</code> and navigate with your
+      router.
+    </div>
+  </div>
+</div>
+
+<div style={{ marginTop: '24px' }}>
+  <Story of={PaginationStories.Links} />
+</div>
+
+<div className="sb-unstyled">
+  <div className="docs-section">
+    <div className="docs-section-title">Accessibility</div>
+    <div className="docs-subsection-description">
+      A <code>&lt;nav&gt;</code> with a list; the current page has <code>aria-current="page"</code>.
+      On the first and last page the arrow is <code>aria-disabled</code> and keeps the focus.
+    </div>
+  </div>
+</div>

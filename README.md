@@ -94,6 +94,7 @@ import {
   PasswordInput,
   SegmentedControl,
   Stepper,
+  Pagination,
 } from '@ckwag/elements';
 
 export function Example() {

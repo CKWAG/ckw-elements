@@ -1,0 +1,150 @@
+/**
+ * Pagination Styles
+ *
+ * Uses only semantic design tokens from @ckwag/elements-tokens.
+ * Desktop: arrows and up to 7 places. Mobile: arrows and page count.
+ * `auto` follows the viewport with the same 767px breakpoint as Stepper.
+ */
+
+.ckw-pagination {
+  font-family: var(--font-family-brand), sans-serif;
+  color: var(--text-primary);
+}
+
+.ckw-pagination__list {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ckw-pagination__control,
+.ckw-pagination__ellipsis {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--spacing-3xl);
+  height: var(--spacing-3xl);
+  font-size: var(--label-m-size);
+  line-height: var(--label-m-height);
+  font-weight: var(--label-m-weight);
+  font-variant-numeric: tabular-nums;
+}
+
+.ckw-pagination__control {
+  margin: 0;
+  padding: 0 var(--spacing-2xs);
+  border: none;
+  border-radius: var(--border-radius-full);
+  background: none;
+  color: var(--text-primary);
+  font-family: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.ckw-pagination__ellipsis {
+  color: var(--text-secondary);
+}
+
+.ckw-pagination__arrow {
+  color: var(--interactive-text);
+}
+
+.ckw-pagination__arrow > svg {
+  width: 20px;
+  height: 20px;
+}
+
+.ckw-pagination__control:hover:not([aria-disabled='true'], [aria-current='page']),
+.ckw-pagination--state-hover .ckw-pagination__item:first-of-type .ckw-pagination__control {
+  background-color: var(--background-hover-medium);
+}
+
+.ckw-pagination__control[aria-current='page'] {
+  border: var(--border-weight-m) solid var(--interactive-text);
+  background-color: var(--background-active);
+  color: var(--interactive-text);
+}
+
+.ckw-pagination__control:focus-visible,
+.ckw-pagination--state-focus .ckw-pagination__item:first-of-type .ckw-pagination__control {
+  outline: var(--border-weight-m) solid var(--border-active);
+  outline-offset: 2px;
+}
+
+.ckw-pagination__control[aria-disabled='true'] {
+  color: var(--text-secondary);
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ============================================
+   Mobile
+   ============================================ */
+
+.ckw-pagination__status {
+  display: none;
+  font-size: var(--label-m-size);
+  line-height: var(--label-m-height);
+  font-weight: var(--label-m-weight);
+  text-align: center;
+}
+
+.ckw-pagination--breakpoint-mobile .ckw-pagination__list {
+  justify-content: space-between;
+}
+
+.ckw-pagination--breakpoint-mobile .ckw-pagination__item {
+  display: none;
+}
+
+.ckw-pagination--breakpoint-mobile .ckw-pagination__status {
+  display: block;
+}
+
+.ckw-pagination--breakpoint-mobile .ckw-pagination__arrow {
+  width: 44px;
+  height: 44px;
+  border: var(--border-weight-s) solid var(--border-light);
+  background-color: var(--background-input);
+}
+
+@media (max-width: 767px) {
+  .ckw-pagination--breakpoint-auto .ckw-pagination__list {
+    justify-content: space-between;
+  }
+
+  .ckw-pagination--breakpoint-auto .ckw-pagination__item {
+    display: none;
+  }
+
+  .ckw-pagination--breakpoint-auto .ckw-pagination__status {
+    display: block;
+  }
+
+  .ckw-pagination--breakpoint-auto .ckw-pagination__arrow {
+    width: 44px;
+    height: 44px;
+    border: var(--border-weight-s) solid var(--border-light);
+    background-color: var(--background-input);
+  }
+}
+
+/* A disabled link or aria-disabled button is not greyed by the browser in forced colors. */
+@media (forced-colors: active) {
+  .ckw-pagination__control[aria-disabled='true'] {
+    color: GrayText;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ckw-pagination__control {
+    transition: none;
+  }
+}
