@@ -58,3 +58,5 @@ export { LoadingSpinner } from './LoadingSpinner/index.js';
 export type { LoadingSpinnerProps, LoadingSpinnerVariant } from './LoadingSpinner/index.js';
 export { Textarea } from './Textarea/index.js';
 export type { TextareaProps } from './Textarea/index.js';
+export { Stepper } from './Stepper/index.js';
+export type { StepperBreakpoint, StepperProps, StepperStep } from './Stepper/index.js';

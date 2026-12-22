@@ -103,6 +103,13 @@ export const figmaReferences = {
     scope: 'component-node',
     note: 'Exact Segmented Control component source in the CKW Elements Figma design system.',
   },
+  stepper: {
+    componentName: 'Stepper',
+    url: getFigmaNodeUrl('2887:552'),
+    nodeId: '2887:552',
+    scope: 'component-node',
+    note: 'Exact Stepper component source in the CKW Elements Figma design system.',
+  },
   textarea: {
     componentName: 'Textarea',
     url: getFigmaNodeUrl('2859:766'),
