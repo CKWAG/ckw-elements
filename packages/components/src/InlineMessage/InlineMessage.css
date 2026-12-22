@@ -244,6 +244,11 @@
   align-items: flex-start;
 }
 
+/* Basis 0 keeps long text next to the icon; only the actions wrap onto their own row. */
+.ckw-inline-message--actions-end.ckw-inline-message--breakpoint-mobile .ckw-inline-message__text {
+  flex-basis: 0;
+}
+
 .ckw-inline-message--actions-end.ckw-inline-message--breakpoint-mobile
   .ckw-inline-message__actions {
   flex: 1 0 100%;
@@ -261,6 +266,11 @@
     .ckw-inline-message__content {
     flex-wrap: wrap;
     align-items: flex-start;
+  }
+
+  .ckw-inline-message--actions-end:not(.ckw-inline-message--breakpoint-desktop)
+    .ckw-inline-message__text {
+    flex-basis: 0;
   }
 
   .ckw-inline-message--actions-end:not(.ckw-inline-message--breakpoint-desktop)
