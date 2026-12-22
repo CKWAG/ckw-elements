@@ -18,6 +18,9 @@
 import StyleDictionary from 'style-dictionary';
 import { copyFileSync, readFileSync, writeFileSync } from 'node:fs';
 import config from './style-dictionary.config.mjs';
+import { assertValidTokens } from './validate-tokens.mjs';
+
+assertValidTokens(JSON.parse(readFileSync('tokens.json', 'utf8')));
 
 const sd = new StyleDictionary(config);
 

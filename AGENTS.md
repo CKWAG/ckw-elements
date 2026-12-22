@@ -24,6 +24,7 @@ Fix the stale doc in the same pull request (see [Keeping Docs in Sync](#keeping-
 | Token pipeline (transform + build)            | `pnpm tokens:sync` (root shortcut)                                                         |
 | Token transform only                          | `pnpm --filter @ckwag/elements-tokens run tokens:transform`                                |
 | Token build only (from existing tokens.json)  | `pnpm --filter @ckwag/elements-tokens run build`                                           |
+| Test token validation                         | `pnpm --filter @ckwag/elements-tokens run test`                                            |
 | Check component CSS vars exist as tokens      | `pnpm tokens:check` (after the token build)                                                |
 | Build icons                                   | `pnpm --filter @ckwag/elements-icons run build`                                            |
 | Build components (also builds icons)          | `pnpm --filter @ckwag/elements run build`                                                  |

@@ -67,6 +67,9 @@ jobs:
       - name: Typecheck
         run: pnpm typecheck
 
+      - name: Test token validation
+        run: pnpm --filter @ckwag/elements-tokens run test
+
       - name: Build packages
         run: |
           pnpm --filter @ckwag/elements-tokens run build

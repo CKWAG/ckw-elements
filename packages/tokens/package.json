@@ -27,6 +27,7 @@
     "tokens:build": "node build-tokens.mjs",
     "tokens:sync": "node transform-tokens.mjs && node build-tokens.mjs",
     "build": "node build-tokens.mjs",
+    "test": "node --test validate-tokens.test.mjs",
     "prepack": "pnpm run build"
   },
   "files": [
