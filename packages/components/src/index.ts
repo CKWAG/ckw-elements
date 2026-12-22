@@ -1,4 +1,12 @@
 // @ckwag/elements — public exports
+export { Accordion, AccordionItem } from './Accordion/index.js';
+export type {
+  AccordionHeadingLevel,
+  AccordionItemProps,
+  AccordionMultipleProps,
+  AccordionProps,
+  AccordionSingleProps,
+} from './Accordion/index.js';
 export { Button } from './Button/index.js';
 export type { ButtonProps, ButtonSize, ButtonVariant } from './Button/index.js';
 export {

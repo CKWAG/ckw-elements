@@ -1,0 +1,168 @@
+/**
+ * Accordion Styles
+ *
+ * Uses only semantic design tokens from @ckwag/elements-tokens.
+ * Separate white cards (shadow-xs). Hover is the same open and closed: the header row is tinted
+ * edge to edge, clipped by the card radius. Focus ring 2px border-active inside the header.
+ */
+
+.ckw-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.ckw-accordion__item {
+  overflow: hidden;
+  border-radius: var(--border-radius-m);
+  background-color: var(--background-card);
+  box-shadow: var(--shadow-xs);
+  color: var(--text-primary);
+  font-family: var(--font-family-brand), sans-serif;
+  font-size: var(--body-m-size);
+  line-height: var(--body-m-height);
+  font-weight: var(--body-m-weight);
+}
+
+.ckw-accordion__heading {
+  margin: 0;
+  font: inherit;
+}
+
+.ckw-accordion__trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  width: 100%;
+  padding: var(--spacing-s) var(--spacing-s) var(--spacing-s) var(--spacing-m);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.ckw-accordion__trigger:hover:not(:disabled) {
+  background-color: var(--background-hover-light);
+}
+
+.ckw-accordion__trigger:focus-visible {
+  border-radius: var(--border-radius-m);
+  outline: var(--border-weight-m) solid var(--border-active);
+  outline-offset: calc(-1 * var(--border-weight-m));
+}
+
+.ckw-accordion__trigger:disabled {
+  color: var(--text-tertiary);
+  cursor: not-allowed;
+}
+
+.ckw-accordion__icon,
+.ckw-accordion__chevron {
+  display: flex;
+  flex: 0 0 auto;
+}
+
+.ckw-accordion__icon > svg,
+.ckw-accordion__chevron > svg {
+  width: var(--spacing-xl);
+  height: var(--spacing-xl);
+}
+
+.ckw-accordion__chevron {
+  padding: var(--spacing-2xs);
+  color: var(--text-secondary);
+}
+
+.ckw-accordion__chevron > svg {
+  transition: transform 200ms ease;
+}
+
+.ckw-accordion__trigger[data-state='open'] .ckw-accordion__chevron > svg {
+  transform: rotate(180deg);
+}
+
+.ckw-accordion__text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--spacing-xs);
+  min-width: 0;
+}
+
+.ckw-accordion__title {
+  font-size: var(--body-m-emphasized-size);
+  line-height: var(--body-m-emphasized-height);
+  font-weight: var(--body-m-emphasized-weight);
+}
+
+.ckw-accordion__summary {
+  color: var(--text-secondary);
+}
+
+.ckw-accordion__trigger:disabled .ckw-accordion__summary,
+.ckw-accordion__trigger:disabled .ckw-accordion__chevron {
+  color: var(--text-tertiary);
+}
+
+.ckw-accordion__content {
+  overflow: hidden;
+}
+
+.ckw-accordion__content[data-state='open'] {
+  animation: ckw-accordion-open 200ms ease;
+}
+
+.ckw-accordion__content[data-state='closed'] {
+  animation: ckw-accordion-close 200ms ease;
+}
+
+.ckw-accordion__content[data-disabled] {
+  color: var(--text-tertiary);
+}
+
+.ckw-accordion__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-s);
+  padding: var(--spacing-xs) var(--spacing-m) var(--spacing-m);
+}
+
+@keyframes ckw-accordion-open {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes ckw-accordion-close {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ckw-accordion__trigger,
+  .ckw-accordion__chevron > svg {
+    transition: none;
+  }
+
+  .ckw-accordion__content[data-state] {
+    animation: none;
+  }
+}
+
+/* The card edge is only a shadow, which forced colours remove. */
+@media (forced-colors: active) {
+  .ckw-accordion__item {
+    border: var(--border-weight-s) solid CanvasText;
+  }
+}

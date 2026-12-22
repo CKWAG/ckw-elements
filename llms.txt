@@ -29,6 +29,8 @@ CKW Elements is CKW's React design system. Use it through package imports, not c
 import React from 'react';
 import { IconSearch } from '@ckwag/elements-icons';
 import {
+  Accordion,
+  AccordionItem,
   Badge,
   Button,
   InlineMessage,
