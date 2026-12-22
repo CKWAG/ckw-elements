@@ -149,7 +149,14 @@ export const Open: Story = {
     a11y: { config: { rules: [{ id: 'aria-hidden-focus', enabled: false }] } },
   },
   render: () => (
-    <div style={{ ...fieldWidth, height: '280px' }}>
+    <div
+      style={{
+        ...fieldWidth,
+        height: '280px',
+        // Room for the focus ring: Chromatic crops snapshots to the story's own box.
+        padding: 'var(--spacing-2xs)',
+      }}
+    >
       <Select label="Vertrag" options={contracts} defaultValue="kreuzmatt" defaultOpen />
     </div>
   ),

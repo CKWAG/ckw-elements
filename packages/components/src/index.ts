@@ -54,3 +54,5 @@ export { TextLink } from './TextLink/index.js';
 export type { TextLinkProps, TextLinkSize, TextLinkVariant } from './TextLink/index.js';
 export { LoadingSpinner } from './LoadingSpinner/index.js';
 export type { LoadingSpinnerProps, LoadingSpinnerVariant } from './LoadingSpinner/index.js';
+export { Textarea } from './Textarea/index.js';
+export type { TextareaProps } from './Textarea/index.js';

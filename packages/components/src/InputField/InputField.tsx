@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { IconInformation, IconWarningCircle } from '@ckwag/elements-icons';
+import { IconInformation, IconWarningCircleFilled } from '@ckwag/elements-icons';
 import './InputField.css';
 
 export type InputFieldState = 'default' | 'hover' | 'active' | 'error' | 'disabled';
@@ -159,7 +159,7 @@ export const InputField = React.forwardRef<HTMLInputElement, InputFieldProps>(fu
       {hasError && (
         <div className="ckw-input-field__error" id={errorId}>
           <span className="ckw-input-field__error-icon" aria-hidden="true">
-            <IconWarningCircle size={16} />
+            <IconWarningCircleFilled size={16} />
           </span>
           <span className="ckw-input-field__error-text">{errorText}</span>
         </div>

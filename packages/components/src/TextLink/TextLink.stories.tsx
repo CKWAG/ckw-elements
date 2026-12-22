@@ -104,7 +104,13 @@ export const Sizes: Story = {
 /** Hover darkens the colour and underlines (standalone) or thickens the underline (inline). */
 export const States: Story = {
   render: () => (
-    <div style={sectionStyle}>
+    <div
+      style={{
+        ...sectionStyle,
+        // Room for the focus ring: Chromatic crops snapshots to the story's own box.
+        padding: 'var(--spacing-2xs)',
+      }}
+    >
       {(['default', 'hover', 'focus'] as const).map((state) => {
         const stateClass =
           state === 'hover'

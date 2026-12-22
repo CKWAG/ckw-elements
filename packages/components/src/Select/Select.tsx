@@ -6,7 +6,7 @@ import {
   IconCheck,
   IconChevronDown,
   IconInformation,
-  IconWarningCircle,
+  IconWarningCircleFilled,
 } from '@ckwag/elements-icons';
 import '../InputField/InputField.css';
 import './Select.css';
@@ -246,7 +246,7 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(function 
       {hasError && (
         <div className="ckw-input-field__error" id={errorId}>
           <span className="ckw-input-field__error-icon" aria-hidden="true">
-            <IconWarningCircle size={16} />
+            <IconWarningCircleFilled size={16} />
           </span>
           <span className="ckw-input-field__error-text">{errorText}</span>
         </div>

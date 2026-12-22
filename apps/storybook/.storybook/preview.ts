@@ -67,6 +67,8 @@ const preview: Preview = {
             ['Docs', 'Playground', '*'],
             'Text Link',
             ['Docs', 'Playground', '*'],
+            'Textarea',
+            ['Docs', 'Playground', '*'],
             '*',
             ['Docs', 'Playground', '*'],
           ],

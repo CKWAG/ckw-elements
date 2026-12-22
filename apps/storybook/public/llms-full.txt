@@ -132,6 +132,17 @@ All prop values are lowercase in code. Figma shows the same values in Title Case
 - `id`: auto-generated when omitted and wired to the label
 - Accepts native `<input>` props (`value`, `onChange`, `disabled`, `name`, `required`, ...) and forwards its ref
 
+### Textarea
+
+```tsx
+<Textarea label="Remarks" optional showCounter maxLength={500} />
+```
+
+- Native `<textarea>` props plus `label`, `optional`, `description`, `errorText`, `showInfo`, `onInfoClick`,
+  `infoLabel` (same as InputField)
+- `showCounter`: character count; shows the limit when `maxLength` is set
+- `rows` defaults to 4; grows with its content where `field-sizing` is supported and resizes vertically
+
 ### PasswordInput
 
 ```tsx
@@ -315,6 +326,7 @@ Use the CKW Design System file as the design source of truth:
 - Button: https://www.figma.com/design/wGx1Y74QZIsy40UATyN6bI/%F0%9F%92%A0-CKW-Elements-%C2%B7-Design-System?node-id=825-3416&m=dev
 - Badge: https://www.figma.com/design/wGx1Y74QZIsy40UATyN6bI/%F0%9F%92%A0-CKW-Elements-%C2%B7-Design-System?node-id=2330-461&m=dev
 - Input Field: https://www.figma.com/design/wGx1Y74QZIsy40UATyN6bI/%F0%9F%92%A0-CKW-Elements-%C2%B7-Design-System?node-id=100-443&m=dev
+- Textarea: https://www.figma.com/design/wGx1Y74QZIsy40UATyN6bI/%F0%9F%92%A0-CKW-Elements-%C2%B7-Design-System?node-id=2859-766&m=dev
 - Password Input: https://www.figma.com/design/wGx1Y74QZIsy40UATyN6bI/%F0%9F%92%A0-CKW-Elements-%C2%B7-Design-System?node-id=2338-183&m=dev
 - Select: https://www.figma.com/design/wGx1Y74QZIsy40UATyN6bI/%F0%9F%92%A0-CKW-Elements-%C2%B7-Design-System?node-id=1510-369&m=dev
 - Inline Message: https://www.figma.com/design/wGx1Y74QZIsy40UATyN6bI/%F0%9F%92%A0-CKW-Elements-%C2%B7-Design-System?node-id=695-342&m=dev

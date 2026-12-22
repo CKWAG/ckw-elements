@@ -1,0 +1,64 @@
+/**
+ * Textarea Component Styles
+ *
+ * Extends InputField.css (label, description, error, border and focus states).
+ * The native <textarea> carries the padding, so its resize handle sits in the
+ * corner of the field.
+ */
+
+.ckw-textarea .ckw-input-field__inner {
+  position: relative;
+  flex-direction: column;
+  align-items: stretch;
+  height: auto;
+  padding: 0;
+}
+
+.ckw-textarea .ckw-textarea__control {
+  flex: none;
+  width: auto;
+  min-height: calc(120px - 2 * var(--border-weight-s) - var(--spacing-3xs));
+  /* The margin keeps the native resize handle clear of the rounded border */
+  margin: 0 var(--spacing-3xs) var(--spacing-3xs) 0;
+  padding: var(--spacing-s) var(--spacing-m);
+  resize: vertical;
+  overflow: auto;
+  white-space: pre-wrap;
+  field-sizing: content;
+}
+
+.ckw-textarea.ckw-input-field--disabled .ckw-textarea__control {
+  resize: none;
+}
+
+/* Room below the text for the counter */
+.ckw-textarea--has-counter .ckw-textarea__control {
+  padding-bottom: calc(var(--spacing-s) + var(--caption-height) + var(--spacing-2xs));
+}
+
+.ckw-textarea__counter {
+  position: absolute;
+  right: var(--spacing-m);
+  bottom: var(--spacing-s);
+  font-family: var(--font-family-brand), sans-serif;
+  font-size: var(--caption-size);
+  line-height: var(--caption-height);
+  font-weight: var(--caption-weight);
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.ckw-textarea.ckw-input-field--disabled .ckw-textarea__counter {
+  color: var(--text-tertiary);
+}
+
+/* Spoken form of the counter, visually hidden */
+.ckw-textarea__counter-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

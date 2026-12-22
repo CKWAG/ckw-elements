@@ -52,3 +52,5 @@ export type {
 } from '../SegmentedControl/index.js';
 export { TextLink } from '../TextLink/index.js';
 export type { TextLinkProps, TextLinkSize, TextLinkVariant } from '../TextLink/index.js';
+export { Textarea } from '../Textarea/index.js';
+export type { TextareaProps } from '../Textarea/index.js';

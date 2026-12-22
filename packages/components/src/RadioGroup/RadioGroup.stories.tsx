@@ -32,6 +32,8 @@ const groupsStyle: React.CSSProperties = {
   display: 'flex',
   flexWrap: 'wrap',
   gap: '48px',
+  // Room for the focus ring: Chromatic crops snapshots to the story's own box.
+  padding: 'var(--spacing-2xs)',
 };
 
 /** Basic group; Tab moves into the group, the arrow keys move and select. */
