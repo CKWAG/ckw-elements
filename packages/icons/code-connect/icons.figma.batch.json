@@ -434,6 +434,14 @@
       "component": "IconCloudy"
     },
     {
+      "url": "https://www.figma.com/design/wGx1Y74QZIsy40UATyN6bI/CKW-Elements?node-id=2229-402",
+      "name": "IconCodeHand",
+      "id": "icon-code-hand",
+      "importPath": "@ckwag/elements-icons",
+      "source": "packages/icons/src/index.tsx",
+      "component": "IconCodeHand"
+    },
+    {
       "url": "https://www.figma.com/design/wGx1Y74QZIsy40UATyN6bI/CKW-Elements?node-id=326-6453",
       "name": "IconCoins",
       "id": "icon-coins",
@@ -506,6 +514,14 @@
       "component": "IconFile"
     },
     {
+      "url": "https://www.figma.com/design/wGx1Y74QZIsy40UATyN6bI/CKW-Elements?node-id=2226-401",
+      "name": "IconFileCode",
+      "id": "icon-file-code",
+      "importPath": "@ckwag/elements-icons",
+      "source": "packages/icons/src/index.tsx",
+      "component": "IconFileCode"
+    },
+    {
       "url": "https://www.figma.com/design/wGx1Y74QZIsy40UATyN6bI/CKW-Elements?node-id=492-107",
       "name": "IconFileDownload",
       "id": "icon-file-download",
@@ -528,6 +544,14 @@
       "importPath": "@ckwag/elements-icons",
       "source": "packages/icons/src/index.tsx",
       "component": "IconGraphAscend"
+    },
+    {
+      "url": "https://www.figma.com/design/wGx1Y74QZIsy40UATyN6bI/CKW-Elements?node-id=2825-430",
+      "name": "IconGrid",
+      "id": "icon-grid",
+      "importPath": "@ckwag/elements-icons",
+      "source": "packages/icons/src/index.tsx",
+      "component": "IconGrid"
     },
     {
       "url": "https://www.figma.com/design/wGx1Y74QZIsy40UATyN6bI/CKW-Elements?node-id=535-984",
@@ -730,6 +754,14 @@
       "component": "IconMeter"
     },
     {
+      "url": "https://www.figma.com/design/wGx1Y74QZIsy40UATyN6bI/CKW-Elements?node-id=2391-1822",
+      "name": "IconMinus",
+      "id": "icon-minus",
+      "importPath": "@ckwag/elements-icons",
+      "source": "packages/icons/src/index.tsx",
+      "component": "IconMinus"
+    },
+    {
       "url": "https://www.figma.com/design/wGx1Y74QZIsy40UATyN6bI/CKW-Elements?node-id=492-754",
       "name": "IconMinusCircle",
       "id": "icon-minus-circle",
@@ -922,6 +954,14 @@
       "component": "IconRedoArrow"
     },
     {
+      "url": "https://www.figma.com/design/wGx1Y74QZIsy40UATyN6bI/CKW-Elements?node-id=2825-420",
+      "name": "IconRows",
+      "id": "icon-rows",
+      "importPath": "@ckwag/elements-icons",
+      "source": "packages/icons/src/index.tsx",
+      "component": "IconRows"
+    },
+    {
       "url": "https://www.figma.com/design/wGx1Y74QZIsy40UATyN6bI/CKW-Elements?node-id=533-569",
       "name": "IconRuler",
       "id": "icon-ruler",
@@ -976,6 +1016,22 @@
       "importPath": "@ckwag/elements-icons",
       "source": "packages/icons/src/index.tsx",
       "component": "IconSolarPanel"
+    },
+    {
+      "url": "https://www.figma.com/design/wGx1Y74QZIsy40UATyN6bI/CKW-Elements?node-id=2853-803",
+      "name": "IconSparkle",
+      "id": "icon-sparkle",
+      "importPath": "@ckwag/elements-icons",
+      "source": "packages/icons/src/index.tsx",
+      "component": "IconSparkle"
+    },
+    {
+      "url": "https://www.figma.com/design/wGx1Y74QZIsy40UATyN6bI/CKW-Elements?node-id=2856-802",
+      "name": "IconSparkleFilled",
+      "id": "icon-sparkle-filled",
+      "importPath": "@ckwag/elements-icons",
+      "source": "packages/icons/src/index.tsx",
+      "component": "IconSparkleFilled"
     },
     {
       "url": "https://www.figma.com/design/wGx1Y74QZIsy40UATyN6bI/CKW-Elements?node-id=537-577",

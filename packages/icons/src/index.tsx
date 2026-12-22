@@ -55,6 +55,7 @@ export const iconNames = [
   'close',
   'close-circle-filled',
   'cloudy',
+  'code-hand',
   'coins',
   'coins-filled',
   'copy',
@@ -64,9 +65,11 @@ export const iconNames = [
   'external-link',
   'faq',
   'file',
+  'file-code',
   'file-download',
   'file-upload',
   'graph-ascend',
+  'grid',
   'heart',
   'heater',
   'high-voltage-pole',
@@ -92,6 +95,7 @@ export const iconNames = [
   'menu',
   'message',
   'meter',
+  'minus',
   'minus-circle',
   'more-horizontal',
   'more-vertical',
@@ -116,6 +120,7 @@ export const iconNames = [
   'question-filled',
   'reactive-energy',
   'redo-arrow',
+  'rows',
   'ruler',
   'search',
   'security',
@@ -123,6 +128,8 @@ export const iconNames = [
   'shopping-cart',
   'snowflake',
   'solar-panel',
+  'sparkle',
+  'sparkle-filled',
   'standard-badge',
   'swap',
   'table',
@@ -239,6 +246,7 @@ export const iconMetadata = [
   { name: 'close', componentName: 'IconClose', figmaNodeId: '491:824' },
   { name: 'close-circle-filled', componentName: 'IconCloseCircleFilled', figmaNodeId: '491:838' },
   { name: 'cloudy', componentName: 'IconCloudy', figmaNodeId: '491:842' },
+  { name: 'code-hand', componentName: 'IconCodeHand', figmaNodeId: '2229:402' },
   { name: 'coins', componentName: 'IconCoins', figmaNodeId: '326:6453' },
   { name: 'coins-filled', componentName: 'IconCoinsFilled', figmaNodeId: '2077:447' },
   { name: 'copy', componentName: 'IconCopy', figmaNodeId: '2177:526' },
@@ -248,9 +256,11 @@ export const iconMetadata = [
   { name: 'external-link', componentName: 'IconExternalLink', figmaNodeId: '492:461' },
   { name: 'faq', componentName: 'IconFaq', figmaNodeId: '537:573' },
   { name: 'file', componentName: 'IconFile', figmaNodeId: '492:104' },
+  { name: 'file-code', componentName: 'IconFileCode', figmaNodeId: '2226:401' },
   { name: 'file-download', componentName: 'IconFileDownload', figmaNodeId: '492:107' },
   { name: 'file-upload', componentName: 'IconFileUpload', figmaNodeId: '492:110' },
   { name: 'graph-ascend', componentName: 'IconGraphAscend', figmaNodeId: '492:168' },
+  { name: 'grid', componentName: 'IconGrid', figmaNodeId: '2825:430' },
   { name: 'heart', componentName: 'IconHeart', figmaNodeId: '535:984' },
   { name: 'heater', componentName: 'IconHeater', figmaNodeId: '492:182' },
   { name: 'high-voltage-pole', componentName: 'IconHighVoltagePole', figmaNodeId: '495:146' },
@@ -276,6 +286,7 @@ export const iconMetadata = [
   { name: 'menu', componentName: 'IconMenu', figmaNodeId: '2177:572' },
   { name: 'message', componentName: 'IconMessage', figmaNodeId: '492:750' },
   { name: 'meter', componentName: 'IconMeter', figmaNodeId: '537:559' },
+  { name: 'minus', componentName: 'IconMinus', figmaNodeId: '2391:1822' },
   { name: 'minus-circle', componentName: 'IconMinusCircle', figmaNodeId: '492:754' },
   { name: 'more-horizontal', componentName: 'IconMoreHorizontal', figmaNodeId: '2177:584' },
   { name: 'more-vertical', componentName: 'IconMoreVertical', figmaNodeId: '2177:596' },
@@ -300,6 +311,7 @@ export const iconMetadata = [
   { name: 'question-filled', componentName: 'IconQuestionFilled', figmaNodeId: '535:956' },
   { name: 'reactive-energy', componentName: 'IconReactiveEnergy', figmaNodeId: '324:5958' },
   { name: 'redo-arrow', componentName: 'IconRedoArrow', figmaNodeId: '533:565' },
+  { name: 'rows', componentName: 'IconRows', figmaNodeId: '2825:420' },
   { name: 'ruler', componentName: 'IconRuler', figmaNodeId: '533:569' },
   { name: 'search', componentName: 'IconSearch', figmaNodeId: '533:615' },
   { name: 'security', componentName: 'IconSecurity', figmaNodeId: '533:619' },
@@ -307,6 +319,8 @@ export const iconMetadata = [
   { name: 'shopping-cart', componentName: 'IconShoppingCart', figmaNodeId: '533:637' },
   { name: 'snowflake', componentName: 'IconSnowflake', figmaNodeId: '533:651' },
   { name: 'solar-panel', componentName: 'IconSolarPanel', figmaNodeId: '1316:686' },
+  { name: 'sparkle', componentName: 'IconSparkle', figmaNodeId: '2853:803' },
+  { name: 'sparkle-filled', componentName: 'IconSparkleFilled', figmaNodeId: '2856:802' },
   { name: 'standard-badge', componentName: 'IconStandardBadge', figmaNodeId: '537:577' },
   { name: 'swap', componentName: 'IconSwap', figmaNodeId: '534:665' },
   { name: 'table', componentName: 'IconTable', figmaNodeId: '535:1012' },
@@ -1625,6 +1639,28 @@ export function IconCloudy({ title, size = 24, ...props }: IconProps) {
   );
 }
 
+/** Renders the code hand icon from the CKW Elements Figma icon set. */
+export function IconCodeHand({ title, size = 24, ...props }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      focusable="false"
+      {...getAccessibilityProps(title)}
+      {...props}
+    >
+      {title && <title>{title}</title>}
+      <path
+        d="M10.1364 12.8333C11.0832 12.8334 11.9493 13.3684 12.3728 14.2152L13.3485 16.1667H17.9326C19.2582 16.1668 20.3333 17.2418 20.3333 18.5674C20.3332 19.7553 19.4638 20.7648 18.2891 20.9412L11.2903 21.9911C11.1821 22.0072 11.0711 22.0013 10.9648 21.9748L2 19.7336V18.0164L11.2058 20.3178L18.0417 19.2925C18.4006 19.2385 18.6665 18.9304 18.6667 18.5674C18.6667 18.1623 18.3378 17.8335 17.9326 17.8333H8.66667V16.1667H11.4848L10.8818 14.9606C10.7407 14.6785 10.4518 14.5001 10.1364 14.5H2V12.8333H10.1364ZM13.1564 10.3333H11.3994L14.1769 2H15.9339L13.1564 10.3333ZM10.0892 3.42253L7.34505 6.16667L10.0892 8.91081L8.91081 10.0892L5.57748 6.75586C5.25203 6.43043 5.25203 5.90291 5.57748 5.57748L8.91081 2.24414L10.0892 3.42253ZM21.7558 5.57748C22.0813 5.90291 22.0813 6.43043 21.7558 6.75586L18.4225 10.0892L17.2442 8.91081L19.9883 6.16667L17.2442 3.42253L18.4225 2.24414L21.7558 5.57748Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
 /** Renders the coins icon from the CKW Elements Figma icon set. */
 export function IconCoins({ title, size = 24, ...props }: IconProps) {
   return (
@@ -1833,6 +1869,30 @@ export function IconFile({ title, size = 24, ...props }: IconProps) {
   );
 }
 
+/** Renders the file code icon from the CKW Elements Figma icon set. */
+export function IconFileCode({ title, size = 24, ...props }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      focusable="false"
+      {...getAccessibilityProps(title)}
+      {...props}
+    >
+      {title && <title>{title}</title>}
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M4.49996 2C4.03973 2 3.66663 2.3731 3.66663 2.83333V21.1667C3.66663 21.6269 4.03973 22 4.49996 22H20.3333C20.7935 22 21.1666 21.6269 21.1666 21.1667V7.83333C21.1666 7.61232 21.0788 7.40036 20.9225 7.24407L15.9225 2.24408C15.7663 2.0878 15.5543 2 15.3333 2H4.49996ZM5.33329 20.3333V3.66667H14.5V8.66667H19.5V20.3333H5.33329ZM8.07737 13.9108L10.5774 11.4108L11.7559 12.5892L9.84513 14.5L11.7559 16.4108L10.5774 17.5892L8.07737 15.0892C7.75193 14.7638 7.75193 14.2362 8.07737 13.9108ZM13.0774 12.5892L14.9881 14.5L13.0774 16.4108L14.2559 17.5892L16.7559 15.0892C17.0813 14.7638 17.0813 14.2362 16.7559 13.9108L14.2559 11.4108L13.0774 12.5892Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
 /** Renders the file download icon from the CKW Elements Figma icon set. */
 export function IconFileDownload({ title, size = 24, ...props }: IconProps) {
   return (
@@ -1893,6 +1953,28 @@ export function IconGraphAscend({ title, size = 24, ...props }: IconProps) {
       {title && <title>{title}</title>}
       <path
         d="M21.1667 5.3335C21.6269 5.3335 22 5.7066 22 6.16683V11.1668H20.3333V8.17855L14.2558 14.256C13.9587 14.5532 13.4865 14.5824 13.1547 14.3244L9.98502 11.8594L3.42252 18.4227L2.24414 17.2443L9.32748 10.161L9.38525 10.1081C9.68317 9.86111 10.1176 9.8508 10.4286 10.0926L13.5975 12.5568L19.1549 7.00016H16.1667V5.3335H21.1667Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
+/** Renders the grid icon from the CKW Elements Figma icon set. */
+export function IconGrid({ title, size = 24, ...props }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      focusable="false"
+      {...getAccessibilityProps(title)}
+      {...props}
+    >
+      {title && <title>{title}</title>}
+      <path
+        d="M10.3334 12.8335C10.7936 12.8335 11.1667 13.2066 11.1667 13.6668V20.3335C11.1667 20.7937 10.7936 21.1668 10.3334 21.1668H3.66671C3.20647 21.1668 2.83337 20.7937 2.83337 20.3335V13.6668C2.83337 13.2066 3.20647 12.8335 3.66671 12.8335H10.3334ZM20.3334 12.8335C20.7936 12.8335 21.1667 13.2066 21.1667 13.6668V20.3335C21.1667 20.7937 20.7936 21.1668 20.3334 21.1668H13.6667C13.2065 21.1668 12.8334 20.7937 12.8334 20.3335V13.6668C12.8334 13.2066 13.2065 12.8335 13.6667 12.8335H20.3334ZM4.50004 19.5002H9.50004V14.5002H4.50004V19.5002ZM14.5 19.5002H19.5V14.5002H14.5V19.5002ZM10.3334 2.8335C10.7936 2.8335 11.1667 3.2066 11.1667 3.66683V10.3335C11.1667 10.7937 10.7936 11.1668 10.3334 11.1668H3.66671C3.20647 11.1668 2.83337 10.7937 2.83337 10.3335V3.66683C2.83337 3.2066 3.20647 2.8335 3.66671 2.8335H10.3334ZM20.3334 2.8335C20.7936 2.8335 21.1667 3.2066 21.1667 3.66683V10.3335C21.1667 10.7937 20.7936 11.1668 20.3334 11.1668H13.6667C13.2065 11.1668 12.8334 10.7937 12.8334 10.3335V3.66683C12.8334 3.2066 13.2065 2.8335 13.6667 2.8335H20.3334ZM4.50004 9.50016H9.50004V4.50016H4.50004V9.50016ZM14.5 9.50016H19.5V4.50016H14.5V9.50016Z"
         fill="currentColor"
       />
     </svg>
@@ -2465,6 +2547,25 @@ export function IconMeter({ title, size = 24, ...props }: IconProps) {
         d="M17 3.66699C17.442 3.66699 17.8659 3.84271 18.1785 4.15528C18.491 4.46783 18.6667 4.89163 18.6667 5.33366V18.667C18.6667 19.109 18.491 19.5328 18.1785 19.8454C17.8659 20.1579 17.442 20.3337 17 20.3337H7.00004C6.55802 20.3337 6.13422 20.1579 5.82166 19.8454C5.50909 19.5328 5.33337 19.109 5.33337 18.667V5.33366C5.33337 4.89163 5.50909 4.46783 5.82166 4.15528C6.13422 3.84271 6.55802 3.66699 7.00004 3.66699H17ZM7.00004 18.667H17V5.33366H7.00004V18.667ZM9.37634 13.0241C9.83308 12.8349 10.336 12.7852 10.8209 12.8817C11.3058 12.9782 11.7513 13.2164 12.101 13.5661C12.4506 13.9157 12.6889 14.3612 12.7854 14.8462C12.8818 15.3311 12.8321 15.834 12.643 16.2907C12.4537 16.7472 12.1335 17.1375 11.7225 17.4121C11.3114 17.6868 10.8278 17.8337 10.3334 17.8337C9.67033 17.8337 9.03464 17.5701 8.5658 17.1012C8.09696 16.6324 7.83337 15.9967 7.83337 15.3337C7.83337 14.8392 7.98022 14.3557 8.25492 13.9445C8.52956 13.5336 8.91977 13.2133 9.37634 13.0241ZM14.5 16.167C14.9603 16.167 15.3334 16.5401 15.3334 17.0003C15.3334 17.4606 14.9603 17.8337 14.5 17.8337C14.0398 17.8337 13.6667 17.4606 13.6667 17.0003C13.6667 16.5401 14.0398 16.167 14.5 16.167ZM10.3334 14.5003C10.1124 14.5003 9.90046 14.5882 9.74418 14.7445C9.5879 14.9007 9.50004 15.1127 9.50004 15.3337C9.50004 15.4985 9.54926 15.6597 9.64083 15.7967C9.73237 15.9337 9.86222 16.0405 10.0144 16.1035C10.1666 16.1666 10.3345 16.1829 10.4961 16.1507C10.6577 16.1185 10.806 16.0393 10.9225 15.9228C11.039 15.8063 11.1182 15.658 11.1505 15.4964C11.1826 15.3347 11.1663 15.1669 11.1032 15.0147C11.0402 14.8625 10.9334 14.7327 10.7965 14.6411C10.6594 14.5496 10.4982 14.5003 10.3334 14.5003ZM14.5 13.667C14.9603 13.667 15.3334 14.0401 15.3334 14.5003C15.3334 14.9606 14.9603 15.3337 14.5 15.3337C14.0398 15.3337 13.6667 14.9606 13.6667 14.5003C13.6667 14.0401 14.0398 13.667 14.5 13.667ZM15.3334 6.16699C15.5544 6.16699 15.7663 6.25485 15.9225 6.41113C16.0789 6.56741 16.1667 6.77931 16.1667 7.00033V11.167C16.1667 11.388 16.0789 11.5999 15.9225 11.7562C15.7663 11.9125 15.5544 12.0003 15.3334 12.0003H8.66671C8.44569 12.0003 8.23379 11.9125 8.07752 11.7562C7.92123 11.5999 7.83337 11.388 7.83337 11.167V7.00033C7.83337 6.77931 7.92123 6.56741 8.07752 6.41113C8.23379 6.25485 8.44569 6.16699 8.66671 6.16699H15.3334ZM9.50004 10.3337H10.8436L10.3733 8.93067L11.9569 8.40251L12.6006 10.3337H14.5V7.83366H9.50004V10.3337Z"
         fill="currentColor"
       />
+    </svg>
+  );
+}
+
+/** Renders the minus icon from the CKW Elements Figma icon set. */
+export function IconMinus({ title, size = 24, ...props }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      focusable="false"
+      {...getAccessibilityProps(title)}
+      {...props}
+    >
+      {title && <title>{title}</title>}
+      <path d="M21.1667 11.167V12.8337H2.83337V11.167H21.1667Z" fill="currentColor" />
     </svg>
   );
 }
@@ -3047,6 +3148,28 @@ export function IconRedoArrow({ title, size = 24, ...props }: IconProps) {
   );
 }
 
+/** Renders the rows icon from the CKW Elements Figma icon set. */
+export function IconRows({ title, size = 24, ...props }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      focusable="false"
+      {...getAccessibilityProps(title)}
+      {...props}
+    >
+      {title && <title>{title}</title>}
+      <path
+        d="M19.5 16.1667C19.9602 16.1667 20.3333 16.5398 20.3333 17V21.1667C20.3333 21.6269 19.9602 22 19.5 22H4.49996C4.03973 22 3.66663 21.6269 3.66663 21.1667V17C3.66663 16.5398 4.03973 16.1667 4.49996 16.1667H19.5ZM5.33329 20.3333H18.6666V17.8333H5.33329V20.3333ZM19.5 9.08333C19.9602 9.08333 20.3333 9.45642 20.3333 9.91667V14.0833C20.3333 14.5436 19.9602 14.9167 19.5 14.9167H4.49996C4.03973 14.9167 3.66663 14.5436 3.66663 14.0833V9.91667C3.66663 9.45642 4.03973 9.08333 4.49996 9.08333H19.5ZM5.33329 13.25H18.6666V10.75H5.33329V13.25ZM19.5 2C19.9602 2 20.3333 2.3731 20.3333 2.83333V7C20.3333 7.46023 19.9602 7.83333 19.5 7.83333H4.49996C4.03973 7.83333 3.66663 7.46023 3.66663 7V2.83333C3.66663 2.3731 4.03973 2 4.49996 2H19.5ZM5.33329 6.16667H18.6666V3.66667H5.33329V6.16667Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
 /** Renders the ruler icon from the CKW Elements Figma icon set. */
 export function IconRuler({ title, size = 24, ...props }: IconProps) {
   return (
@@ -3201,6 +3324,58 @@ export function IconSolarPanel({ title, size = 24, ...props }: IconProps) {
       {title && <title>{title}</title>}
       <path
         d="M20.8099 11.2899C20.7299 10.7999 20.63 10.2499 20.52 9.56992C20.43 9.07992 20.3599 8.58992 20.2999 8.06992C20.09 6.57992 19.8899 5.32992 19.74 4.40992C19.6999 4.13992 19.62 3.68992 19.26 3.34992C19 3.09992 18.62 2.94992 18.19 2.91992H5.84995C5.54995 2.93992 5.10995 3.02992 4.77995 3.33992C4.37995 3.70992 4.29995 4.20992 4.24995 4.50992C4.07995 5.61992 3.89995 6.81992 3.71995 8.06992C3.69995 8.22992 3.66995 8.41992 3.63995 8.64992C3.59995 8.91992 3.54995 9.22992 3.49995 9.56992C3.38995 10.2299 3.28995 10.7799 3.20995 11.2599C3.05995 12.1199 2.95995 12.6999 2.94995 13.1399V13.3099C2.98995 13.7499 3.20995 14.1599 3.55995 14.4599C3.70995 14.5499 3.88995 14.6299 4.09995 14.7099C4.41995 14.8199 4.68995 14.8399 4.86995 14.8499H11.17V19.3999H4.82995V21.0699H19.25V19.3999H12.84V14.8399H19.29C19.73 14.7799 20.09 14.6599 20.36 14.4899C20.39 14.4899 20.4 14.4699 20.41 14.4599L20.44 14.4399C20.83 14.1099 21.0599 13.6399 21.0599 13.1299V12.8999C21.0299 12.4899 20.9399 11.9799 20.8099 11.2799V11.2899ZM10.8 4.60992H13.22L13.51 8.00992H10.5L10.8 4.60992ZM8.36995 13.1899H4.63995L5.16995 9.67992H8.68995L8.36995 13.1899ZM8.82995 8.00992H5.40995L5.91995 4.60992H9.12995L8.82995 8.00992ZM10.04 13.1899L10.36 9.67992H13.66L13.97 13.1899H10.04ZM14.89 4.60992H18.09L18.6 8.00992H15.19L14.89 4.60992ZM15.65 13.1899L15.34 9.67992H18.85L19.3799 13.1899H15.65Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
+/** Renders the sparkle icon from the CKW Elements Figma icon set. */
+export function IconSparkle({ title, size = 24, ...props }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      focusable="false"
+      {...getAccessibilityProps(title)}
+      {...props}
+    >
+      {title && <title>{title}</title>}
+      <path
+        d="M10 6C10.4056 6 10.7523 6.29171 10.8213 6.69141C11.1588 8.6479 11.8522 10.0866 12.8828 11.1172C13.9134 12.1478 15.3521 12.8412 17.3086 13.1787C17.7083 13.2477 18 13.5944 18 14C18 14.4056 17.7083 14.7523 17.3086 14.8213C15.3521 15.1588 13.9134 15.8522 12.8828 16.8828C11.8522 17.9134 11.1588 19.3521 10.8213 21.3086C10.7523 21.7083 10.4056 22 10 22C9.59441 22 9.24765 21.7083 9.17871 21.3086C8.84125 19.3521 8.1478 17.9134 7.11719 16.8828C6.08657 15.8522 4.6479 15.1588 2.69141 14.8213C2.29171 14.7523 2 14.4056 2 14C2 13.5944 2.29172 13.2477 2.69141 13.1787C4.6479 12.8412 6.08657 12.1478 7.11719 11.1172C8.1478 10.0866 8.84125 8.6479 9.17871 6.69141C9.24765 6.29172 9.59441 6 10 6ZM10 9.77344C9.57162 10.7393 9.00924 11.5826 8.2959 12.2959C7.58256 13.0092 6.73931 13.5716 5.77344 14C6.73931 14.4284 7.58256 14.9908 8.2959 15.7041C9.00904 16.4172 9.57166 17.2601 10 18.2256C10.4283 17.2601 10.991 16.4172 11.7041 15.7041C12.4172 14.991 13.2601 14.4283 14.2256 14C13.2601 13.5717 12.4172 13.009 11.7041 12.2959C10.9908 11.5826 10.4284 10.7393 10 9.77344Z"
+        fill="currentColor"
+      />
+      <path
+        d="M17.5 2C17.9056 2 18.2523 2.29174 18.3213 2.69141C18.4838 3.63291 18.8096 4.2842 19.2627 4.7373C19.7158 5.19041 20.3671 5.51624 21.3086 5.67871C21.7083 5.74767 22 6.09443 22 6.5C22 6.90557 21.7083 7.25233 21.3086 7.32129C20.3671 7.48376 19.7158 7.80959 19.2627 8.2627C18.8096 8.7158 18.4838 9.36709 18.3213 10.3086C18.2523 10.7083 17.9056 11 17.5 11C17.0944 11 16.7477 10.7083 16.6787 10.3086C16.5162 9.36709 16.1904 8.7158 15.7373 8.2627C15.2842 7.80959 14.6329 7.48376 13.6914 7.32129C13.2917 7.25233 13 6.90557 13 6.5C13 6.09443 13.2917 5.74767 13.6914 5.67871C14.6329 5.51624 15.2842 5.19041 15.7373 4.7373C16.1904 4.2842 16.5162 3.63292 16.6787 2.69141C16.7477 2.29174 17.0944 2 17.5 2ZM17.5 5.19043C17.3304 5.4517 17.1373 5.69472 16.916 5.91602C16.6947 6.13731 16.4517 6.33036 16.1904 6.5C16.4517 6.66964 16.6947 6.86269 16.916 7.08398C17.1371 7.30508 17.3305 7.54759 17.5 7.80859C17.6695 7.54759 17.8629 7.30508 18.084 7.08398C18.3051 6.86289 18.5476 6.66953 18.8086 6.5C18.5476 6.33047 18.3051 6.13711 18.084 5.91602C17.8627 5.69472 17.6696 5.4517 17.5 5.19043Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
+/** Renders the sparkle filled icon from the CKW Elements Figma icon set. */
+export function IconSparkleFilled({ title, size = 24, ...props }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      focusable="false"
+      {...getAccessibilityProps(title)}
+      {...props}
+    >
+      {title && <title>{title}</title>}
+      <path
+        d="M10 6C10.4056 6 10.7523 6.29171 10.8213 6.69141C11.1588 8.6479 11.8522 10.0866 12.8828 11.1172C13.9134 12.1478 15.3521 12.8412 17.3086 13.1787C17.7083 13.2477 18 13.5944 18 14C18 14.4056 17.7083 14.7523 17.3086 14.8213C15.3521 15.1588 13.9134 15.8522 12.8828 16.8828C11.8522 17.9134 11.1588 19.3521 10.8213 21.3086C10.7523 21.7083 10.4056 22 10 22C9.59441 22 9.24765 21.7083 9.17871 21.3086C8.84125 19.3521 8.1478 17.9134 7.11719 16.8828C6.08657 15.8522 4.6479 15.1588 2.69141 14.8213C2.29171 14.7523 2 14.4056 2 14C2 13.5944 2.29172 13.2477 2.69141 13.1787C4.6479 12.8412 6.08657 12.1478 7.11719 11.1172C8.1478 10.0866 8.84125 8.6479 9.17871 6.69141C9.24765 6.29172 9.59441 6 10 6Z"
+        fill="currentColor"
+      />
+      <path
+        d="M17.5 2C17.9056 2 18.2523 2.29174 18.3213 2.69141C18.4838 3.63291 18.8096 4.2842 19.2627 4.7373C19.7158 5.19041 20.3671 5.51624 21.3086 5.67871C21.7083 5.74767 22 6.09443 22 6.5C22 6.90557 21.7083 7.25233 21.3086 7.32129C20.3671 7.48376 19.7158 7.80959 19.2627 8.2627C18.8096 8.7158 18.4838 9.36709 18.3213 10.3086C18.2523 10.7083 17.9056 11 17.5 11C17.0944 11 16.7477 10.7083 16.6787 10.3086C16.5162 9.36709 16.1904 8.7158 15.7373 8.2627C15.2842 7.80959 14.6329 7.48376 13.6914 7.32129C13.2917 7.25233 13 6.90557 13 6.5C13 6.09443 13.2917 5.74767 13.6914 5.67871C14.6329 5.51624 15.2842 5.19041 15.7373 4.7373C16.1904 4.2842 16.5162 3.63292 16.6787 2.69141C16.7477 2.29174 17.0944 2 17.5 2Z"
         fill="currentColor"
       />
     </svg>
@@ -3628,6 +3803,7 @@ export const iconComponents = {
   close: IconClose,
   'close-circle-filled': IconCloseCircleFilled,
   cloudy: IconCloudy,
+  'code-hand': IconCodeHand,
   coins: IconCoins,
   'coins-filled': IconCoinsFilled,
   copy: IconCopy,
@@ -3637,9 +3813,11 @@ export const iconComponents = {
   'external-link': IconExternalLink,
   faq: IconFaq,
   file: IconFile,
+  'file-code': IconFileCode,
   'file-download': IconFileDownload,
   'file-upload': IconFileUpload,
   'graph-ascend': IconGraphAscend,
+  grid: IconGrid,
   heart: IconHeart,
   heater: IconHeater,
   'high-voltage-pole': IconHighVoltagePole,
@@ -3665,6 +3843,7 @@ export const iconComponents = {
   menu: IconMenu,
   message: IconMessage,
   meter: IconMeter,
+  minus: IconMinus,
   'minus-circle': IconMinusCircle,
   'more-horizontal': IconMoreHorizontal,
   'more-vertical': IconMoreVertical,
@@ -3689,6 +3868,7 @@ export const iconComponents = {
   'question-filled': IconQuestionFilled,
   'reactive-energy': IconReactiveEnergy,
   'redo-arrow': IconRedoArrow,
+  rows: IconRows,
   ruler: IconRuler,
   search: IconSearch,
   security: IconSecurity,
@@ -3696,6 +3876,8 @@ export const iconComponents = {
   'shopping-cart': IconShoppingCart,
   snowflake: IconSnowflake,
   'solar-panel': IconSolarPanel,
+  sparkle: IconSparkle,
+  'sparkle-filled': IconSparkleFilled,
   'standard-badge': IconStandardBadge,
   swap: IconSwap,
   table: IconTable,
