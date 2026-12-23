@@ -105,7 +105,7 @@ All prop values are lowercase in code. Figma shows the same values in Title Case
 </Button>
 ```
 
-- `variant`: `primary` (default), `secondary`, `tertiary`
+- `variant`: `primary` (default), `secondary`, `tertiary`, `destructive` (for actions that delete something)
 - `size`: `large` (default), `medium`, `small`, `xsmall` (32px, no minimum width; dense desktop layouts such as table rows)
 - `fullWidth`: boolean
 - `leadingIcon`, `trailingIcon`: React node
@@ -113,6 +113,66 @@ All prop values are lowercase in code. Figma shows the same values in Title Case
 - `href`, `target`, `rel`: render as a link with button styling; `rel` defaults to `noopener noreferrer` for `target="_blank"`
 - `type`: native button type, defaults to `button`
 - Accepts native `<button>` props and forwards its ref
+
+### Dialog
+
+```tsx
+<Dialog
+  trigger={<Button>Zählerstand erfassen</Button>}
+  title="Zählerstand"
+  actions={
+    <>
+      <Button type="submit" form="reading-form">
+        Speichern
+      </Button>
+      <DialogClose>
+        <Button variant="secondary">Abbrechen</Button>
+      </DialogClose>
+    </>
+  }
+>
+  <form id="reading-form" onSubmit={save}>
+    <InputField label="Zählerstand" suffix="kWh" />
+  </form>
+</Dialog>
+```
+
+- Modal window for content and forms: centred card, full screen on phones (below 768px width or up to 500px height). For a short question use
+  AlertDialog, for a success or error result InlineMessage. Web only (native: iOS Sheet, Android Bottom sheet)
+- `open` + `onOpenChange` (controlled) or `defaultOpen`; `trigger`: element that opens it
+- `title` (required), `description`, `showClose` (default `true`), `closeLabel` (default `Schliessen`)
+- `actions`: footer buttons, primary first; wrap dismissing buttons in `DialogClose`. `children`: content, scrolls
+- To ask before unsaved input is lost, control `open` and show an AlertDialog from `onOpenChange`
+- iOS: the app needs `viewport-fit=cover` in its viewport meta tag for the safe-area inset
+
+### AlertDialog
+
+```tsx
+<AlertDialog
+  trigger={<Button variant="secondary">Eintrag löschen</Button>}
+  title="Zählerstand löschen?"
+  description="Der Eintrag wird dauerhaft gelöscht."
+  actions={
+    <>
+      <AlertDialogAction>
+        <Button variant="destructive" onClick={remove}>
+          Löschen
+        </Button>
+      </AlertDialogAction>
+      <AlertDialogCancel>
+        <Button variant="secondary">Abbrechen</Button>
+      </AlertDialogCancel>
+    </>
+  }
+/>
+```
+
+- Short question that needs a decision; closes only through its buttons or Escape. Web only (native: iOS Alert,
+  Material Basic dialog)
+- `title` (required), `description`, `actions` (required, confirm first), `trigger`, `open` / `defaultOpen` /
+  `onOpenChange`
+- `AlertDialogAction` and `AlertDialogCancel` close the dialog. `AlertDialogCancel` is required: it receives focus. For an asynchronous action leave the confirm button
+  unwrapped and control `open`
 
 ### Badge
 
@@ -481,6 +541,8 @@ Use the CKW Design System file as the design source of truth:
 - Design system file: https://www.figma.com/design/wGx1Y74QZIsy40UATyN6bI/%F0%9F%92%A0-CKW-Elements-%C2%B7-Design-System
 - Accordion: https://www.figma.com/design/wGx1Y74QZIsy40UATyN6bI/%F0%9F%92%A0-CKW-Elements-%C2%B7-Design-System?node-id=2909-856&m=dev
 - Button: https://www.figma.com/design/wGx1Y74QZIsy40UATyN6bI/%F0%9F%92%A0-CKW-Elements-%C2%B7-Design-System?node-id=825-3416&m=dev
+- Dialog: https://www.figma.com/design/wGx1Y74QZIsy40UATyN6bI/%F0%9F%92%A0-CKW-Elements-%C2%B7-Design-System?node-id=2958-3809&m=dev
+- Alert Dialog: https://www.figma.com/design/wGx1Y74QZIsy40UATyN6bI/%F0%9F%92%A0-CKW-Elements-%C2%B7-Design-System?node-id=2965-1139&m=dev
 - Badge: https://www.figma.com/design/wGx1Y74QZIsy40UATyN6bI/%F0%9F%92%A0-CKW-Elements-%C2%B7-Design-System?node-id=2330-461&m=dev
 - Input Field: https://www.figma.com/design/wGx1Y74QZIsy40UATyN6bI/%F0%9F%92%A0-CKW-Elements-%C2%B7-Design-System?node-id=100-443&m=dev
 - Textarea: https://www.figma.com/design/wGx1Y74QZIsy40UATyN6bI/%F0%9F%92%A0-CKW-Elements-%C2%B7-Design-System?node-id=2859-766&m=dev

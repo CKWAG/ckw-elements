@@ -96,6 +96,8 @@ import {
   Stepper,
   Switch,
   Pagination,
+  Dialog,
+  AlertDialog,
 } from '@ckwag/elements';
 
 export function Example() {

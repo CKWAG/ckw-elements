@@ -22,9 +22,9 @@ const meta = {
     variant: {
       name: 'Variant',
       control: { type: 'inline-radio' },
-      options: ['primary', 'secondary', 'tertiary'],
+      options: ['primary', 'secondary', 'tertiary', 'destructive'],
       description:
-        'Visual style variant. Primary uses gradient background, Secondary is outlined, Tertiary is text-only.',
+        'Visual style variant. Primary uses gradient background, Secondary is outlined, Tertiary is text-only, Destructive is for deleting.',
       table: { category: 'General', defaultValue: { summary: 'Primary' } },
     },
     size: {
@@ -129,13 +129,14 @@ const variantLabels = {
   primary: 'Primary',
   secondary: 'Secondary',
   tertiary: 'Tertiary',
+  destructive: 'Destructive',
 } as const;
 
-/** The three visual variants communicate hierarchy: Primary for the main action, Secondary for alternative actions, Tertiary for low-emphasis actions. */
+/** Primary for the main action, Secondary for alternative actions, Tertiary for low-emphasis actions, Destructive for actions that delete something. */
 export const Variants: Story = {
   render: () => (
     <div style={sectionStyle}>
-      {(['primary', 'secondary', 'tertiary'] as const).map((variant) => (
+      {(['primary', 'secondary', 'tertiary', 'destructive'] as const).map((variant) => (
         <div key={variant} style={rowStyle}>
           <span style={labelStyle}>{variantLabels[variant]}</span>
           <Button variant={variant}>Label</Button>
@@ -185,7 +186,7 @@ export const States: Story = {
         <div style={{ ...labelStyle, textAlign: 'center', minWidth: '0' }}>Focus visible</div>
         <div style={{ ...labelStyle, textAlign: 'center', minWidth: '0' }}>Disabled</div>
 
-        {(['primary', 'secondary', 'tertiary'] as const).map((variant) => (
+        {(['primary', 'secondary', 'tertiary', 'destructive'] as const).map((variant) => (
           <React.Fragment key={variant}>
             <span style={labelStyle}>{variantLabels[variant]}</span>
             <div style={{ display: 'flex', justifyContent: 'center', padding: '8px 0' }}>
@@ -323,7 +324,7 @@ export const AllVariants: Story = {
     };
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: '40px' }}>
-        {(['primary', 'secondary', 'tertiary'] as const).map((variant) => (
+        {(['primary', 'secondary', 'tertiary', 'destructive'] as const).map((variant) => (
           <div key={variant}>
             <div style={headingStyle}>{variantLabels[variant]}</div>
             <div

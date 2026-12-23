@@ -2,7 +2,7 @@ import React from 'react';
 import { LoadingSpinner } from '../LoadingSpinner/LoadingSpinner.js';
 import './Button.css';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'tertiary';
+export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'destructive';
 export type ButtonSize = 'large' | 'medium' | 'small' | 'xsmall';
 
 export interface ButtonProps extends Omit<React.ComponentProps<'button'>, 'ref'> {
@@ -37,7 +37,7 @@ export interface ButtonProps extends Omit<React.ComponentProps<'button'>, 'ref'>
 /**
  * Primary UI component for user interaction.
  *
- * Supports three visual variants (Primary, Secondary, Tertiary), four sizes
+ * Supports four visual variants (Primary, Secondary, Tertiary, Destructive), four sizes
  * (Large, Medium, Small, XSmall), and optional leading/trailing icons. All styling
  * uses semantic design tokens — no hardcoded colors.
  */

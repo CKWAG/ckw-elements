@@ -41,6 +41,8 @@ const preview: Preview = {
           'Components',
           // Components alphabetically, each page as Docs → Playground → examples
           [
+            'Alert Dialog',
+            ['Docs', 'Playground', '*'],
             'Badge',
             ['Docs', 'Playground', '*'],
             'Button',
@@ -48,6 +50,8 @@ const preview: Preview = {
             'Card',
             ['Docs', 'Playground', '*'],
             'Checkbox',
+            ['Docs', 'Playground', '*'],
+            'Dialog',
             ['Docs', 'Playground', '*'],
             'Inline Message',
             ['Docs', 'Playground', '*'],

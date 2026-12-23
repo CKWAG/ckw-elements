@@ -1,0 +1,20 @@
+/**
+ * Alert Dialog Component Styles
+ *
+ * Uses the Dialog shell (Dialog.css). It is narrower and stays a centred card on phones.
+ * The doubled class selectors win over the shared rules whatever the stylesheet order.
+ */
+
+.ckw-dialog.ckw-alert-dialog {
+  --ckw-dialog-width: 480px;
+}
+
+.ckw-alert-dialog .ckw-dialog__title {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 767px), (max-height: 500px) {
+  .ckw-alert-dialog .ckw-dialog__actions {
+    padding-bottom: var(--spacing-xs);
+  }
+}

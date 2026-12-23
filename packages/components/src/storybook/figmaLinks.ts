@@ -145,6 +145,20 @@ export const figmaReferences = {
     scope: 'component-node',
     note: 'Exact Text Link component source in the CKW Elements Figma design system.',
   },
+  dialog: {
+    componentName: 'Dialog',
+    url: getFigmaNodeUrl('2958:3809'),
+    nodeId: '2958:3809',
+    scope: 'component-node',
+    note: 'Exact Dialog component source in the CKW Elements Figma design system.',
+  },
+  alertDialog: {
+    componentName: 'Alert Dialog',
+    url: getFigmaNodeUrl('2965:1139'),
+    nodeId: '2965:1139',
+    scope: 'component-node',
+    note: 'Exact Alert Dialog component source in the CKW Elements Figma design system.',
+  },
   typography: {
     componentName: 'Typography',
     url: getFigmaNodeUrl('4:28'),

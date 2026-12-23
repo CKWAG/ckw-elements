@@ -1,0 +1,110 @@
+import { Meta, Canvas, Controls, Story } from '@storybook/addon-docs/blocks';
+import { DesignReference } from '../storybook/DesignReference';
+import { figmaReferences } from '../storybook/figmaLinks';
+import * as AlertDialogStories from './AlertDialog.stories';
+import * as AlertDialogPlayground from './AlertDialog.playground.stories';
+
+<Meta title="Components/Alert Dialog" />
+
+<div className="sb-unstyled">
+  <div className="docs-page-title">Alert Dialog</div>
+  <div className="docs-description">
+    An Alert Dialog interrupts with a short question that needs a decision. It stays a centred card
+    on every screen size and closes only through its buttons or Escape.
+  </div>
+</div>
+
+<div className="sb-unstyled">
+  <DesignReference reference={figmaReferences.alertDialog} />
+</div>
+
+<div className="sb-unstyled">
+  <div className="docs-section" style={{ marginTop: '48px' }}>
+    <div className="docs-section-title">Playground</div>
+  </div>
+</div>
+
+<div style={{ marginTop: '24px' }}>
+  <Canvas of={AlertDialogPlayground.Playground} />
+</div>
+
+<div style={{ marginTop: '16px' }}>
+  <Controls of={AlertDialogPlayground.Playground} />
+</div>
+
+<div className="sb-unstyled">
+  <div className="docs-section">
+    <div className="docs-section-title">When to use</div>
+    <div className="docs-subsection-description">
+      A short question that needs a decision: <strong>Alert Dialog</strong> (native: Alert on iOS,
+      Material Basic dialog on Android). Content and forms: <strong>Dialog</strong> (iOS Sheet,
+      Android Bottom sheet). The result of an action, success or error:{' '}
+      <strong>Inline Message</strong>. These components are for the web; the iOS and Android apps
+      use the native ones.
+    </div>
+  </div>
+</div>
+
+<div className="sb-unstyled">
+  <div className="docs-section">
+    <div className="docs-section-title">Destructive</div>
+    <div className="docs-subsection-description">
+      Ask the question in the title and name the consequence in the description. In{' '}
+      <code>actions</code> the confirm button comes first, in <code>AlertDialogAction</code>, then
+      "Abbrechen" in <code>AlertDialogCancel</code>. Label the confirm button with the action, not
+      with "OK".
+    </div>
+  </div>
+</div>
+
+<div style={{ marginTop: '24px' }}>
+  <Story of={AlertDialogStories.Destructive} />
+</div>
+
+<div className="sb-unstyled">
+  <div className="docs-section">
+    <div className="docs-section-title">Neutral</div>
+    <div className="docs-subsection-description">
+      Without data loss the confirm button is primary.
+    </div>
+  </div>
+</div>
+
+<div style={{ marginTop: '24px' }}>
+  <Story of={AlertDialogStories.Neutral} />
+</div>
+
+<div className="sb-unstyled">
+  <div className="docs-section">
+    <div className="docs-section-title">Pending</div>
+    <div className="docs-subsection-description">
+      If the action has to finish first, control <code>open</code>, leave the confirm button
+      unwrapped, set <code>loading</code> on it and close the dialog afterwards.
+    </div>
+  </div>
+</div>
+
+<div style={{ marginTop: '24px' }}>
+  <Story of={AlertDialogStories.Pending} />
+</div>
+
+<div className="sb-unstyled">
+  <div className="docs-section">
+    <div className="docs-section-title">iOS Safari</div>
+    <div className="docs-subsection-description">
+      As for the Dialog, set <code>viewport-fit=cover</code> in the app's viewport meta tag so
+      safe-area insets are reported on iOS.
+    </div>
+  </div>
+</div>
+
+<div className="sb-unstyled">
+  <div className="docs-section">
+    <div className="docs-section-title">Accessibility</div>
+    <div className="docs-subsection-description">
+      The role is <code>alertdialog</code>, named by <code>title</code> and described by{' '}
+      <code>description</code>. Focus starts on the cancel button, so Enter does not confirm by
+      accident, and returns to the trigger on close. A click on the backdrop does not close it.
+    </div>
+  </div>
+</div>
