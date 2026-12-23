@@ -51,6 +51,7 @@ import {
   RadioGroup,
   SegmentedControl,
   Stepper,
+  Switch,
   Pagination,
   Select,
   Textarea,

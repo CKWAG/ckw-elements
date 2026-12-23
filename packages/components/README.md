@@ -43,6 +43,7 @@ import {
   PasswordInput,
   SegmentedControl,
   Stepper,
+  Switch,
 } from '@ckwag/elements';
 
 export function Example() {

@@ -124,6 +124,13 @@ export const figmaReferences = {
     scope: 'component-node',
     note: 'Exact Pagination component source in the CKW Elements Figma design system.',
   },
+  switch: {
+    componentName: 'Switch',
+    url: getFigmaNodeUrl('2931:1234'),
+    nodeId: '2931:1234',
+    scope: 'component-node',
+    note: 'Exact Switch component source in the CKW Elements Figma design system.',
+  },
   textarea: {
     componentName: 'Textarea',
     url: getFigmaNodeUrl('2859:766'),
