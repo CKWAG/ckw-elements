@@ -1,0 +1,117 @@
+import { Meta, Canvas, Controls, Story } from '@storybook/addon-docs/blocks';
+import { DesignReference } from '../storybook/DesignReference';
+import { figmaReferences } from '../storybook/figmaLinks';
+import * as DialogStories from './Dialog.stories';
+import * as DialogPlayground from './Dialog.playground.stories';
+
+<Meta title="Components/Dialog" />
+
+<div className="sb-unstyled">
+  <div className="docs-page-title">Dialog</div>
+  <div className="docs-description">
+    A Dialog is a modal window for content and forms. It is a centred card on large screens and
+    fills the screen on phones (below 768 px width or up to 500 px height). The buttons stay visible
+    while only the content scrolls.
+  </div>
+</div>
+
+<div className="sb-unstyled">
+  <DesignReference reference={figmaReferences.dialog} />
+</div>
+
+<div className="sb-unstyled">
+  <div className="docs-section" style={{ marginTop: '48px' }}>
+    <div className="docs-section-title">Playground</div>
+  </div>
+</div>
+
+<div style={{ marginTop: '24px' }}>
+  <Canvas of={DialogPlayground.Playground} />
+</div>
+
+<div style={{ marginTop: '16px' }}>
+  <Controls of={DialogPlayground.Playground} />
+</div>
+
+<div className="sb-unstyled">
+  <div className="docs-section">
+    <div className="docs-section-title">When to use</div>
+    <div className="docs-subsection-description">
+      Content and forms: <strong>Dialog</strong> (native: Sheet on iOS, Bottom sheet on Android). A
+      short question that needs a decision: <strong>Alert Dialog</strong> (iOS Alert, Material Basic
+      dialog). The result of an action, success or error: <strong>Inline Message</strong>. These
+      components are for the web; the iOS and Android apps use the native ones.
+    </div>
+  </div>
+</div>
+
+<div className="sb-unstyled">
+  <div className="docs-section">
+    <div className="docs-section-title">Form</div>
+    <div className="docs-subsection-description">
+      Pass the buttons as <code>actions</code>, primary action first, and wrap dismissing buttons in{' '}
+      <code>DialogClose</code>. The buttons are outside the content, so give the form an{' '}
+      <code>id</code> and set <code>form</code> on the submit button.
+    </div>
+  </div>
+</div>
+
+<div style={{ marginTop: '24px' }}>
+  <Story of={DialogStories.Form} />
+</div>
+
+<div className="sb-unstyled">
+  <div className="docs-section">
+    <div className="docs-section-title">Long Content</div>
+    <div className="docs-subsection-description">
+      Title and buttons stay in place, the content scrolls between them.
+    </div>
+  </div>
+</div>
+
+<div style={{ marginTop: '24px' }}>
+  <Story of={DialogStories.LongContent} />
+</div>
+
+<div className="sb-unstyled">
+  <div className="docs-section">
+    <div className="docs-section-title">Unsaved Changes</div>
+    <div className="docs-subsection-description">
+      The close button, Escape, the backdrop and <code>DialogClose</code> all report through{' '}
+      <code>onOpenChange</code>. Control <code>open</code> and show an <code>AlertDialog</code>{' '}
+      instead of closing while there is unsaved input.
+    </div>
+  </div>
+</div>
+
+<div style={{ marginTop: '24px' }}>
+  <Story of={DialogStories.UnsavedChanges} />
+</div>
+
+<div className="sb-unstyled">
+  <div className="docs-section">
+    <div className="docs-section-title">iOS Safari</div>
+    <div className="docs-subsection-description">
+      The buttons stay above Safari's toolbar. On small screens the keyboard covers the lower part
+      of the dialog, buttons included, as in a native app; the content above it stays scrollable. To
+      keep the buttons clear of the home indicator, the app needs <code>viewport-fit=cover</code> in
+      its viewport meta tag, otherwise the safe-area inset is zero:{' '}
+      <code>
+        &lt;meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"
+        /&gt;
+      </code>
+    </div>
+  </div>
+</div>
+
+<div className="sb-unstyled">
+  <div className="docs-section">
+    <div className="docs-section-title">Accessibility</div>
+    <div className="docs-subsection-description">
+      <code>title</code> is the accessible name, <code>description</code> the accessible
+      description. Focus moves to the dialog itself, so phones do not open the keyboard unasked,
+      stays inside while it is open and returns to the trigger on close. Escape and a click on the
+      backdrop close it. Content that overflows is focusable and can be scrolled with the keyboard.
+    </div>
+  </div>
+</div>

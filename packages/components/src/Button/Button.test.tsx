@@ -174,6 +174,48 @@ describe('Button', () => {
     expect(screen.getByRole('button', { name: 'Danach' })).toHaveFocus();
   });
 
+  it('destructive: class, click and disabled look', async () => {
+    const onClick = vi.fn();
+    render(
+      <>
+        <Button variant="destructive" onClick={onClick}>
+          Löschen
+        </Button>
+        <Button variant="destructive" disabled>
+          Gesperrt
+        </Button>
+      </>,
+    );
+    const button = screen.getByRole('button', { name: 'Löschen' });
+    expect(button).toHaveClass('ckw-button--destructive');
+    await userEvent.click(button);
+    expect(onClick).toHaveBeenCalledOnce();
+    expect(getComputedStyle(screen.getByRole('button', { name: 'Gesperrt' })).opacity).toBe('0.4');
+  });
+
+  it('destructive has no axe violations, colour contrast included', async () => {
+    const { container } = render(
+      <>
+        <Button variant="destructive">Löschen</Button>
+        <Button variant="destructive" size="xsmall">
+          Entfernen
+        </Button>
+        <Button variant="destructive" loading>
+          Wird gelöscht
+        </Button>
+      </>,
+    );
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it('destructive keeps AA contrast on hover', async () => {
+    const { container } = render(<Button variant="destructive">Löschen</Button>);
+    const button = screen.getByRole('button');
+    await userEvent.hover(button);
+    await Promise.all(button.getAnimations().map((a) => a.finished));
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
   it('has no axe violations', async () => {
     const { container } = render(
       <>

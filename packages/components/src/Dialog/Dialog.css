@@ -1,0 +1,258 @@
+/**
+ * Dialog Component Styles (the shell is shared with AlertDialog)
+ *
+ * A grey tray (canvas) holds a white body card; the buttons sit on the tray below the card.
+ * Large screens: centred card. Phones (narrow or short): full screen.
+ *
+ * iOS Safari: the dialog is a flex column, only the body scrolls and the buttons are part of the
+ * flow, so toolbars never cover them. The keyboard covers the full screen dialog like a native one.
+ */
+
+.ckw-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: color-mix(in srgb, var(--text-primary) 40%, transparent);
+}
+
+.ckw-dialog {
+  --ckw-dialog-width: 560px;
+  --ckw-dialog-viewport-height: 100dvh;
+  --ckw-dialog-viewport-top: 0px;
+  --ckw-dialog-keyboard: 0px;
+  box-sizing: border-box;
+  position: fixed;
+  top: var(--ckw-dialog-viewport-top);
+  right: 0;
+  left: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  width: min(var(--ckw-dialog-width), calc(100% - 2 * var(--spacing-m)));
+  height: fit-content;
+  max-height: calc(var(--ckw-dialog-viewport-height) - 2 * var(--spacing-2xl));
+  margin: auto;
+  bottom: calc(100% - var(--ckw-dialog-viewport-top) - var(--ckw-dialog-viewport-height));
+  padding: var(--spacing-xs);
+  border-radius: var(--border-radius-xl);
+  background-color: var(--background-canvas);
+  box-shadow: var(--shadow-xl);
+  color: var(--text-primary);
+  font-family: var(--font-family-brand), sans-serif;
+  /* Free content inherits body text, not the host page's typography. */
+  font-size: var(--body-m-size);
+  line-height: var(--body-m-height);
+  font-weight: var(--body-m-weight);
+}
+
+.ckw-dialog:focus {
+  outline: none;
+}
+
+.ckw-dialog:focus-visible {
+  outline: var(--border-weight-m) solid var(--border-active);
+  outline-offset: 2px;
+}
+
+.ckw-dialog__body {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  min-height: 0;
+  padding: var(--spacing-xl);
+  border-radius: var(--border-radius-l);
+  background-color: var(--background-card);
+  box-shadow: var(--shadow-xs);
+}
+
+.ckw-dialog__header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: flex-start;
+  gap: var(--spacing-m);
+}
+
+.ckw-dialog__title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: break-word;
+  font-size: var(--heading-s-size);
+  line-height: var(--heading-s-height);
+  font-weight: var(--heading-s-weight);
+}
+
+/* 24px icon with a 44px touch target; negative margins keep it aligned with the title. */
+.ckw-dialog__close {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--spacing-4xl) - var(--spacing-2xs));
+  height: calc(var(--spacing-4xl) - var(--spacing-2xs));
+  margin: calc(-1 * var(--spacing-s)) calc(-1 * var(--spacing-s)) calc(-1 * var(--spacing-s)) 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--border-radius-full);
+  background-color: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.ckw-dialog__close:hover {
+  background-color: var(--interactive-secondary-hover);
+}
+
+.ckw-dialog__close:focus-visible {
+  outline: var(--border-weight-m) solid var(--border-active);
+}
+
+/* The padding keeps focus rings of fields from being clipped by the scroll area. */
+.ckw-dialog__scroll {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  gap: var(--spacing-m);
+  min-height: 0;
+  margin: calc(-1 * var(--spacing-2xs));
+  padding: var(--spacing-2xs);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.ckw-dialog__scroll:focus-visible {
+  outline: var(--border-weight-m) solid var(--border-active);
+  outline-offset: calc(-1 * var(--border-weight-m));
+}
+
+.ckw-dialog__scroll > * {
+  flex-shrink: 0;
+}
+
+.ckw-dialog__description {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--body-m-size);
+  line-height: var(--body-m-height);
+  font-weight: var(--body-m-weight);
+}
+
+.ckw-dialog__actions {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: var(--spacing-s);
+  padding: var(--spacing-m) var(--spacing-xl) var(--spacing-xs);
+}
+
+/* Phones, upright (narrow) or in landscape (short). */
+@media (max-width: 767px), (max-height: 500px) {
+  .ckw-dialog__body {
+    padding: var(--spacing-l) var(--spacing-m);
+  }
+
+  .ckw-dialog__title {
+    font-size: var(--body-l-emphasized-size);
+    line-height: var(--body-l-emphasized-height);
+    font-weight: var(--body-l-emphasized-weight);
+  }
+
+  .ckw-dialog__actions {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-m);
+  }
+
+  .ckw-dialog__actions > * {
+    width: 100%;
+  }
+
+  /* Full screen. The Alert Dialog stays a card. */
+  .ckw-dialog:not(.ckw-alert-dialog) {
+    top: 0;
+    bottom: auto;
+    width: 100%;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    padding-left: max(var(--spacing-xs), env(safe-area-inset-left, 0px));
+    padding-right: max(var(--spacing-xs), env(safe-area-inset-right, 0px));
+    padding-top: max(var(--spacing-xs), env(safe-area-inset-top, 0px));
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .ckw-dialog:not(.ckw-alert-dialog) .ckw-dialog__body,
+  .ckw-dialog:not(.ckw-alert-dialog) .ckw-dialog__scroll {
+    flex: 1;
+  }
+
+  /*
+   * Open keyboard: the dialog keeps its full height and the keyboard simply covers its lower part,
+   * buttons included. The spacer lets the content below the keyboard be scrolled into view.
+   */
+  .ckw-dialog[data-keyboard] .ckw-dialog__scroll {
+    scroll-padding-bottom: var(--ckw-dialog-keyboard);
+  }
+
+  .ckw-dialog[data-keyboard] .ckw-dialog__scroll::after {
+    content: '';
+    flex-shrink: 0;
+    height: var(--ckw-dialog-keyboard);
+  }
+}
+
+/* Short screens (phone in landscape): buttons side by side leave room for the content. */
+@media (max-height: 500px) {
+  .ckw-dialog__actions {
+    flex-direction: row;
+    padding-block: var(--spacing-xs);
+  }
+
+  .ckw-dialog__actions > * {
+    flex: 1;
+  }
+
+  .ckw-dialog__body {
+    padding-block: var(--spacing-s);
+  }
+}
+
+@keyframes ckw-dialog-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes ckw-dialog-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+.ckw-dialog-overlay[data-state='open'],
+.ckw-dialog[data-state='open'] {
+  animation: ckw-dialog-fade-in 150ms ease;
+}
+
+.ckw-dialog-overlay[data-state='closed'],
+.ckw-dialog[data-state='closed'] {
+  animation: ckw-dialog-fade-out 150ms ease;
+}
+
+/* Windows High Contrast: tray and card are shown by background and shadow only. */
+@media (forced-colors: active) {
+  .ckw-dialog {
+    border: var(--border-weight-s) solid CanvasText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ckw-dialog-overlay[data-state],
+  .ckw-dialog[data-state] {
+    animation: none;
+  }
+}

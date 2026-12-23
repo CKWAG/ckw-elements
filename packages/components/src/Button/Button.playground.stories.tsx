@@ -27,9 +27,9 @@ const meta = {
     variant: {
       name: 'Variant',
       control: { type: 'inline-radio' },
-      options: ['primary', 'secondary', 'tertiary'],
+      options: ['primary', 'secondary', 'tertiary', 'destructive'],
       description:
-        'Visual style variant. Primary uses gradient background, Secondary is outlined, Tertiary is text-only.',
+        'Visual style variant. Primary uses gradient background, Secondary is outlined, Tertiary is text-only, Destructive is for deleting.',
       table: { category: 'General', defaultValue: { summary: 'Primary' } },
     },
     size: {
