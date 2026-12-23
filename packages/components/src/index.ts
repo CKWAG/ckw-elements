@@ -70,3 +70,5 @@ export { Stepper } from './Stepper/index.js';
 export type { StepperBreakpoint, StepperProps, StepperStep } from './Stepper/index.js';
 export { Pagination } from './Pagination/index.js';
 export type { PaginationBreakpoint, PaginationProps } from './Pagination/index.js';
+export { Switch } from './Switch/index.js';
+export type { SwitchProps } from './Switch/index.js';
