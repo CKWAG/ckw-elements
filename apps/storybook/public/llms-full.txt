@@ -325,7 +325,8 @@ All prop values are lowercase in code. Figma shows the same values in Title Case
 - `children`: React node
 - `icon`: React node; defaults to the status icon
 - `showIcon`: boolean, defaults to true
-- `actions`: React node below the body (e.g. Text Link or small Button)
+- `actions`: React node below the body, aligned with the text column; recommended content is a `TextLink`,
+  use small secondary Buttons only for real actions
 - `actionsPosition`: `bottom` (default), `end` (right of the text, vertically centered; falls back to `bottom` on mobile widths)
 - `dismissible`: boolean, shows a close button (`type="button"`) at the top right; calls `onDismiss` and hides the message when uncontrolled
 - `onDismiss`: callback when the close button is activated (click, Enter, Space). Move focus to a sensible element here: the close button unmounts with the message
@@ -365,13 +366,82 @@ All prop values are lowercase in code. Figma shows the same values in Title Case
 - `aria-label` or `aria-labelledby`: accessible name for the radio group (required)
 - picks a value or filter; to switch content panels use the tabs pattern instead
 
+### Card
+
+```tsx
+<Card padding="medium">
+  <CardHeader icon={<IconLightningFilled />}>
+    <CardTitle as="h2">Stromrechnung</CardTitle>
+    <CardDescription>Oktober 2026</CardDescription>
+  </CardHeader>
+  <CardContent>
+    <KeyValueList>
+      <KeyValueItem label="Verbrauch">412 kWh</KeyValueItem>
+    </KeyValueList>
+  </CardContent>
+</Card>
+<Card href="/rechnungen">
+  <CardHeader>
+    <CardTitle>Alle Rechnungen</CardTitle>
+  </CardHeader>
+</Card>
+```
+
+- Composable like shadcn/ui: `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter`
+- `Card`: `padding` `medium` (default, 16px) or `large` (24px); renders a `div`
+- `href` (with `target`, `rel`): the whole card becomes one `<a>`, lifts on hover and shows a chevron in the header; `showChevron` (default true) turns the chevron off only when the content already signals the link
+- Do not put links or buttons into an interactive card (one with `href`)
+- `CardHeader`: optional `icon` (React node, shown in a 40px tile, use a filled icon, decorative)
+- `CardTitle`: `as` is `h3` (default), `h2`, `h4`, `h5`, `h6`, `p` or `div`; pick the level that fits the page outline
+- Every part forwards its ref and native props; `className` is merged
+
+### KeyValueList
+
+```tsx
+<KeyValueList layout="inline">
+  <KeyValueItem label="Verbrauch">412 kWh</KeyValueItem>
+  <KeyValueItem label="Total" total>
+    CHF 98.40
+  </KeyValueItem>
+</KeyValueList>
+```
+
+- Renders a semantic description list (`dl`); each `KeyValueItem` is a `div` with `dt` (label) and `dd` (value)
+- `KeyValueList`: `layout` `inline` (default, value right-aligned) or `stacked` (label above value, for narrow containers)
+- `KeyValueItem`: `label` (React node, required), `children` (the value: text, amount or a Badge), `total` (emphasized total row with a separator above)
+- Values use tabular figures; formatting of numbers and dates is the job of the app
+- Forwards refs and native props
+
+### TextLink
+
+```tsx
+<TextLink href="/rechnungen" leadingIcon={<IconArrowLeft />}>
+  Zurück zu den Rechnungen
+</TextLink>
+<p>
+  Mehr dazu in den <TextLink href="/agb" variant="inline">AGB</TextLink>.
+</p>
+<TextLink asChild>
+  <RouterLink to="/profil">Profil</RouterLink>
+</TextLink>
+```
+
+- Use TextLink for navigation (back links, arrow links, link lists, links in text); use `Button` for prominent actions, also when they navigate
+- `variant`: `standalone` (default, underlined on hover) or `inline` (always underlined, takes the paragraph font)
+- `size`: `large` (default), `medium`, `small`; only for `standalone`
+- `leadingIcon`, `trailingIcon`: React node, decorative
+- `external`: opens in a new tab (`target="_blank"`, `rel="noopener noreferrer"`), shows the external-link icon and a screen reader hint; `externalLabel` changes the hint text (defaults to "(öffnet in neuem Tab)")
+- `asChild`: renders the single child element (for example a router link) with the link styling and props
+- Accepts native `<a>` props and forwards its ref
+
 ### LoadingSpinner
 
 ```tsx
 <LoadingSpinner size={20} />
 ```
 
-- `size`: number in pixels, defaults to 20
+- `variant`: `brand` (default, orbiting dots for content and pages) or `inline` (single rotating line in the current text colour, used inside Buttons)
+- `size`: number in pixels, defaults to 20 (`brand`) or 24 (`inline`)
 - `className`: string
 - `label`: accessible name (a passed `aria-label` works the same); renders `role="status"` with that name. The name identifies the spinner, but a newly mounted status element is not reliably announced: to announce loading, keep a live region mounted and change its text. Without a name the spinner is decorative (`aria-hidden`). Forwards `ref` and native SVG props
 
@@ -417,6 +487,11 @@ Use the CKW Design System file as the design source of truth:
 - Password Input: https://www.figma.com/design/wGx1Y74QZIsy40UATyN6bI/%F0%9F%92%A0-CKW-Elements-%C2%B7-Design-System?node-id=2338-183&m=dev
 - Select: https://www.figma.com/design/wGx1Y74QZIsy40UATyN6bI/%F0%9F%92%A0-CKW-Elements-%C2%B7-Design-System?node-id=1510-369&m=dev
 - Inline Message: https://www.figma.com/design/wGx1Y74QZIsy40UATyN6bI/%F0%9F%92%A0-CKW-Elements-%C2%B7-Design-System?node-id=695-342&m=dev
+- Checkbox and Checkbox Group: https://www.figma.com/design/wGx1Y74QZIsy40UATyN6bI/%F0%9F%92%A0-CKW-Elements-%C2%B7-Design-System?node-id=2391-3723&m=dev
+- Radio Group: https://www.figma.com/design/wGx1Y74QZIsy40UATyN6bI/%F0%9F%92%A0-CKW-Elements-%C2%B7-Design-System?node-id=2391-4344&m=dev
+- Card: https://www.figma.com/design/wGx1Y74QZIsy40UATyN6bI/%F0%9F%92%A0-CKW-Elements-%C2%B7-Design-System?node-id=2390-142&m=dev
+- Key-Value List: https://www.figma.com/design/wGx1Y74QZIsy40UATyN6bI/%F0%9F%92%A0-CKW-Elements-%C2%B7-Design-System?node-id=2391-142&m=dev
+- Text Link: https://www.figma.com/design/wGx1Y74QZIsy40UATyN6bI/%F0%9F%92%A0-CKW-Elements-%C2%B7-Design-System?node-id=2391-2501&m=dev
 - Segmented Control: https://www.figma.com/design/wGx1Y74QZIsy40UATyN6bI/%F0%9F%92%A0-CKW-Elements-%C2%B7-Design-System?node-id=928-624&m=dev
 - Icons: https://www.figma.com/design/wGx1Y74QZIsy40UATyN6bI/%F0%9F%92%A0-CKW-Elements-%C2%B7-Design-System?node-id=164-2100&m=dev
 - Typography: https://www.figma.com/design/wGx1Y74QZIsy40UATyN6bI/%F0%9F%92%A0-CKW-Elements-%C2%B7-Design-System?node-id=4-28&m=dev
