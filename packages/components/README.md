@@ -43,6 +43,7 @@ import {
   PasswordInput,
   SegmentedControl,
   Stepper,
+  Switch,
   Dialog,
   AlertDialog,
 } from '@ckwag/elements';

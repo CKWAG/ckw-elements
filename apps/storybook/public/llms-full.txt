@@ -210,6 +210,18 @@ All prop values are lowercase in code. Figma shows the same values in Title Case
 - `id`: auto-generated when omitted and wired to the label
 - Accepts native `<input>` props (`value`, `onChange`, `disabled`, `name`, `required`, ...) and forwards its ref
 
+### Switch
+
+```tsx
+<label htmlFor="analytics">Allow analytics</label>
+<Switch id="analytics" checked={allowed} onCheckedChange={setAllowed} />
+```
+
+- Turns one setting on or off and takes effect immediately; use Checkbox for choices saved with a form
+- Control only, no `label` prop: connect a `<label htmlFor>` or pass `aria-label`
+- `checked` / `defaultChecked` / `onCheckedChange`, plus native input props (`disabled`, `name`, `value`)
+- Native `<input type="checkbox" role="switch">`; `className` goes to the wrapper, the ref to the input
+
 ### Stepper
 
 ```tsx

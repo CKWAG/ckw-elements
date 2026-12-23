@@ -1,0 +1,83 @@
+import { Meta, Canvas, Controls, Story } from '@storybook/addon-docs/blocks';
+import { DesignReference } from '../storybook/DesignReference';
+import { figmaReferences } from '../storybook/figmaLinks';
+import * as SwitchStories from './Switch.stories';
+import * as SwitchPlayground from './Switch.playground.stories';
+
+<Meta title="Components/Switch" />
+
+<div className="sb-unstyled">
+  <div className="docs-page-title">Switch</div>
+  <div className="docs-description">
+    A switch turns one setting on or off and takes effect immediately, for example allowing
+    analytics. Use a Checkbox when the choice is only saved with a form.
+  </div>
+</div>
+
+<div className="sb-unstyled">
+  <DesignReference reference={figmaReferences.switch} />
+</div>
+
+<div className="sb-unstyled">
+  <div className="docs-section" style={{ marginTop: '48px' }}>
+    <div className="docs-section-title">Playground</div>
+  </div>
+</div>
+
+<div style={{ marginTop: '24px' }}>
+  <Canvas of={SwitchPlayground.Playground} />
+</div>
+
+<div style={{ marginTop: '16px' }}>
+  <Controls of={SwitchPlayground.Playground} />
+</div>
+
+<div className="sb-unstyled">
+  <div className="docs-section">
+    <div className="docs-section-title">States</div>
+    <div className="docs-subsection-description">
+      Off is a light grey track, on is green. Hover darkens the track, focus adds a 2px green ring,
+      disabled shows the same look at 40% opacity.
+    </div>
+  </div>
+</div>
+
+<div style={{ marginTop: '24px' }}>
+  <Story of={SwitchStories.States} />
+</div>
+
+<div className="sb-unstyled">
+  <div className="docs-section">
+    <div className="docs-section-title">With label</div>
+    <div className="docs-subsection-description">
+      The Switch is the control only. Place your own label next to it and connect it with{' '}
+      <code>htmlFor</code>, or pass <code>aria-label</code>.
+    </div>
+  </div>
+</div>
+
+<div style={{ marginTop: '24px' }}>
+  <Story of={SwitchStories.WithLabel} />
+</div>
+
+<div className="sb-unstyled">
+  <div className="docs-section">
+    <div className="docs-section-title">Native platforms</div>
+    <div className="docs-subsection-description">
+      This component is for the web. The iOS and Android switches exist in Figma only until the
+      native components are built.
+    </div>
+  </div>
+</div>
+
+<div className="sb-unstyled">
+  <div className="docs-section">
+    <div className="docs-section-title">Accessibility</div>
+    <div className="docs-subsection-description">
+      A native <code>&lt;input type="checkbox" role="switch"&gt;</code>: Space toggles it and the
+      value submits with the form. The touch target is 44px high. The off track is deliberately
+      light and stays below 3:1 contrast. In Windows High Contrast the track gets a border and the
+      on state uses the highlight colour.
+    </div>
+  </div>
+</div>

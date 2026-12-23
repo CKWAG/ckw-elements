@@ -94,6 +94,7 @@ import {
   PasswordInput,
   SegmentedControl,
   Stepper,
+  Switch,
   Pagination,
   Dialog,
   AlertDialog,

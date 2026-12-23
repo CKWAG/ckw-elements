@@ -68,6 +68,8 @@ export { Stepper } from '../Stepper/index.js';
 export type { StepperBreakpoint, StepperProps, StepperStep } from '../Stepper/index.js';
 export { Pagination } from '../Pagination/index.js';
 export type { PaginationBreakpoint, PaginationProps } from '../Pagination/index.js';
+export { Switch } from '../Switch/index.js';
+export type { SwitchProps } from '../Switch/index.js';
 export { Dialog, DialogClose } from '../Dialog/index.js';
 export type { DialogProps } from '../Dialog/index.js';
 export { AlertDialog, AlertDialogAction, AlertDialogCancel } from '../AlertDialog/index.js';

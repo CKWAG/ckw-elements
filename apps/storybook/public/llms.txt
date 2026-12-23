@@ -18,7 +18,7 @@ CKW Elements is CKW's design system for React applications. It ships design toke
 
 - `@ckwag/elements-tokens`: CSS custom properties, JavaScript token exports, and DTCG JSON.
 - `@ckwag/elements-icons`: React SVG icons (24px, `currentColor`). Use named imports such as `IconSearch`. Names are kebab-case (`arrow-left-circle-filled`); renamed icons stay available as deprecated aliases until the next major version.
-- `@ckwag/elements`: React components that use CKW semantic tokens: Accordion, AccordionItem, AlertDialog, Badge, Button, Card, Checkbox, CheckboxGroup, ChoicePillGroup, Dialog, InlineMessage, InputField, KeyValueList, LoadingSpinner, Pagination, PasswordInput, RadioGroup, SegmentedControl, Select, Stepper, Textarea, TextLink.
+- `@ckwag/elements`: React components that use CKW semantic tokens: Accordion, AccordionItem, AlertDialog, Badge, Button, Card, Checkbox, CheckboxGroup, ChoicePillGroup, Dialog, InlineMessage, InputField, KeyValueList, LoadingSpinner, Pagination, PasswordInput, RadioGroup, SegmentedControl, Select, Stepper, Switch, Textarea, TextLink.
 
 ## Core Rules
 

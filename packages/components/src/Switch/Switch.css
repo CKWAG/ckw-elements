@@ -1,0 +1,129 @@
+/**
+ * Switch Component Styles
+ *
+ * Uses only semantic design tokens from @ckwag/elements-tokens.
+ * The native input is invisible and lies over the track, 44px high, so the touch target is
+ * larger than the 44x24 control. The track and thumb only draw its state.
+ * Disabled: the enabled look at 40% opacity, like Button.
+ */
+
+.ckw-switch {
+  --ckw-switch-width: 44px; /* no size token */
+  --ckw-switch-height: var(--spacing-xl);
+  --ckw-switch-thumb: var(--spacing-l);
+  --ckw-switch-inset: var(--spacing-3xs);
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  width: var(--ckw-switch-width);
+  height: var(--ckw-switch-height);
+  vertical-align: middle;
+}
+
+.ckw-switch__input {
+  appearance: none;
+  position: absolute;
+  inset-inline: 0;
+  top: calc((var(--ckw-switch-height) - var(--ckw-switch-width)) / 2);
+  z-index: 1;
+  width: 100%;
+  height: var(--ckw-switch-width);
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.ckw-switch__track {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--border-radius-full);
+  background-color: var(--border-medium);
+  transition: background-color 150ms ease;
+}
+
+.ckw-switch__thumb {
+  position: absolute;
+  top: var(--ckw-switch-inset);
+  left: var(--ckw-switch-inset);
+  width: var(--ckw-switch-thumb);
+  height: var(--ckw-switch-thumb);
+  border-radius: var(--border-radius-full);
+  background-color: var(--text-on-interactive-primary);
+  box-shadow: var(--shadow-xs);
+  transition: transform 150ms ease;
+}
+
+.ckw-switch__input:checked ~ .ckw-switch__track {
+  background-color: var(--interactive-primary);
+}
+
+.ckw-switch__input:checked ~ .ckw-switch__track .ckw-switch__thumb {
+  transform: translateX(
+    calc(var(--ckw-switch-width) - var(--ckw-switch-thumb) - 2 * var(--ckw-switch-inset))
+  );
+}
+
+.ckw-switch__input:hover:not(:disabled) ~ .ckw-switch__track,
+.ckw-switch--state-hover .ckw-switch__track {
+  background-color: var(--border-strong);
+}
+
+.ckw-switch__input:hover:checked:not(:disabled) ~ .ckw-switch__track,
+.ckw-switch--state-hover .ckw-switch__input:checked ~ .ckw-switch__track {
+  background-color: var(--interactive-primary-hover);
+}
+
+.ckw-switch__input:focus-visible ~ .ckw-switch__track,
+.ckw-switch--state-focus .ckw-switch__track {
+  outline: var(--border-weight-m) solid var(--border-active);
+  outline-offset: 2px;
+}
+
+.ckw-switch__input:disabled {
+  cursor: not-allowed;
+}
+
+.ckw-switch__input:disabled ~ .ckw-switch__track {
+  opacity: 0.4;
+}
+
+/* ============================================
+   Forced colors (Windows High Contrast)
+   Track and thumb are backgrounds only and would vanish.
+   ============================================ */
+
+@media (forced-colors: active) {
+  .ckw-switch__track {
+    box-shadow: inset 0 0 0 1px ButtonText;
+  }
+
+  .ckw-switch__thumb {
+    background-color: ButtonText;
+  }
+
+  .ckw-switch__input:checked ~ .ckw-switch__track {
+    forced-color-adjust: none;
+    background-color: Highlight;
+  }
+
+  .ckw-switch__input:checked ~ .ckw-switch__track .ckw-switch__thumb {
+    background-color: HighlightText;
+  }
+
+  .ckw-switch__input:disabled ~ .ckw-switch__track {
+    opacity: 1;
+    box-shadow: inset 0 0 0 1px GrayText;
+  }
+
+  .ckw-switch__input:disabled ~ .ckw-switch__track .ckw-switch__thumb {
+    background-color: GrayText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ckw-switch__track,
+  .ckw-switch__thumb {
+    transition: none;
+  }
+}
